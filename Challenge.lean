@@ -25,25 +25,31 @@ Definitions (following Martinelli and Schaal 2007; Kim, Song, and Hwang 2023):
 * `n1 k b = ⌈(k ⌈(k + b)/2⌉ + b)/2⌉` and `N2 k b = (k j0(k, b) + b)/2`: reflected-equation
   forcing intervals for `b ≥ k + 1` and `1 ≤ b ≤ k`.
 
-Main theorems compared by Palomar (covering all 6 of 6 main results of the companion paper):
+Main theorems compared by Palomar (covering all 6 of 6 main results of the companion paper,
+across 12 theorems):
 1. `rado_last_exception`: Unconditional both-halves characterization (Theorem 1) written
    out in explicit quantifiers for every `k ≥ 3`.
-2. `rado_eq_LB`: Upper half — `R(c, k) = LB(c, k)` for every `k ≥ 3` and every valid
+2. `rado_last_exception_rado`: Theorem 1 in Rado-number form — upper half, non-forcing at
+   `LB(c*(k), k)`, and every Rado number `R` of `(c*(k), k)` satisfies `LB(c*(k), k) < R`.
+3. `rado_eq_LB`: Upper half — `R(c, k) = LB(c, k)` for every `k ≥ 3` and every valid
    `c > c*(k)` (Theorem 1(1)).
-3. `not_forced_cstar`: Boundary colouring — `c*(k)` is an exception:
+4. `not_forced_cstar`: Boundary colouring — `c*(k)` is an exception:
    `[1, LB(c*(k), k)]` admits a 2-colouring with no monochromatic solution (Theorem 1(2)).
-4. `nu_iff`: Exact threshold equivalence (Corollary 2) over all natural-number cutoffs `v` —
+5. `nu_iff`: Exact threshold equivalence (Corollary 2) over all natural-number cutoffs `v` —
    `R(c, k) = LB(c, k)` holds for all valid `c ≥ v` if and only if `c*(k) < v`.
-5. `nu_5_eq_66`: Settlement of the Kim–Song–Hwang (2023) conjecture `ν(5) = 66` (Corollary 3).
-6. `nu_small_values`: Exact least valid cutoffs `ν(k) = 13, 30, 66, 104, 183, 250, 388, 492`
-   for `k = 3..10`.
-7. `reflected_forcing_large`: Reflected-equation forcing on `[1, n1(k, b)]` for every
-   `k ≥ 3` and parity-compatible `b ≥ k + 1` (Theorem 4).
-8. `reflected_forcing_small`: Reflected-equation forcing on `[1, N2(k, b)]` for every
-   `k ≥ 3` and parity-compatible `1 ≤ b ≤ k` (Theorem 5).
-9. `reflection_bridge`: Arithmetic reflection bridge showing `N = LB(c, k)` satisfies
-   `c = (k - 2)(N + 1) + b` and meets `n1(k, b)` or `N2(k, b)` for every valid `c > c*(k)`
-   (Lemma 6).
+6. `nu_least_valid`: Corollary 2 least valid cutoff — `ν(k)` is valid, forces `R(c, k) = LB(c, k)`
+   for every valid `c ≥ ν(k)`, and is the least valid cutoff with that property.
+7. `nu_5_eq_66`: Settlement of the Kim–Song–Hwang (2023) conjecture `ν(5) = 66` (Corollary 3).
+8. `rado_66_5`: Corollary 3 instance `R(66, 5) = 19`.
+9. `nu_small_values`: Arithmetic values `c*(k) + 1` (odd `k`), `c*(k) + 2` (even `k`)
+   equal `13, 30, 66, 104, 183, 250, 388, 492` for `k = 3..10` (matching `ν(k)`).
+10. `reflected_forcing_large`: Reflected-equation forcing on `[1, n1(k, b)]` for every
+    `k ≥ 3` and parity-compatible `b ≥ k + 1` (Theorem 4).
+11. `reflected_forcing_small`: Reflected-equation forcing on `[1, N2(k, b)]` for every
+    `k ≥ 3` and parity-compatible `1 ≤ b ≤ k` (Theorem 5).
+12. `reflection_bridge`: Arithmetic reflection bridge showing `N = LB(c, k)` satisfies
+    `c = (k - 2)(N + 1) + b` and meets `n1(k, b)` or `N2(k, b)` for every valid `c > c*(k)`
+    (Lemma 6).
 -/
 
 @[expose] public section
@@ -56,6 +62,9 @@ def LB (c k : Nat) : Nat := (2 * ((c + 2 + k - 1) / k) + c + k - 1) / k
 /-- Exact last exception `c*(k)`: `k(k^2 + k - 4)/2` for odd `k`, `k(k^2 - 2)/2` for even `k`. -/
 def cstar (k : Nat) : Nat :=
   if k % 2 = 1 then k * (k * k + k - 4) / 2 else k * (k * k - 2) / 2
+
+/-- Least valid cutoff `ν(k)`: `c*(k) + 1` for odd `k`, `c*(k) + 2` for even `k`. -/
+def nu (k : Nat) : Nat := if k % 2 = 1 then cstar k + 1 else cstar k + 2
 
 /-- `col` has a monochromatic solution of `x + y + c = k z` in `[1, n]^3`. -/
 def HasMono (c k n : Nat) (col : Nat → Bool) : Prop :=
@@ -161,6 +170,27 @@ theorem reflected_forcing_small {k b : Nat} (hk : 3 ≤ k) (hb1 : 1 ≤ b) (hbk 
 theorem reflection_bridge {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c) (hval : Valid c k) :
     ∃ b, 1 ≤ b ∧ c = (k - 2) * (LB c k + 1) + b ∧ (k % 2 = 0 → b % 2 = 0) ∧
       (k + 1 ≤ b → n1 k b ≤ LB c k) ∧ (b ≤ k → N2 k b ≤ LB c k) := by
+  sorry
+
+/-- Theorem 1 in Rado-number form: upper half, non-forcing at `LB(c*(k), k)`, and every
+Rado number `R` of `(c*(k), k)` satisfies `LB(c*(k), k) < R`. -/
+theorem rado_last_exception_rado (k : Nat) (hk : 3 ≤ k) :
+    (∀ c, cstar k < c → Valid c k → IsRado c k (LB c k)) ∧
+      ¬ Forced (cstar k) k (LB (cstar k) k) ∧
+      ∀ R, IsRado (cstar k) k R → LB (cstar k) k < R := by
+  sorry
+
+/-- Corollary 2 (Least Valid Cutoff): for every `k ≥ 3`, `ν(k)` is valid,
+`R(c, k) = LB(c, k)` holds for every valid `c ≥ ν(k)`, and `ν(k)` is the least valid
+cutoff with that property. -/
+theorem nu_least_valid (k : Nat) (hk : 3 ≤ k) :
+    Valid (nu k) k ∧
+      (∀ c, nu k ≤ c → Valid c k → IsRado c k (LB c k)) ∧
+      ∀ v, Valid v k → (∀ c, v ≤ c → Valid c k → IsRado c k (LB c k)) → nu k ≤ v := by
+  sorry
+
+/-- Corollary 3 instance: `R(66, 5) = LB(66, 5) = 19`. -/
+theorem rado_66_5 : IsRado 66 5 19 := by
   sorry
 
 end RadoNuChallenge

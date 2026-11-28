@@ -10,7 +10,10 @@
     "RadoNuChallenge.nu_small_values",
     "RadoNuChallenge.reflected_forcing_large",
     "RadoNuChallenge.reflected_forcing_small",
-    "RadoNuChallenge.reflection_bridge"
+    "RadoNuChallenge.reflection_bridge",
+    "RadoNuChallenge.rado_last_exception_rado",
+    "RadoNuChallenge.nu_least_valid",
+    "RadoNuChallenge.rado_66_5"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]

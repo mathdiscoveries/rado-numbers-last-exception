@@ -21,6 +21,9 @@ def LB (c k : Nat) : Nat := (2 * ((c + 2 + k - 1) / k) + c + k - 1) / k
 def cstar (k : Nat) : Nat :=
   if k % 2 = 1 then k * (k * k + k - 4) / 2 else k * (k * k - 2) / 2
 
+/-- Least valid cutoff `ν(k)`: `c*(k) + 1` for odd `k`, `c*(k) + 2` for even `k`. -/
+def nu (k : Nat) : Nat := if k % 2 = 1 then cstar k + 1 else cstar k + 2
+
 /-- `col` has a monochromatic solution of `x + y + c = k z` in `[1, n]^3`. -/
 def HasMono (c k n : Nat) (col : Nat → Bool) : Prop :=
   ∃ x y z : Nat, (1 ≤ x ∧ x ≤ n) ∧ (1 ≤ y ∧ y ≤ n) ∧ (1 ≤ z ∧ z ≤ n) ∧
@@ -106,5 +109,49 @@ theorem reflection_bridge {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c) (hval : 
     ∃ b, 1 ≤ b ∧ c = (k - 2) * (LB c k + 1) + b ∧ (k % 2 = 0 → b % 2 = 0) ∧
       (k + 1 ≤ b → n1 k b ≤ LB c k) ∧ (b ≤ k → N2 k b ≤ LB c k) :=
   RadoNu.lemmaA hk hc hval
+
+theorem rado_last_exception_rado (k : Nat) (hk : 3 ≤ k) :
+    (∀ c, cstar k < c → Valid c k → IsRado c k (LB c k)) ∧
+      ¬ Forced (cstar k) k (LB (cstar k) k) ∧
+      ∀ R, IsRado (cstar k) k R → LB (cstar k) k < R :=
+  RadoNu.R17_3_1_rado k hk
+
+theorem nu_least_valid (k : Nat) (hk : 3 ≤ k) :
+    Valid (nu k) k ∧
+      (∀ c, nu k ≤ c → Valid c k → IsRado c k (LB c k)) ∧
+      ∀ v, Valid v k → (∀ c, v ≤ c → Valid c k → IsRado c k (LB c k)) → nu k ≤ v := by
+  have hvc : Valid (cstar k) k := RadoNu.valid_cstar hk
+  refine ⟨?_, ?_, ?_⟩
+  · unfold nu Valid at *
+    by_cases ho : k % 2 = 1
+    · exact Or.inl ho
+    · simp only [ho, ↓reduceIte]
+      rcases hvc with h1 | h2
+      · exact absurd h1 ho
+      · exact Or.inr (by omega)
+  · intro c hc hval
+    have hgt : cstar k < nu k := by
+      unfold nu
+      by_cases ho : k % 2 = 1
+      · simp only [ho, ↓reduceIte]; omega
+      · simp only [ho, ↓reduceIte]; omega
+    have hc' : RadoNu.T2.cstar k < c := by
+      change cstar k < c
+      omega
+    exact RadoNu.rado_eq_LB hk hc' hval
+  · intro v hv hcut
+    have hlt : cstar k < v := (RadoNu.nu_iff k hk v).mp hcut
+    unfold nu Valid at *
+    by_cases ho : k % 2 = 1
+    · simp only [ho, ↓reduceIte]; omega
+    · simp only [ho, ↓reduceIte]
+      rcases hvc with h1 | h2
+      · omega
+      · rcases hv with h3 | h4
+        · omega
+        · omega
+
+theorem rado_66_5 : IsRado 66 5 19 :=
+  RadoNu.rado_66_5
 
 end RadoNuChallenge

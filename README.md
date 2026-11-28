@@ -14,7 +14,7 @@ so that $R(c, k) = \mathrm{LB}(c, k)$ for every valid $c > c^*(k)$ (where valid 
 - **Discovery & formalization:** Generated and checked by AI research agents built and directed by Tyler B. Hughes.
 - **Referee status:** No human mathematician has yet refereed the proof.
 - **Attribution:** The general lower bound $\mathrm{LB}(c, k)$ is due to Bernie Martinelli and Daniel Schaal (*Ars Combinatoria* 85, 2007, pp. 33-42, Lemma 2). The upper-half reflection proof for all $k \ge 3$ and the explicit boundary colouring at $c^*(k)$ are given in the [companion paper](https://mathdiscoveries.org/results/rado-numbers-last-exception) (Theorem 1), answering Byeong Moon Kim, Byung Chul Song, and Woonjae Hwang (*Discrete Mathematics* 346, 2023, 113597); this repository formalizes both halves in Lean 4.
-- **Coverage:** Main results: 6 of 6 in pure-kernel core Lean 4 (100%, all 6 compared in Palomar across 9 theorems in `Challenge.lean`: Theorem 1, Corollaries 2 and 3, Theorems 4 and 5, Lemma 6; 0 certificate-only, 0 written-only). Abstract claims: 6 of 6 in pure-kernel core Lean 4 (100%).
+- **Coverage:** Main results: 6 of 6 in pure-kernel core Lean 4 (100%, all 6 compared in Palomar across 12 theorems in `Challenge.lean`: Theorem 1, Corollaries 2 and 3, Theorems 4 and 5, Lemma 6; 0 certificate-only, 0 written-only). Abstract claims: 6 of 6 in pure-kernel core Lean 4 (100%).
 
 ## Build & Verify
 
@@ -27,6 +27,6 @@ lake env lean RadoNu/Verify.lean
 
 - `Challenge.lean`: Self-contained definitions and theorem statements (`RadoNuChallenge.*`) for Palomar comparison.
 - `Solution.lean`: Proofs connecting `RadoNuChallenge.*` to `RadoNu.*`.
-- `RadoNu/RadoNu.lean`: Complete core Lean 4 proof (both lower and upper halves, 68 declarations).
+- `RadoNu/RadoNu.lean`: Complete core Lean 4 proof (both lower and upper halves, 68 theorems).
 - `RadoNu/Verify.lean`: `#print axioms` audit for every theorem and helper lemma.
 - `comparator.json` & `formalization.yaml`: Palomar Registry v0.4 metadata.

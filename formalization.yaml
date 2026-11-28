@@ -4,32 +4,21 @@ version: "v0.4"
 project:
   name: "The Last Exception for Two-Colour Rado Numbers of x + y + c = kz"
   description: >-
-    Companion paper, verification archive, and prior-work search logs:
-    https://mathdiscoveries.org/results/rado-numbers-last-exception.
-    Unconditional pure core Lean 4 formalization (zero external dependencies,
-    zero Mathlib imports, zero sorry, zero native_decide, standard axioms only;
-    68 audited declarations, 9 compared theorems) determining the exact last
+    Unconditional pure core Lean 4 formalization (zero Mathlib imports, zero
+    sorry, zero native_decide, standard axioms only) determining the exact last
     exception c*(k) for the 2-colour Rado number R(c, k) of x + y + c = kz for
-    every integer k >= 3, where c*(k) = k(k^2 + k - 4)/2 for odd k and
-    k(k^2 - 2)/2 for even k. Main results: 6 of 6 in pure-kernel core Lean 4
-    (100%, all 6 compared in Palomar: Theorem 1, Corollaries 2 and 3, Theorems
-    4 and 5, Lemma 6; 0 certificate-only, 0 written-only). Abstract claims: 6
-    of 6 in pure-kernel core Lean 4 (100%). Both halves are formalized
-    unconditionally: (1) the companion paper's reflection proof (x |-> N+1-x)
-    of the upper half R(c, k) = LB(c, k) for every valid c > c*(k) (valid means
-    k odd or c even) combined with the general lower bound LB(c, k) of
-    Martinelli and Schaal (2007, Lemma 2), via reflected-equation forcing
-    (Theorems 4 and 5) and the arithmetic reflection bridge (Lemma 6); and (2)
-    an explicit boundary colouring showing non-forcing at LB(c*(k), k), i.e.,
-    there exists a 2-colouring of [1, LB(c*(k), k)] with no monochromatic
-    solution of x + y + c*(k) = k z (so ¬ Forced (c*(k)) k (LB (c*(k)) k) and
-    c*(k) is an exception to R(c, k) = LB(c, k); finite existence of
-    R(c*(k), k) itself is not formalized). In nu_iff, the property "R(c, k) =
-    LB(c, k) for all valid c >= v" holds iff c*(k) < v, giving least valid
-    cutoffs nu(k) = 13, 30, 66, 104, 183, 250, 388, 492 for k = 3..10 and
-    settling the Kim-Song-Hwang (2023) conjecture nu(5) = 66. AI research
-    agents built and directed by Tyler B. Hughes generated and checked this
-    work. No human mathematician has yet refereed the proof.
+    every k >= 3: c*(k) = k(k^2 + k - 4)/2 (odd k) and k(k^2 - 2)/2 (even k).
+    Proves R(c, k) = LB(c, k) for every valid c > c*(k) via reflected-equation
+    forcing and the arithmetic reflection bridge, exhibits non-forcing boundary
+    colourings at LB(c*(k), k) (so any Rado number exceeds LB), establishes the
+    least valid cutoff nu(k) = c*(k) + 1 (odd k) or c*(k) + 2 (even k), and
+    settles the Kim-Song-Hwang (2023) conjecture nu(5) = 66 with R(66, 5) = 19.
+    Main results: 6 of 6 in pure-kernel core Lean 4 (100%, all 6 compared in
+    Palomar). Abstract claims: 6 of 6 (100%). Generated and checked by AI
+    research agents built and directed by Tyler B. Hughes. No human
+    mathematician has yet refereed the proof. The companion paper and
+    verification archive are available at
+    https://mathdiscoveries.org/results/rado-numbers-last-exception.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -72,8 +61,9 @@ sources:
       work formalizes and compares all 6; the formalization presents no result
       that the paper does not. The general lower bound LB(c, k) is Lemma 2 of
       Martinelli and Schaal (2007), listed above. Prior results proved here a
-      second time: the case k = 3 of Kezdy, Snevily and White (2009) and
-      Theorem 1 of Kim, Song and Hwang (2023), listed below. Not found in the
+      second time: the case k = 3 of Kezdy, Snevily and White (2009), the case
+      k = 4 of Guo (2010), and Theorem 1 of Kim, Song and Hwang (2023), listed
+      below. Not found in the
       literature searches logged (arXiv, zbMATH Open, DataCite, CORE, Zenodo,
       HAL, OSF, GitHub, and a 5-query Google Scholar sweep on 2026-11-22; full
       text of Myers 2015 thesis and paywalled Kim-Song-Hwang 2026 remain unread
@@ -122,8 +112,14 @@ sources:
       - "S. Guo"
     type: "paper"
     location: "Ars Combinatoria 94 (2010), 257-264"
-    relationship: "background"
-    note: "Shows R(c, 4) = LB(c, 4) for even c >= 34; settles nu(4) = 30 together with the 2023 remark."
+    relationship: "independently-proves"
+    note: >-
+      Shows R(c, 4) = LB(c, 4) for even c >= 34 (from the zbMATH review,
+      Zbl 1240.05300; full text unread [to check]). This is the k = 4,
+      c >= 34 case of rado_eq_LB, and with the Kim-Song-Hwang (2023) Remark
+      it gives nu(4) = 30, the k = 4 case of nu_iff and nu_least_valid; both
+      are proved here independently (the reflection proof does not use Guo's
+      argument).
     author_endorsement: "not-contacted"
 
 related_formalizations: []
@@ -132,20 +128,22 @@ status:
   scope: >-
     Complete, unconditional proof of all 6 of 6 main results (and 6 of 6
     abstract claims) of the companion paper in pure core Lean 4 (zero Mathlib
-    imports, 68 verified declarations, 9 compared theorems in comparator.json):
+    imports, 68 verified theorems, 12 compared theorems in comparator.json):
     (1) Theorem 1: the companion paper's reflection proof of the upper half
     R(c, k) = LB(c, k) for every valid c > c*(k) (where Valid c k means k odd
     or c even), combined with Martinelli and Schaal's (2007, Lemma 2) general
     lower bound LB(c, k), plus explicit boundary colourings establishing
-    non-forcing at LB(c*(k), k), i.e., ¬ Forced (c*(k)) k (LB (c*(k)) k)
-    (finite existence of R(c*(k), k) itself is not formalized); (2) Corollary
-    2: the threshold equivalence nu_iff and exact least valid cutoffs for
-    k = 3..10; (3) Corollary 3: the Kim-Song-Hwang (2023) conjecture
-    nu(5) = 66; (4) Theorems 4 and 5: reflected-equation forcing on
-    [1, n1(k, b)] for b >= k + 1 and [1, N2(k, b)] for 1 <= b <= k; and
-    (5) Lemma 6: the arithmetic reflection bridge connecting N = LB(c, k) to
-    n1(k, b) and N2(k, b). Does not determine individual Rado numbers R(c, k)
-    for exceptions c <= c*(k) or formalize finite existence of R(c*(k), k).
+    non-forcing at LB(c*(k), k) and that every Rado number R of (c*(k), k)
+    satisfies LB(c*(k), k) < R (rado_last_exception_rado; finite existence of
+    R(c*(k), k) itself is not formalized); (2) Corollary 2: the threshold
+    equivalence nu_iff, least valid cutoff nu_least_valid, and small values
+    for k = 3..10; (3) Corollary 3: the Kim-Song-Hwang (2023) conjecture
+    nu(5) = 66 and R(66, 5) = 19 (rado_66_5); (4) Theorems 4 and 5:
+    reflected-equation forcing on [1, n1(k, b)] for b >= k + 1 and
+    [1, N2(k, b)] for 1 <= b <= k; and (5) Lemma 6: the arithmetic reflection
+    bridge connecting N = LB(c, k) to n1(k, b) and N2(k, b). Does not
+    determine individual Rado numbers R(c, k) for exceptions c <= c*(k) or
+    formalize finite existence of R(c*(k), k).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -220,11 +218,11 @@ alignment:
       module: "Challenge"
       status: proved
       note: "R(c, 5) = LB(c, 5) for all c >= 66, and false for c = 65."
-    - source: "Least valid cutoffs nu(k) = c*(k) + 1 (odd k), c*(k) + 2 (even k) = 13, 30, 66, 104, 183, 250, 388, 492 for k = 3..10"
+    - source: "Arithmetic values c*(k) + 1 (odd k), c*(k) + 2 (even k) = 13, 30, 66, 104, 183, 250, 388, 492 for k = 3..10"
       lean: "RadoNuChallenge.nu_small_values"
       module: "Challenge"
       status: proved
-      note: "Direct kernel decide check of the least valid cutoff values (since c*(k) is even for even k, c*(k) + 1 is odd/invalid and c*(k) + 2 is the least valid c > c*(k))."
+      note: "Direct kernel decide check of c*(k) + 1 (odd k) and c*(k) + 2 (even k) for k = 3..10; nu_least_valid proves these equal the least valid cutoffs nu(k)."
     - source: "Theorem 4: Reflected-equation forcing on [1, n1(k, b)] for every k >= 3 and parity-compatible b >= k + 1"
       lean: "RadoNuChallenge.reflected_forcing_large"
       module: "Challenge"
@@ -240,3 +238,18 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Unconditional core Lean 4 proof (RadoNu.lemmaA) showing c = (k - 2)(LB(c, k) + 1) + b with b >= 1, parity-compatible, and LB(c, k) >= n1(k, b) or N2(k, b)."
+    - source: "Theorem 1 (Rado-number form): R(c, k) = LB(c, k) for every valid c > c*(k), non-forcing at LB(c*(k), k), and any Rado number R for (c*(k), k) satisfies R > LB(c*(k), k)"
+      lean: "RadoNuChallenge.rado_last_exception_rado"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional core Lean 4 proof (RadoNu.R17_3_1_rado); finite existence of R(c*(k), k) itself is not formalized."
+    - source: "Corollary 2 (Least valid cutoff): nu(k) = c*(k) + 1 (odd k), c*(k) + 2 (even k) is valid, forces R(c, k) = LB(c, k) for all valid c >= nu(k), and is the least valid cutoff"
+      lean: "RadoNuChallenge.nu_least_valid"
+      module: "Challenge"
+      status: proved
+      note: "Directly formalizes the least-valid-cutoff formula of Corollary 2 for every k >= 3 using RadoNu.nu_iff and RadoNu.valid_cstar."
+    - source: "Corollary 3 instance: R(66, 5) = LB(66, 5) = 19"
+      lean: "RadoNuChallenge.rado_66_5"
+      module: "Challenge"
+      status: proved
+      note: "Direct instance RadoNu.rado_66_5 at k = 5, c = 66."
