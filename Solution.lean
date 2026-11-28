@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
 public import RadoNu
@@ -30,6 +34,24 @@ def IsRado (c k R : Nat) : Prop := Forced c k R ∧ ∀ n, n < R → ¬ Forced c
 
 /-- `c` is valid for `k`: `k` is odd or `c` is even. -/
 def Valid (c k : Nat) : Prop := k % 2 = 1 ∨ c % 2 = 0
+
+/-- A 2-colouring of `[1, N]` is good for the reflected equation `x + y = k z + b` when no
+solution in `[1, N]^3` is monochromatic. -/
+def Good (k b N : Nat) (col : Nat → Bool) : Prop :=
+  ∀ x y z : Nat, 1 ≤ x → x ≤ N → 1 ≤ y → y ≤ N → 1 ≤ z → z ≤ N →
+    x + y = k * z + b → ¬ (col x = col y ∧ col y = col z)
+
+/-- `h0(k, b) = ceil((k + b) / 2)`. -/
+def h0 (k b : Nat) : Nat := (k + b + 1) / 2
+
+/-- Reflected-equation forcing interval `n1(k, b) = ceil((k * h0(k, b) + b) / 2)` for `b ≥ k + 1`. -/
+def n1 (k b : Nat) : Nat := (k * h0 k b + b + 1) / 2
+
+/-- Least `j ≥ k + 1` with `k * j + b` even. -/
+def j0 (k b : Nat) : Nat := if (k * (k + 1) + b) % 2 = 0 then k + 1 else k + 2
+
+/-- Reflected-equation forcing interval `N2(k, b) = (k * j0(k, b) + b) / 2` for `1 ≤ b ≤ k`. -/
+def N2 (k b : Nat) : Nat := (k * j0 k b + b) / 2
 
 theorem rado_last_exception (k : Nat) (hk : 3 ≤ k) :
     (∀ c : Nat, cstar k < c → (k % 2 = 1 ∨ c % 2 = 0) →
@@ -69,5 +91,20 @@ theorem nu_small_values :
     cstar 6 + 2 = 104 ∧ cstar 7 + 1 = 183 ∧ cstar 8 + 2 = 250 ∧
     cstar 9 + 1 = 388 ∧ cstar 10 + 2 = 492 :=
   RadoNu.nu_small_values
+
+theorem reflected_forcing_large {k b : Nat} (hk : 3 ≤ k) (hb : k + 1 ≤ b)
+    (hpar : k % 2 = 0 → b % 2 = 0) (col : Nat → Bool) :
+    ¬ Good k b (n1 k b) col :=
+  RadoNu.thm1 hk hb hpar col
+
+theorem reflected_forcing_small {k b : Nat} (hk : 3 ≤ k) (hb1 : 1 ≤ b) (hbk : b ≤ k)
+    (hpar : k % 2 = 0 → b % 2 = 0) (col : Nat → Bool) :
+    ¬ Good k b (N2 k b) col :=
+  RadoNu.thm2 hk hb1 hbk hpar col
+
+theorem reflection_bridge {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c) (hval : Valid c k) :
+    ∃ b, 1 ≤ b ∧ c = (k - 2) * (LB c k + 1) + b ∧ (k % 2 = 0 → b % 2 = 0) ∧
+      (k + 1 ≤ b → n1 k b ≤ LB c k) ∧ (b ≤ k → N2 k b ≤ LB c k) :=
+  RadoNu.lemmaA hk hc hval
 
 end RadoNuChallenge

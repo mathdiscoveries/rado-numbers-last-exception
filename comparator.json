@@ -7,7 +7,10 @@
     "RadoNuChallenge.not_forced_cstar",
     "RadoNuChallenge.nu_iff",
     "RadoNuChallenge.nu_5_eq_66",
-    "RadoNuChallenge.nu_small_values"
+    "RadoNuChallenge.nu_small_values",
+    "RadoNuChallenge.reflected_forcing_large",
+    "RadoNuChallenge.reflected_forcing_small",
+    "RadoNuChallenge.reflection_bridge"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]

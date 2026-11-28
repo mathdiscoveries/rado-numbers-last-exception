@@ -1,10 +1,13 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
 /-!
 # `RadoNu`: Exact Two-Colour Rado Last Exception `ν(k)` for All `k ≥ 3`
 
-Port of `docs/shadow/round18/R18-5/R17_3_1.lean` (core Lean 4.35.0, no Mathlib
-imports) into the unified `lean/` factory.
+Core Lean 4.35.0 formalization (zero external dependencies, zero Mathlib imports).
 
 Source of the proof: `docs/shadow/round17/R17-3/candidates.json` (`R17-3-1`) and
 `theorem_R17-3-1.md`, sections 2 to 5, read line by line in

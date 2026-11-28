@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
 /-!
@@ -16,22 +20,30 @@ Definitions (following Martinelli and Schaal 2007; Kim, Song, and Hwang 2023):
   `x + y + c = k z` in `[1, n]³`.
 * `Forced c k n`: every 2-colouring of `[1, n]` has a monochromatic solution.
 * `IsRado c k R`: `R` is the least `n` with `Forced c k n`.
+* `Good k b N col`: `col` avoids monochromatic solutions of the reflected equation
+  `x + y = k z + b` in `[1, N]³`.
+* `n1 k b = ⌈(k ⌈(k + b)/2⌉ + b)/2⌉` and `N2 k b = (k j0(k, b) + b)/2`: reflected-equation
+  forcing intervals for `b ≥ k + 1` and `1 ≤ b ≤ k`.
 
-Main theorems compared by Palomar:
-1. `rado_last_exception`: Unconditional both-halves characterization written out in
-   explicit quantifiers for every `k ≥ 3`.
+Main theorems compared by Palomar (covering all 6 of 6 main results of the companion paper):
+1. `rado_last_exception`: Unconditional both-halves characterization (Theorem 1) written
+   out in explicit quantifiers for every `k ≥ 3`.
 2. `rado_eq_LB`: Upper half — `R(c, k) = LB(c, k)` for every `k ≥ 3` and every valid
-   `c > c*(k)`.
+   `c > c*(k)` (Theorem 1(1)).
 3. `not_forced_cstar`: Boundary colouring — `c*(k)` is an exception:
-   `[1, LB(c*(k), k)]` admits a 2-colouring with no monochromatic solution.
-4. `nu_iff`: Exact threshold equivalence over all natural-number cutoffs `v` —
+   `[1, LB(c*(k), k)]` admits a 2-colouring with no monochromatic solution (Theorem 1(2)).
+4. `nu_iff`: Exact threshold equivalence (Corollary 2) over all natural-number cutoffs `v` —
    `R(c, k) = LB(c, k)` holds for all valid `c ≥ v` if and only if `c*(k) < v`.
-   Thus the least integer cutoff is `c*(k) + 1`, while the least *valid* cutoff `ν(k)`
-   (requiring `Valid (ν(k)) k`, i.e., even for even `k`) is `c*(k) + 1` for odd `k`
-   and `c*(k) + 2` for even `k`.
-5. `nu_5_eq_66`: Settlement of the Kim–Song–Hwang (2023) conjecture `ν(5) = 66`.
+5. `nu_5_eq_66`: Settlement of the Kim–Song–Hwang (2023) conjecture `ν(5) = 66` (Corollary 3).
 6. `nu_small_values`: Exact least valid cutoffs `ν(k) = 13, 30, 66, 104, 183, 250, 388, 492`
    for `k = 3..10`.
+7. `reflected_forcing_large`: Reflected-equation forcing on `[1, n1(k, b)]` for every
+   `k ≥ 3` and parity-compatible `b ≥ k + 1` (Theorem 4).
+8. `reflected_forcing_small`: Reflected-equation forcing on `[1, N2(k, b)]` for every
+   `k ≥ 3` and parity-compatible `1 ≤ b ≤ k` (Theorem 5).
+9. `reflection_bridge`: Arithmetic reflection bridge showing `N = LB(c, k)` satisfies
+   `c = (k - 2)(N + 1) + b` and meets `n1(k, b)` or `N2(k, b)` for every valid `c > c*(k)`
+   (Lemma 6).
 -/
 
 @[expose] public section
@@ -58,6 +70,24 @@ def IsRado (c k R : Nat) : Prop := Forced c k R ∧ ∀ n, n < R → ¬ Forced c
 
 /-- `c` is valid for `k`: `k` is odd or `c` is even. -/
 def Valid (c k : Nat) : Prop := k % 2 = 1 ∨ c % 2 = 0
+
+/-- A 2-colouring of `[1, N]` is good for the reflected equation `x + y = k z + b` when no
+solution in `[1, N]^3` is monochromatic. -/
+def Good (k b N : Nat) (col : Nat → Bool) : Prop :=
+  ∀ x y z : Nat, 1 ≤ x → x ≤ N → 1 ≤ y → y ≤ N → 1 ≤ z → z ≤ N →
+    x + y = k * z + b → ¬ (col x = col y ∧ col y = col z)
+
+/-- `h0(k, b) = ceil((k + b) / 2)`. -/
+def h0 (k b : Nat) : Nat := (k + b + 1) / 2
+
+/-- Reflected-equation forcing interval `n1(k, b) = ceil((k * h0(k, b) + b) / 2)` for `b ≥ k + 1`. -/
+def n1 (k b : Nat) : Nat := (k * h0 k b + b + 1) / 2
+
+/-- Least `j ≥ k + 1` with `k * j + b` even. -/
+def j0 (k b : Nat) : Nat := if (k * (k + 1) + b) % 2 = 0 then k + 1 else k + 2
+
+/-- Reflected-equation forcing interval `N2(k, b) = (k * j0(k, b) + b) / 2` for `1 ≤ b ≤ k`. -/
+def N2 (k b : Nat) : Nat := (k * j0 k b + b) / 2
 
 /-- Complete unconditional both-halves characterization for every `k ≥ 3`, with all
 quantifiers expanded explicitly. -/
@@ -109,6 +139,28 @@ theorem nu_small_values :
     cstar 3 + 1 = 13 ∧ cstar 4 + 2 = 30 ∧ cstar 5 + 1 = 66 ∧
     cstar 6 + 2 = 104 ∧ cstar 7 + 1 = 183 ∧ cstar 8 + 2 = 250 ∧
     cstar 9 + 1 = 388 ∧ cstar 10 + 2 = 492 := by
+  sorry
+
+/-- Theorem 4 (Reflected-Equation Forcing for `b ≥ k + 1`): no 2-colouring of
+`[1, n1(k, b)]` avoids monochromatic solutions of `x + y = k z + b`. -/
+theorem reflected_forcing_large {k b : Nat} (hk : 3 ≤ k) (hb : k + 1 ≤ b)
+    (hpar : k % 2 = 0 → b % 2 = 0) (col : Nat → Bool) :
+    ¬ Good k b (n1 k b) col := by
+  sorry
+
+/-- Theorem 5 (Reflected-Equation Forcing for `1 ≤ b ≤ k`): no 2-colouring of
+`[1, N2(k, b)]` avoids monochromatic solutions of `x + y = k z + b`. -/
+theorem reflected_forcing_small {k b : Nat} (hk : 3 ≤ k) (hb1 : 1 ≤ b) (hbk : b ≤ k)
+    (hpar : k % 2 = 0 → b % 2 = 0) (col : Nat → Bool) :
+    ¬ Good k b (N2 k b) col := by
+  sorry
+
+/-- Lemma 6 (Arithmetic Reflection Bridge): for every `k ≥ 3` and valid `c > c*(k)`,
+`c = (k - 2) * (LB(c, k) + 1) + b` with `b ≥ 1`, parity-compatible, and
+`LB(c, k)` meets `n1(k, b)` (when `b ≥ k + 1`) or `N2(k, b)` (when `b ≤ k`). -/
+theorem reflection_bridge {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c) (hval : Valid c k) :
+    ∃ b, 1 ≤ b ∧ c = (k - 2) * (LB c k + 1) + b ∧ (k % 2 = 0 → b % 2 = 0) ∧
+      (k + 1 ≤ b → n1 k b ≤ LB c k) ∧ (b ≤ k → N2 k b ≤ LB c k) := by
   sorry
 
 end RadoNuChallenge
