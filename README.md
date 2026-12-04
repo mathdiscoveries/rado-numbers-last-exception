@@ -8,6 +8,14 @@ $$c^*(k) = \begin{cases} \dfrac{k(k^2 + k - 4)}{2} & (k \text{ odd}), \\[6pt] \d
 
 so that $R(c, k) = \mathrm{LB}(c, k)$ for every valid $c > c^*(k)$ (where valid means $k$ odd or $c$ even), while $[1, \mathrm{LB}(c^*(k), k)]$ admits a 2-colouring with no monochromatic solution (`¬ Forced (cstar k) k (LB (cstar k) k)`, so $c^*(k)$ is an exception to $R(c, k) = \mathrm{LB}(c, k)$; finite existence of $R(c^*(k), k)$ itself is not formalized). In `nu_iff`, the property "$R(c, k) = \mathrm{LB}(c, k)$ for all valid $c \ge v$" holds for all natural-number cutoffs $v > c^*(k)$ (so the least integer cutoff is $c^*(k) + 1$), while restricting to valid cutoffs (`Valid (ν(k)) k`, i.e., even when $k$ is even) gives the least valid cutoff $\nu(k) = c^*(k) + 1$ for odd $k$ and $c^*(k) + 2$ for even $k$, namely $13, 30, 66, 104, 183, 250, 388, 492, \dots$ for $k = 3, \dots, 10$, settling the conjecture $\nu(5) = 66$ of Kim, Song, and Hwang (2023).
 
+## Prior Work and Antecedents
+
+- **Bernie Martinelli and Daniel Schaal**, *"On Generalized Schur Numbers for x_1 + x_2 + c = kx_3"* (Ars Combinatoria 85 (2007), 33-42) — Formalizes Lemma 2 (p. 36), which establishes the general lower bound LB(c, k) = ceil((2 ceil((c + 2)/k) + c)/k) for all positive integers c and k via a two-block colouring (lower_col / lower in RadoNu/RadoNu.lean). Note that Lemma 3 (p. 37) treats...
+- **Byeong Moon Kim, Byung Chul Song, and Woonjae Hwang**, *"Two-color Rado number of x + y + c = kz for large c"* (`https://doi.org/10.1016/j.disc.2023.113597`) — Establishes R(c, k) = LB(c, k) above an asymptotic threshold (Theorem 1: every k >= 5 and every valid c >= 2k^3 + 2k^2 - k) and poses determining the exact threshold nu(k), including the conjecture nu(5) = 66. Theorem 1 is a case of rado_eq_LB, proved here...
+- **S. Jones and D. Schaal**, *"Two-color Rado numbers for x + y + c = kz"* (`https://doi.org/10.1016/j.disc.2004.06.022`).
+- **A. Kézdy, H. Snevily, and S. White**, *"Generalized Schur numbers for x_1 + x_2 + c = 3x_3"* (Electronic Journal of Combinatorics 16 (2009), 1-13) — Determines the k = 3 case nu(3) = 13, which is the k = 3 entry of nu_small_values and the k = 3 case of rado_eq_LB, proved here independently.
+- **S. Guo**, *"Two-color Rado number for x + y + c = 4z"* (Ars Combinatoria 94 (2010), 257-264) — Shows R(c, 4) = LB(c, 4) for even c >= 34 (from the zbMATH review, Zbl 1240.05300; full text unread [to check]). This is the k = 4, c >= 34 case of rado_eq_LB, and with the Kim-Song-Hwang (2023) Remark it gives nu(4) = 30, the k = 4 case of nu_iff and...
+
 ## Provenance & Review Status
 
 - **Author:** Tyler B. Hughes (`mathdiscoveries.org/results/rado-numbers-last-exception`)
