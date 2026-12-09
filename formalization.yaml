@@ -14,8 +14,7 @@ project:
     least valid cutoff nu(k) = c*(k) + 1 (odd k) or c*(k) + 2 (even k), and
     settles the Kim-Song-Hwang (2023) conjecture nu(5) = 66 with R(66, 5) = 19.
     Main results: 6 of 6 in pure-kernel core Lean 4 (100%, all 6 compared in
-    Palomar). Abstract claims: 6 of 6 (100%). Generated and checked by AI
-    research agents built and directed by Tyler B. Hughes. No human
+    Palomar). Abstract claims: 6 of 6 (100%). Generated and checked by AI systems built and directed by Tyler B. Hughes. No human
     mathematician has yet refereed the proof. The companion paper and
     verification archive are available at
     https://mathdiscoveries.org/results/rado-numbers-last-exception.
@@ -67,7 +66,7 @@ sources:
       literature searches logged (arXiv, zbMATH Open, DataCite, CORE, Zenodo,
       HAL, OSF, GitHub, and a 5-query Google Scholar sweep on 2026-11-22; full
       text of Myers 2015 thesis and paywalled Kim-Song-Hwang 2026 remain unread
-      [to check]). AI research agents built and directed by Tyler B. Hughes
+      [to check]). AI systems built and directed by Tyler B. Hughes
       generated and checked this work. No human mathematician has yet refereed
       the proof.
     author_endorsement: "participated"
@@ -152,9 +151,9 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
+      framework: "AI systems built and directed by Tyler B. Hughes"
       tool_setup: >-
-        AI research agents built and directed by Tyler B. Hughes derived the
+        AI systems built and directed by Tyler B. Hughes derived the
         reflection proof of the upper half and built and verified the core
         Lean 4 formalization.
       cost:
@@ -164,7 +163,7 @@ automation:
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    Generated and checked by AI research agents built and directed by Tyler B.
+    Generated and checked by AI systems built and directed by Tyler B.
     Hughes. No human mathematician has yet refereed the proof.
 
 fidelity:
@@ -252,3 +251,5 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Direct instance RadoNu.rado_66_5 at k = 5, c = 66."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Bernie Martinelli, Byeong Moon Kim, S. Jones, and A. Kézdy and cited authors in sources."
