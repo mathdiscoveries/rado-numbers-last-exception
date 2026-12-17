@@ -1,17 +1,16 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
 -/
 module
 
 /-!
 # `RadoNu`: Exact Two-Colour Rado Last Exception `ν(k)` for All `k ≥ 3`
 
-Core Lean 4.35.0 formalization (zero external dependencies, zero Mathlib imports).
-
-Source of the proof: `docs/shadow/round17/R17-3/candidates.json` (`R17-3-1`) and
-`theorem_R17-3-1.md`, sections 2 to 5, read line by line in
-`docs/shadow/round17/R17-3/falsify/verdict.md` and `review/review.md`.
+Self-contained core Lean 4.35.0 formalization (zero Mathlib imports)
+determining the exact last exception `c*(k)` and threshold `ν(k)` for the
+2-colour Rado number `R(c, k)` of `x + y + c = k z` for every `k ≥ 3`.
 
 Definitions (Kim, Song and Hwang, *Discrete Math.* 346 (2023) 113597):
 * `R(c, k)`: the least `R` such that every 2-colouring of `[1, R]` has a
@@ -20,12 +19,11 @@ Definitions (Kim, Song and Hwang, *Discrete Math.* 346 (2023) 113597):
 * `c*(k) = k(k^2 + k - 4)/2` for odd `k`, `k(k^2 - 2)/2` for even `k`.
 * `c` is valid for `k` when `k` is odd or `c` is even.
 
-`R17-3-1`: for every `k >= 3`, `R(c, k) = LB(c, k)` for every valid `c > c*(k)`,
+Main result: for every `k >= 3`, `R(c, k) = LB(c, k)` for every valid `c > c*(k)`,
 and `R(c*(k), k) > LB(c*(k), k)`.
 
 Layout:
-* `namespace T2`: the lower half, `R(c*(k), k) > LB(c*(k), k)` (ported verbatim
-  from `docs/shadow/round17/R17-5/T2.lean` / `docs/shadow/round18/R18-5/R17_3_1.lean`).
+* `namespace T2`: the lower half, `R(c*(k), k) > LB(c*(k), k)`.
 * Part A: the reflected equation `x + y = k z + b`, the forcing rule, Lemmas 0, S, E, F.
 * Part B: Theorem 1 (`b >= k + 1`) and Theorem 2 (`1 <= b <= k`).
 * Part C: Lemma A, the reflection `x -> N + 1 - x`, the upper bound
@@ -39,7 +37,7 @@ All `#print axioms` checks live in `RadoNu/Verify.lean`.
 
 namespace RadoNu
 
-/-! # The lower half: T2 (round 17, R17-5), definitions and proof unchanged -/
+/-! # The lower half: explicit boundary colouring avoiding monochromatic solutions -/
 
 namespace T2
 
@@ -357,7 +355,7 @@ end T2
 open T2 (LB cstar)
 
 /-! ## Part A: the reflected equation x + y = k z + b; the forcing rule;
-Lemmas 0, S, E, F (theorem_R17-3-1.md, sections 2 and 3)
+Lemmas 0, S, E, F (companion paper, reflected-equation forcing lemmas)
 
 In Parts A and B blue is `false` and red is `true`. -/
 
@@ -703,7 +701,7 @@ theorem lemmaF {k b N t Hs : Nat} {col : Nat → Bool} (c : Ctx k b N t col)
   rw [c.red] at h
   exact absurd h (by decide)
 
-/-! ## Part B: Theorems 1 and 2 (theorem_R17-3-1.md, section 4) -/
+/-! ## Part B: Reflected-equation forcing theorems (Theorems 4 and 5) -/
 
 
 theorem Good.mono {k b n N : Nat} {col : Nat → Bool} (h : n ≤ N)
@@ -959,7 +957,7 @@ theorem thm2 {k b : Nat} (hk : 3 ≤ k) (hb1 : 1 ≤ b) (hbk : b ≤ k)
   · exact thm2_aux hk hb1 hbk hpar (good_not g) (by simp [h1])
 
 /-! ## Part C: Lemma A, the reflection, the Martinelli-Schaal lower bound, and
-the theorem (theorem_R17-3-1.md, section 5) -/
+the main theorem (companion paper, arithmetic bridge and Theorem 1) -/
 
 /-! ## The statement's definitions -/
 
@@ -1207,7 +1205,7 @@ theorem rado_eq_LB {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c)
   ⟨upper hk hc hval, fun _ hn => lower (by omega) hn⟩
 
 /-- R(c*(k), k) > LB(c*(k), k): some 2-colouring of [1, LB(c*(k), k)] has no
-monochromatic solution (T2, round 17). -/
+monochromatic solution. -/
 theorem not_forced_cstar {k : Nat} (hk : 3 ≤ k) :
     ¬ Forced (cstar k) k (LB (cstar k) k) := by
   intro hf
@@ -1223,7 +1221,7 @@ theorem valid_cstar {k : Nat} (hk : 3 ≤ k) : Valid (cstar k) k := by
     rw [T2.cstar_even (j := k / 2) (by omega) (by omega)]
     exact even_mul (by omega)
 
-/-- **R17-3-1**, with every notion written out. For every k >= 3:
+/-- **Main theorem (Theorem 1)**, with every notion written out. For every k >= 3:
 (1) for every valid c > c*(k) (k odd or c even), every 2-colouring of
 [1, LB(c, k)] has a monochromatic solution of x + y + c = k z, and some
 2-colouring of [1, LB(c, k) - 1] has none, so R(c, k) = LB(c, k);
@@ -1248,7 +1246,7 @@ theorem R17_3_1 (k : Nat) (hk : 3 ≤ k) :
       lower_col (by omega) x y z hx hy hz e⟩,
     T2.T2 k hk⟩
 
-/-- **R17-3-1** in terms of the Rado number: for every k >= 3,
+/-- **Main theorem (Theorem 1)** in terms of the Rado number: for every k >= 3,
 R(c, k) = LB(c, k) for every valid c > c*(k), and R(c*(k), k) > LB(c*(k), k):
 [1, LB(c*(k), k)] is not forced, so any Rado number of c*(k) exceeds
 LB(c*(k), k). -/
@@ -1277,8 +1275,8 @@ theorem nu_iff (k : Nat) (hk : 3 ≤ k) (v : Nat) :
 
 /-! ## Small values against the text (kernel `decide`) -/
 
-/-- `nu(k) = c*(k) + 1` (`k` odd), `c*(k) + 2` (`k` even) for `k = 3..10`:
-`13, 30, 66, 104, 183, 250, 388, 492`. -/
+/-- Arithmetic values `c*(k) + 1` (`k` odd), `c*(k) + 2` (`k` even) for `k = 3..10`:
+`13, 30, 66, 104, 183, 250, 388, 492` (a closed arithmetic evaluation). -/
 theorem nu_small_values :
     cstar 3 + 1 = 13 ∧ cstar 4 + 2 = 30 ∧ cstar 5 + 1 = 66 ∧
     cstar 6 + 2 = 104 ∧ cstar 7 + 1 = 183 ∧ cstar 8 + 2 = 250 ∧

@@ -7,10 +7,13 @@ module
 /-!
 # Palomar Challenge: The Last Exception for Two-Colour Rado Numbers (`x + y + c = k z`)
 
-Self-contained pure core Lean 4 statements (zero external dependencies, zero Mathlib
-imports, zero `sorry` in `Solution`, zero `native_decide`, standard axioms only)
+Self-contained pure core Lean 4 statements (zero Mathlib imports, core prelude only)
 determining the exact last exception `c*(k)` and threshold `ν(k)` for the 2-colour
 Rado number `R(c, k)` of the linear equation `x + y + c = k z` for every `k ≥ 3`.
+The theorems below are intentional `sorry` placeholders for Palomar Comparator;
+`Solution.lean` and the `RadoNu` library prove them with zero `sorry` and zero
+`native_decide`, and the 76 public theorems of the `RadoNu` library, audited in
+`RadoNu/Verify.lean`, use standard axioms only.
 
 Definitions (following Martinelli and Schaal 2007; Kim, Song, and Hwang 2023):
 * `LB c k = ⌈(2 ⌈(c + 2)/k⌉ + c)/k⌉`: the Martinelli–Schaal lower bound.
@@ -25,8 +28,7 @@ Definitions (following Martinelli and Schaal 2007; Kim, Song, and Hwang 2023):
 * `n1 k b = ⌈(k ⌈(k + b)/2⌉ + b)/2⌉` and `N2 k b = (k j0(k, b) + b)/2`: reflected-equation
   forcing intervals for `b ≥ k + 1` and `1 ≤ b ≤ k`.
 
-Main theorems compared by Palomar (covering all 6 of 6 main results of the companion paper,
-across 12 theorems):
+Statements for comparison (7 of 7 numbered results; 12 theorems + 1 closed arithmetic evaluation):
 1. `rado_last_exception`: Unconditional both-halves characterization (Theorem 1) written
    out in explicit quantifiers for every `k ≥ 3`.
 2. `rado_last_exception_rado`: Theorem 1 in Rado-number form — upper half, non-forcing at
@@ -42,7 +44,7 @@ across 12 theorems):
 7. `nu_5_eq_66`: Settlement of the Kim–Song–Hwang (2023) conjecture `ν(5) = 66` (Corollary 3).
 8. `rado_66_5`: Corollary 3 instance `R(66, 5) = 19`.
 9. `nu_small_values`: Arithmetic values `c*(k) + 1` (odd `k`), `c*(k) + 2` (even `k`)
-   equal `13, 30, 66, 104, 183, 250, 388, 492` for `k = 3..10` (matching `ν(k)`).
+   equal `13, 30, 66, 104, 183, 250, 388, 492` for `k = 3..10` (closed arithmetic).
 10. `reflected_forcing_large`: Reflected-equation forcing on `[1, n1(k, b)]` for every
     `k ≥ 3` and parity-compatible `b ≥ k + 1` (Theorem 4).
 11. `reflected_forcing_small`: Reflected-equation forcing on `[1, N2(k, b)]` for every
@@ -50,6 +52,7 @@ across 12 theorems):
 12. `reflection_bridge`: Arithmetic reflection bridge showing `N = LB(c, k)` satisfies
     `c = (k - 2)(N + 1) + b` and meets `n1(k, b)` or `N2(k, b)` for every valid `c > c*(k)`
     (Lemma 6).
+13. `boundary_value`: one additional point forces a solution at the last exception (Theorem 7).
 -/
 
 @[expose] public section
@@ -142,8 +145,8 @@ theorem nu_5_eq_66 :
     ¬ (∀ c, 65 ≤ c → Valid c 5 → IsRado c 5 (LB c 5)) := by
   sorry
 
-/-- Exact least valid cutoffs `ν(k) = c*(k) + 1` (odd `k`), `c*(k) + 2` (even `k`)
-for `k = 3..10`. -/
+/-- Arithmetic values `c*(k) + 1` (odd `k`), `c*(k) + 2` (even `k`) for `k = 3..10`: a closed
+arithmetic evaluation (validity and leastness of `ν(k)` are `nu_least_valid`). -/
 theorem nu_small_values :
     cstar 3 + 1 = 13 ∧ cstar 4 + 2 = 30 ∧ cstar 5 + 1 = 66 ∧
     cstar 6 + 2 = 104 ∧ cstar 7 + 1 = 183 ∧ cstar 8 + 2 = 250 ∧
@@ -191,6 +194,11 @@ theorem nu_least_valid (k : Nat) (hk : 3 ≤ k) :
 
 /-- Corollary 3 instance: `R(66, 5) = LB(66, 5) = 19`. -/
 theorem rado_66_5 : IsRado 66 5 19 := by
+  sorry
+
+/-- Theorem 7. Exact value at the last exception for every integer multiplier at least three. -/
+theorem boundary_value (k : Nat) (hk : 3 ≤ k) :
+    IsRado (cstar k) k (LB (cstar k) k + 1) := by
   sorry
 
 end RadoNuChallenge

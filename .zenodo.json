@@ -6,7 +6,7 @@
     }
   ],
   "title": "The Last Exception for Two-Colour Rado Numbers of x + y + c = kz",
-  "description": "Companion paper, verification archive, and prior-work search logs: https://mathdiscoveries.org/results/rado-numbers-last-exception. Unconditional pure core Lean 4 formalization (zero external dependencies, zero Mathlib imports, zero sorry, zero native_decide, standard axioms only; 68 audited theorems, 12 compared theorems) determining the exact last exception c*(k) for the 2-colour Rado number R(c, k) of x + y + c = kz for every integer k >= 3, where c*(k) = k(k^2 + k - 4)/2 for odd k and k(k^2 - 2)/2 for even k. Main results: 6 of 6 in pure-kernel core Lean 4 (100%, all 6 compared in Palomar; 0 certificate-only, 0 written-only). Abstract claims: 6 of 6 in pure-kernel core Lean 4 (100%). Both halves are formalized unconditionally: (1) the companion paper's reflection proof (x |-> N+1-x) combined with the general lower bound LB(c, k) of Martinelli and Schaal (2007, Lemma 2) proving R(c, k) = LB(c, k) for every valid c > c*(k) (valid means k odd or c even), via reflected-equation forcing (Theorems 4 and 5) and the arithmetic reflection bridge (Lemma 6); and (2) an explicit boundary colouring showing non-forcing at LB(c*(k), k), i.e., there exists a 2-colouring of [1, LB(c*(k), k)] with no monochromatic solution of x + y + c*(k) = k z (so ¬ Forced (c*(k)) k (LB (c*(k)) k) and every Rado number R of (c*(k), k) satisfies R > LB(c*(k), k); finite existence of R(c*(k), k) itself is not formalized). In nu_iff and nu_least_valid, the property \"R(c, k) = LB(c, k) for all valid c >= v\" holds iff c*(k) < v, establishing the least valid cutoffs nu(k) = 13, 30, 66, 104, 183, 250, 388, 492 for k = 3..10 and settling the Byeong Moon Kim, Byung Chul Song, and Woonjae Hwang (2023) conjecture nu(5) = 66 (with R(66, 5) = 19). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "description": "Companion paper, verification archive, and prior-work search logs: https://mathdiscoveries.org/results/rado-numbers-last-exception. Unconditional pure core Lean 4 formalization (zero Mathlib imports, core prelude only; Solution.lean and the RadoNu library have zero sorry and zero native_decide, while Challenge.lean holds sorry placeholders by design; the 76 public theorems of the RadoNu library are axiom-audited in RadoNu/Verify.lean and use standard axioms only; 13 compared declarations: 12 theorems and 1 closed arithmetic evaluation) determining the exact last exception c*(k) for the 2-colour Rado number R(c, k) of x + y + c = kz for every integer k >= 3, where c*(k) = k(k^2 + k - 4)/2 for odd k and k(k^2 - 2)/2 for even k. Numbered results: 7 of 7 in pure-kernel core Lean 4 (100%, all 7 stated in Challenge.lean for Palomar Comparator; 0 certificate-only, 0 written-only). Both halves are formalized unconditionally: (1) the companion paper's reflection proof (x |-> N+1-x) combined with the general lower bound LB(c, k) of Martinelli and Schaal (2007, Lemma 2) proving R(c, k) = LB(c, k) for every valid c > c*(k) (valid means k odd or c even), via reflected-equation forcing (Theorems 4 and 5) and the arithmetic reflection bridge (Lemma 6); and (2) an explicit boundary colouring showing non-forcing at LB(c*(k), k), i.e., there exists a 2-colouring of [1, LB(c*(k), k)] with no monochromatic solution of x + y + c*(k) = k z (so ¬ Forced (c*(k)) k (LB (c*(k)) k) and every Rado number R of (c*(k), k) satisfies R > LB(c*(k), k)). Theorem 7 (boundary_value) proves the exact value R(c*(k), k) = LB(c*(k), k) + 1 for every k >= 3, including finite existence and minimality. In nu_iff and nu_least_valid, the property \"R(c, k) = LB(c, k) for all valid c >= v\" holds iff c*(k) < v, establishing the least valid cutoffs nu(k) = 13, 30, 66, 104, 183, 250, 388, 492 for k = 3..10 and settling the Byeong Moon Kim, Byung Chul Song, and Woonjae Hwang (2023) conjecture nu(5) = 66 (with R(66, 5) = 19). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -22,6 +22,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25330501",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/rado-numbers-last-exception",
       "relation": "isSupplementTo",
       "resource_type": "other"
@@ -35,7 +40,17 @@
       "identifier": "https://doi.org/10.1016/j.disc.2004.06.022",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.disc.2021.112750",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00373-025-03009-1",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

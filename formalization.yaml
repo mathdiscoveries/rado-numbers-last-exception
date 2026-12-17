@@ -4,20 +4,13 @@ version: "v0.4"
 project:
   name: "The Last Exception for Two-Colour Rado Numbers of x + y + c = kz"
   description: >-
-    Unconditional pure core Lean 4 formalization (zero Mathlib imports, zero
-    sorry, zero native_decide, standard axioms only) determining the exact last
-    exception c*(k) for the 2-colour Rado number R(c, k) of x + y + c = kz for
-    every k >= 3: c*(k) = k(k^2 + k - 4)/2 (odd k) and k(k^2 - 2)/2 (even k).
-    Proves R(c, k) = LB(c, k) for every valid c > c*(k) via reflected-equation
-    forcing and the arithmetic reflection bridge, exhibits non-forcing boundary
-    colourings at LB(c*(k), k) (so any Rado number exceeds LB), establishes the
-    least valid cutoff nu(k) = c*(k) + 1 (odd k) or c*(k) + 2 (even k), and
-    settles the Kim-Song-Hwang (2023) conjecture nu(5) = 66 with R(66, 5) = 19.
-    Main results: 6 of 6 in pure-kernel core Lean 4 (100%, all 6 compared in
-    Palomar). Abstract claims: 6 of 6 (100%). Generated and checked by AI systems built and directed by Tyler B. Hughes. No human
-    mathematician has yet refereed the proof. The companion paper and
-    verification archive are available at
-    https://mathdiscoveries.org/results/rado-numbers-last-exception.
+    For every k >= 3 the last exception to R(c, k) = LB(c, k) occurs at
+    c*(k) = k(k^2 + k - 4)/2 for odd k and k(k^2 - 2)/2 for even k.
+    At this constant the Rado number exceeds the lower bound by exactly one.
+    The least valid cutoff is c*(k) + 1 for odd k and c*(k) + 2 for even k,
+    giving nu(5) = 66. The bundled comparator covers 7 of 7 numbered results
+    in pure core Lean 4. AI systems generated and checked this work. No human mathematician has yet
+    refereed the proof. https://mathdiscoveries.org/results/rado-numbers-last-exception
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -32,12 +25,36 @@ classification:
     - "11B75"
 
 sources:
+  - title: "The Last Exception for Two-Colour Rado Numbers of x + y + c = kz for Every k >= 3"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25330501"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25330501"
+    relationship: "formalizes"
+    note: >-
+      The companion paper. It states and proves in writing every compared
+      statement of this package (7 of 7 numbered results in the companion paper: Theorem 1,
+      Corollaries 2 and 3, Theorems 4 and 5, Lemma 6, and Theorem 7), and the
+      comparator exposes all seven; the formalization presents no result
+      that the paper does not. The general lower bound LB(c, k) is Lemma 2 of
+      Martinelli and Schaal (2007), listed above. Prior results proved here a
+      second time: the case k = 3 of Kezdy, Snevily and White (2009), the case
+      k = 4 of Guo (2010), and Theorem 1 of Kim, Song and Hwang (2023), listed
+      below. Not found in the
+      literature searches logged (arXiv, zbMATH Open, DataCite, CORE, Zenodo,
+      HAL, OSF, GitHub, and a 5-query Google Scholar sweep on 2026-11-22). AI systems
+      generated and checked this work. No human mathematician has yet refereed
+      the proof.
+      Companion page: https://mathdiscoveries.org/results/rado-numbers-last-exception.
+    author_endorsement: "participated"
   - title: "On Generalized Schur Numbers for x_1 + x_2 + c = kx_3"
     authors:
       - "Bernie Martinelli"
       - "Daniel Schaal"
+    id: "https://combinatorialpress.com/article/ars/Volume%20085/vol-85-paper%203.pdf"
     type: "paper"
-    location: "Ars Combinatoria 85 (2007), 33-42"
+    location: "Ars Combinatoria 85 (2007), 33-42 (https://combinatorialpress.com/article/ars/Volume%20085/vol-85-paper%203.pdf)"
     relationship: "formalizes"
     note: >-
       Formalizes Lemma 2 (p. 36), which establishes the general lower bound
@@ -46,30 +63,6 @@ sources:
       Note that Lemma 3 (p. 37) treats negative c; the boundary colouring at
       c*(k) formalized in not_forced_cstar is separate.
     author_endorsement: "not-contacted"
-  - title: "The Last Exception for Two-Colour Rado Numbers of x + y + c = kz for Every k >= 3"
-    authors:
-      - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/rado-numbers-last-exception"
-    type: "paper"
-    location: "https://mathdiscoveries.org/results/rado-numbers-last-exception"
-    relationship: "formalizes"
-    note: >-
-      The companion paper. It states and proves in writing every compared
-      statement of this package (all 6 of 6 main results: Theorem 1,
-      Corollaries 2 and 3, Theorems 4 and 5, and Lemma 6), and the Lean
-      work formalizes and compares all 6; the formalization presents no result
-      that the paper does not. The general lower bound LB(c, k) is Lemma 2 of
-      Martinelli and Schaal (2007), listed above. Prior results proved here a
-      second time: the case k = 3 of Kezdy, Snevily and White (2009), the case
-      k = 4 of Guo (2010), and Theorem 1 of Kim, Song and Hwang (2023), listed
-      below. Not found in the
-      literature searches logged (arXiv, zbMATH Open, DataCite, CORE, Zenodo,
-      HAL, OSF, GitHub, and a 5-query Google Scholar sweep on 2026-11-22; full
-      text of Myers 2015 thesis and paywalled Kim-Song-Hwang 2026 remain unread
-      [to check]). AI systems built and directed by Tyler B. Hughes
-      generated and checked this work. No human mathematician has yet refereed
-      the proof.
-    author_endorsement: "participated"
   - title: "Two-color Rado number of x + y + c = kz for large c"
     authors:
       - "Byeong Moon Kim"
@@ -104,7 +97,7 @@ sources:
     type: "paper"
     location: "Electronic Journal of Combinatorics 16 (2009), 1-13"
     relationship: "independently-proves"
-    note: "Determines the k = 3 case nu(3) = 13, which is the k = 3 entry of nu_small_values and the k = 3 case of rado_eq_LB, proved here independently."
+    note: "Determines the k = 3 case nu(3) = 13, which is the k = 3 entry of nu_small_values and the k = 3 case of rado_eq_LB, proved here independently. Their Section 3 gives R(-b, 3) = n1(3, b) for b >= 4, the k = 3 equality obtained from reflected_forcing_large and the published lower bound."
     author_endorsement: "not-contacted"
   - title: "Two-color Rado number for x + y + c = 4z"
     authors:
@@ -113,36 +106,107 @@ sources:
     location: "Ars Combinatoria 94 (2010), 257-264"
     relationship: "independently-proves"
     note: >-
-      Shows R(c, 4) = LB(c, 4) for even c >= 34 (from the zbMATH review,
-      Zbl 1240.05300; full text unread [to check]). This is the k = 4,
+      Shows R(c, 4) = LB(c, 4) for even c >= 34 (full text read from original
+      journal scans: Theorem 2, p. 258;
+      Zbl 1240.05300). This is the k = 4,
       c >= 34 case of rado_eq_LB, and with the Kim-Song-Hwang (2023) Remark
       it gives nu(4) = 30, the k = 4 case of nu_iff and nu_least_valid; both
       are proved here independently (the reflection proof does not use Guo's
       argument).
     author_endorsement: "not-contacted"
+  - title: "Two-color Rado number of x + y + c = kz for odd c and k with k >= c + 6"
+    authors:
+      - "Byeong Moon Kim"
+      - "Woonjae Hwang"
+      - "Byung Chul Song"
+    id: "https://doi.org/10.1016/j.disc.2021.112750"
+    type: "paper"
+    location: "Discrete Mathematics 345 (2022), 112750"
+    relationship: "background"
+    note: "Background result on the complementary regime of positive odd parameters with k >= c + 6 (publisher abstract and bibliographic record only)."
+    author_endorsement: "not-contacted"
+  - title: "Two and Three-color Rado numbers for x_1+...+x_n=y^2"
+    authors:
+      - "Byeong Moon Kim"
+      - "Byung Chul Song"
+      - "Woonjae Hwang"
+    id: "https://doi.org/10.1007/s00373-025-03009-1"
+    type: "paper"
+    location: "Graphs and Combinatorics (2026). https://doi.org/10.1007/s00373-025-03009-1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Neighbouring background result on Rado numbers for a nonlinear equation (not formalized here)."
+  - title: "Three-colour generalized Schur numbers"
+    authors:
+      - "A. Khamseh"
+      - "M. H. Safareh"
+    id: "arXiv:2611.01714"
+    type: "paper"
+    location: "arXiv:2611.01714 (2026). https://arxiv.org/abs/2611.01714"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Neighbouring background result on three-colour numbers for x + (k-1)y = z with no constant term (not formalized here)."
+  - title: "Off-diagonal Rado number for x+y+c=z and x+qy=z"
+    authors:
+      - "R. Adak"
+      - "Y. Bakshi"
+      - "L. S. Chandran"
+      - "S. G. Nanoti"
+    id: "arXiv:2602.23954"
+    type: "paper"
+    location: "arXiv:2602.23954 (2026). https://arxiv.org/abs/2602.23954"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Neighbouring background result on off-diagonal Rado numbers for a pair of equations (not formalized here)."
+  - title: "Off-diagonal Rado numbers for x+y+c=z and x+y+k=z"
+    authors:
+      - "R. Adak"
+      - "Y. Bakshi"
+      - "L. S. Chandran"
+      - "S. G. Nanoti"
+    id: "arXiv:2603.28216"
+    type: "paper"
+    location: "arXiv:2603.28216 (2026). https://arxiv.org/abs/2603.28216"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Neighbouring background result on off-diagonal Rado numbers for a pair of equations (not formalized here)."
+  - title: "On the two-colour Rado number for sum a_i x_i = c"
+    authors:
+      - "I. Arora"
+      - "S. Dwivedi"
+      - "A. Tripathi"
+    id: "arXiv:2410.16051"
+    type: "paper"
+    location: "arXiv:2410.16051 (2024). https://arxiv.org/abs/2410.16051"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Neighbouring background result on two-colour Rado numbers for a different family of linear equations (not formalized here)."
+  - title: "Symbolic Sets for Proving Bounds on Rado Numbers"
+    authors:
+      - "T. Ahmed"
+      - "L. Zaman"
+      - "C. Bright"
+    id: "arXiv:2505.12085"
+    type: "paper"
+    location: "arXiv:2505.12085 (2025). https://arxiv.org/abs/2505.12085"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Neighbouring background result on three-colour bounds for homogeneous equations ax + by = bz and ax + ay = bz (not formalized here)."
 
 related_formalizations: []
 
 status:
   scope: >-
-    Complete, unconditional proof of all 6 of 6 main results (and 6 of 6
-    abstract claims) of the companion paper in pure core Lean 4 (zero Mathlib
-    imports, 68 verified theorems, 12 compared theorems in comparator.json):
-    (1) Theorem 1: the companion paper's reflection proof of the upper half
-    R(c, k) = LB(c, k) for every valid c > c*(k) (where Valid c k means k odd
-    or c even), combined with Martinelli and Schaal's (2007, Lemma 2) general
-    lower bound LB(c, k), plus explicit boundary colourings establishing
-    non-forcing at LB(c*(k), k) and that every Rado number R of (c*(k), k)
-    satisfies LB(c*(k), k) < R (rado_last_exception_rado; finite existence of
-    R(c*(k), k) itself is not formalized); (2) Corollary 2: the threshold
-    equivalence nu_iff, least valid cutoff nu_least_valid, and small values
-    for k = 3..10; (3) Corollary 3: the Kim-Song-Hwang (2023) conjecture
-    nu(5) = 66 and R(66, 5) = 19 (rado_66_5); (4) Theorems 4 and 5:
-    reflected-equation forcing on [1, n1(k, b)] for b >= k + 1 and
-    [1, N2(k, b)] for 1 <= b <= k; and (5) Lemma 6: the arithmetic reflection
-    bridge connecting N = LB(c, k) to n1(k, b) and N2(k, b). Does not
-    determine individual Rado numbers R(c, k) for exceptions c <= c*(k) or
-    formalize finite existence of R(c*(k), k).
+    Seven of seven numbered results in the companion paper have unconditional proofs in
+    core Lean 4 (76 axiom-audited public theorems of the RadoNu library in RadoNu.lean,
+    BoundaryValue.lean and ChallengeAliases.lean; 13 entries in comparator.json, which are
+    12 theorems and 1 closed arithmetic evaluation).
+    Theorem 1 gives the exact last exception. Corollaries 2 and 3 give the
+    threshold equivalence, its least valid value and the conjectured nu(5) = 66.
+    Theorems 4 and 5 give the two forcing intervals for the reflected equation.
+    Lemma 6 places the required interval inside the original one for every
+    valid c > c*(k). Theorem 7 proves R(c*(k), k) = LB(c*(k), k) + 1 for
+    every k >= 3, including finite existence and minimality.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -151,28 +215,29 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: >-
-        AI systems built and directed by Tyler B. Hughes derived the
-        reflection proof of the upper half and built and verified the core
-        Lean 4 formalization.
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: >-
+        The human author selected the problem scope, built and operated the
+        automated workflow, and curated the published repository without
+        manually authoring or refereeing the proofs; automated AI systems
+        carried out mathematical discovery, proof drafting, core Lean 4
+        formalization, and statement-fidelity checks, while local mechanical
+        proof checking was performed by the Lean 4 kernel and independent
+        Palomar Comparator verification runs after submission.
   spend_usd: "not tracked"
-  notes: >-
-    Generated and checked by AI systems built and directed by Tyler B.
-    Hughes. No human mathematician has yet refereed the proof.
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
-    None: all 6 of 6 main results and all 6 of 6 abstract claims of the
-    companion paper (https://mathdiscoveries.org/results/rado-numbers-last-exception;
-    Theorem 1, Corollaries 2 and 3, Theorems 4 and 5, Lemma 6) are formalized
-    unconditionally in pure core Lean 4 and compared directly in Palomar with
-    exact statement fidelity. Note that nu_iff quantifies over all
+    The comparator includes a statement for each of the seven numbered results
+    in the companion paper. The original registration covers the first six. The added
+    boundary_value states forcing at the claimed length and failure at every
+    smaller length via IsRado. The threshold result nu_iff quantifies over all
     natural-number cutoffs v (giving least integer cutoff c*(k) + 1), while
     requiring Valid nu(k) k (even for even k, matching c*(k) being even when k
     is even) yields the least valid cutoff nu(k) = c*(k) + 1 (odd k) and
@@ -181,12 +246,23 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
+    - "AI systems (automated statement-fidelity assessment)"
   notes: >-
-    Audited by AI review agents for statement fidelity and checked via
-    RadoNu/Verify.lean (zero sorry, zero native_decide, standard axioms
-    propext, Quot.sound, Classical.choice only). No
-    human mathematician has yet refereed the proof.
+    Checked via RadoNu/Verify.lean (the 76 public theorems of the RadoNu
+    library, in RadoNu/RadoNu.lean, RadoNu/BoundaryValue.lean and
+    RadoNu/ChallengeAliases.lean, have zero sorry,
+    zero native_decide, and standard axioms propext, Quot.sound,
+    Classical.choice only; Challenge.lean intentionally holds 13 Palomar
+    Comparator specification sorry placeholders). Independent mechanical Lean
+    checking and automated editorial review are performed through the Palomar
+    submission pipeline. An automated statement-fidelity assessment recorded in
+    RadoNu/fidelity.json documents all 13 formal Lean statements (12 theorems and 1 closed
+    arithmetic evaluation) mapped
+    against their informal mathematical statements, together with
+    hypothesis-satisfiability witness references in RadoNu/Sanity.lean and
+    domain/quantifier signoffs across all 13 claims (sanitized reader copies
+    omit model/harness/session provenance). No human mathematician has yet
+    refereed the proof.
 
 alignment:
   namespace: "RadoNuChallenge"
@@ -195,7 +271,7 @@ alignment:
       lean: "RadoNuChallenge.rado_last_exception"
       module: "Challenge"
       status: proved
-      note: "Unconditional core Lean 4 proof with all quantifiers written out explicitly; second conjunct exhibits a non-monochromatic 2-colouring of [1, LB(c*(k), k)] without claiming finite existence of R(c*(k), k)."
+      note: "Unconditional core Lean 4 proof with all quantifiers written out explicitly; second conjunct exhibits a non-monochromatic 2-colouring of [1, LB(c*(k), k)] at the lower-bound length. Theorem 7 supplies the exact value."
     - source: "Upper half: R(c, k) = LB(c, k) for every k >= 3 and every valid c > c*(k)"
       lean: "RadoNuChallenge.rado_eq_LB"
       module: "Challenge"
@@ -205,7 +281,7 @@ alignment:
       lean: "RadoNuChallenge.not_forced_cstar"
       module: "Challenge"
       status: proved
-      note: "Explicit non-monochromatic 2-colourings of [1, LB(c*(k), k)] for odd and even k (proves ¬ Forced (c*(k)) k (LB (c*(k)) k), so c*(k) is an exception; does not formalize finite existence of R(c*(k), k))."
+      note: "Explicit non-monochromatic 2-colourings of [1, LB(c*(k), k)] for odd and even k (proves ¬ Forced (c*(k)) k (LB (c*(k)) k), so c*(k) is an exception; boundary_value proves its exact Rado number)."
     - source: "Threshold equivalence over all natural-number cutoffs v: R(c, k) = LB(c, k) for all valid c >= v iff c*(k) < v"
       lean: "RadoNuChallenge.nu_iff"
       module: "Challenge"
@@ -240,7 +316,7 @@ alignment:
       lean: "RadoNuChallenge.rado_last_exception_rado"
       module: "Challenge"
       status: proved
-      note: "Unconditional core Lean 4 proof (RadoNu.R17_3_1_rado); finite existence of R(c*(k), k) itself is not formalized."
+      note: "Unconditional core Lean 4 proof (RadoNu.R17_3_1_rado); boundary_value also proves finite existence and the exact value at c*(k)."
     - source: "Corollary 2 (Least valid cutoff): nu(k) = c*(k) + 1 (odd k), c*(k) + 2 (even k) is valid, forces R(c, k) = LB(c, k) for all valid c >= nu(k), and is the least valid cutoff"
       lean: "RadoNuChallenge.nu_least_valid"
       module: "Challenge"
@@ -251,5 +327,9 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Direct instance RadoNu.rado_66_5 at k = 5, c = 66."
-
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Bernie Martinelli, Byeong Moon Kim, S. Jones, and A. Kézdy and cited authors in sources."
+    - source: "Theorem 7. For every integer k >= 3, R(c*(k), k) = LB(c*(k), k) + 1."
+      lean: "RadoNuChallenge.boundary_value"
+      module: "Challenge"
+      status: proved
+      note: "RadoNu.boundary_value gives both forcing and minimality under the sole hypothesis 3 <= k."
+acknowledgements: "Built on pure core Lean 4 (Init prelude only); neighbouring results found in the full prior-work search: B. M. Kim, B. C. Song and W. Hwang, Two and Three-color Rado numbers for x_1+...+x_n=y^2 (doi:10.1007/s00373-025-03009-1, 2026); A. Khamseh and M. H. Safareh, three-colour generalized Schur numbers (arXiv:2611.01714, 2026); R. Adak, Y. Bakshi, L. S. Chandran and S. G. Nanoti, Off-diagonal Rado number for x+y+c=z and x+qy=z (arXiv:2602.23954, 2026); R. Adak, Y. Bakshi, L. S. Chandran and S. G. Nanoti, Off-diagonal Rado numbers for x+y+c=z and x+y+k=z (arXiv:2603.28216, 2026); I. Arora, S. Dwivedi and A. Tripathi, On the two-colour Rado number for sum a_i x_i = c (arXiv:2410.16051, 2024); T. Ahmed, L. Zaman and C. Bright, Symbolic Sets for Proving Bounds on Rado Numbers (arXiv:2505.12085, 2025)."

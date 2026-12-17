@@ -1,0 +1,68 @@
+# `RadoNu`: Exact Two-Colour Rado Last Exception `ν(k)` for All `k ≥ 3`
+
+Unconditional Lean 4 (`v4.35.0`, core Lean prelude with zero Mathlib imports) formalization determining the exact last exception `c*(k)` and least valid threshold `ν(k)` for the two-colour Rado number of `x + y + c = k z` for every `k ≥ 3`, answering the open Remark of Kim, Song, and Hwang (*Discrete Mathematics* 346 (2023) 113597, "determine `ν(k)` for all `k`") and settling their printed conjecture `ν(5) = 66` as the `k = 5` instance.
+
+## Main Results Formalized
+
+For the linear equation `x + y + c = k * z` over positive integers (`x, y, z ∈ [1, n]`, repeats allowed):
+- `LB c k := (2 * ((c + 2 + k - 1) / k) + c + k - 1) / k` — Martinelli and Schaal's (2007) lower bound `⌈(2⌈(c + 2)/k⌉ + c)/k⌉`.
+- `cstar k := if k % 2 = 1 then k * (k * k + k - 4) / 2 else k * (k * k - 2) / 2` — the exact last exception `c*(k)`.
+- `Valid c k := k % 2 = 1 ∨ c % 2 = 0` — validity condition (when `k` is even and `c` is odd, parity colouring avoids monochromatic solutions on every `[1, n]`).
+- `HasMono c k n col` — `col : Nat → Bool` admits a monochromatic solution of `x + y + c = k * z` in `[1, n]^3`.
+- `Forced c k n := ∀ col : Nat → Bool, HasMono c k n col`.
+- `IsRado c k R := Forced c k R ∧ ∀ n, n < R → ¬ Forced c k n`.
+
+1. **Main Universal Theorem (`RadoNu.R17_3_1`, `RadoNu.R17_3_1_rado`, `RadoNu.nu_iff`)**:
+   For every `k ≥ 3`:
+   - For every valid `c > c*(k)`, the two-colour Rado number equals Martinelli and Schaal's lower bound: `R(c, k) = LB(c, k)` (`rado_eq_LB`), via upper bound `upper` and two-block lower bound `lower_col` / `lower`.
+   - At `c = c*(k)`, there exists an explicit 2-colouring of `[1, LB(c*(k), k)]` with no monochromatic solution (`T2.T2`, `T2.T2_col`, `not_forced_cstar`), so `R(c*(k), k) > LB(c*(k), k)`.
+   - Threshold characterization (`nu_iff`): `(∀ c, v ≤ c → Valid c k → IsRado c k (LB c k)) ↔ cstar k < v`. Hence the least integer threshold is `c*(k) + 1`, and the least *valid* threshold `ν(k)` is `c*(k) + 1` for odd `k` and `c*(k) + 2` for even `k` (`valid_cstar`).
+2. **Reflected-Equation Forcing Theorems (`thm1`, `thm2`) and Arithmetic Bridge (`lemmaA`)**:
+   - **Lemma 0 (`lemma0`)**, **Lemma S (`lemmaS`)**, **Lemma E (`lemmaE1`, `lemmaE2`)**, and **Lemma F (`lemmaF`)** for the reflected equation `x + y = k * z + b`.
+   - **Theorem 1 (`thm1`)**: for `k ≥ 3`, `b ≥ k + 1`, `k % 2 = 0 → b % 2 = 0`, no 2-colouring of `[1, n1 k b]` is good for `x + y = k * z + b`.
+   - **Theorem 2 (`thm2`)**: for `k ≥ 3`, `1 ≤ b ≤ k`, `k % 2 = 0 → b % 2 = 0`, no 2-colouring of `[1, N2 k b]` is good for `x + y = k * z + b`.
+   - **Lemma A (`lemmaA`)**: for `k ≥ 3` and valid `c > c*(k)` with `N = LB c k`, writing `c = (k - 2)(N + 1) + b` yields `b ≥ 1`, parity compatibility, and `N ≥ n1 k b` (when `b ≥ k + 1`) or `N ≥ N2 k b` (when `b ≤ k`).
+3. **Concrete Small-`k` Values and Kim–Song–Hwang (2023) Conjecture `ν(5) = 66`**:
+   - `nu_small_values`: the arithmetic values `c*(k) + 1` (odd `k`), `c*(k) + 2` (even `k`) for `k = 3..10` are `13, 30, 66, 104, 183, 250, 388, 492` (a closed arithmetic evaluation; validity and leastness of `ν(k)` are `nu_least_valid`).
+   - `rado_66_5`: `IsRado 66 5 19`.
+   - `nu_5_eq_66`: `R(c, 5) = LB(c, 5)` for every valid `c ≥ 66`, and not for every valid `c ≥ 65`.
+   - `intervals_k5`: `n1 5 6 = 18 ∧ N2 5 5 = 20 ∧ N2 5 1 = 18`.
+
+## File Layout
+
+- `RadoNu.lean` — Root library re-exporting `RadoNu.RadoNu`, `RadoNu.BoundaryValue` and `RadoNu.ChallengeAliases`.
+- `RadoNu/RadoNu.lean` — Full self-contained core Lean 4.35.0 proof under `namespace RadoNu` (`T2`, Parts A–C, and small-`k` consequences).
+- `RadoNu/BoundaryValue.lean` — Endpoint arithmetic and the exact boundary value (Theorem 7).
+- `RadoNu/Verify.lean` — Kernel axiom audit (`#print axioms`) on every theorem, lemma, proposition, and corollary (76 declarations).
+- `RadoNu/receipt.json` — Verification receipt binding the audited inputs and kernel output.
+
+## Theorem-to-Lean Mapping
+
+| English statement (Theorem 1 / Kim–Song–Hwang 2023 Remark) | Lean declaration | Section |
+|---|---|---|
+| Lower bound `LB(c, k) = ⌈(2⌈(c + 2)/k⌉ + c)/k⌉` and last exception `c*(k)` | `RadoNu.T2.LB`, `RadoNu.T2.cstar` | `T2` |
+| Closed form `LB(c*(k), k) = N(k)` for all `k ≥ 3` | `RadoNu.T2.LB_cstar` (`LB_odd`, `LB_even`) | `T2` |
+| Explicit colouring `T2.col k` avoiding monochromatic solutions on `[1, LB(c*(k), k)]` | `RadoNu.T2.T2_col` (`odd_case`, `even_case`) | `T2` |
+| **Lower half T2**: `R(c*(k), k) > LB(c*(k), k)` for all `k ≥ 3` | `RadoNu.T2.T2`, `RadoNu.not_forced_cstar` | `T2` / Part C |
+| Exact value at the exception, `R(c*(k),k) = LB(c*(k),k)+1` | `RadoNu.boundary_value` | Theorem 7 |
+| Reflected-equation good colouring predicate and forcing rules | `RadoNu.Good`, `force_z`, `force_y`, `force_xx`, `good_not`, `exists_mono` | Part A |
+| **Lemma 0**: least red integer `t` satisfies `2 ≤ t ≤ ⌈(k + b)/2⌉` | `RadoNu.lemma0` | Part A |
+| **Lemma S (spreading)**: every `z ∈ [t, H*]` is red | `RadoNu.lemmaS` (`lemmaS_start`, `red_of_blue`, `lemmaS_blue`) | Part A |
+| **Lemma E (two red images)**, parts (i) and (ii) | `RadoNu.lemmaE1`, `RadoNu.lemmaE2` | Part A |
+| **Lemma F (clash at `k + 1`)** | `RadoNu.lemmaF` | Part A |
+| **Theorem 1** (`b ≥ k + 1`): no 2-colouring of `[1, n1 k b]` is good for `x + y = k z + b` | `RadoNu.thm1` (`thm1_aux`, `arith_F1`, `arith_F2`) | Part B |
+| **Theorem 2** (`1 ≤ b ≤ k`): no 2-colouring of `[1, N2 k b]` is good for `x + y = k z + b` | `RadoNu.thm2` (`thm2_aux`, `j0_facts`, `arith_F3`) | Part B |
+| **Lemma A**: arithmetic reflection bridge for valid `c > c*(k)` at `N = LB(c, k)` | `RadoNu.lemmaA` (`two_cstar`, `arith_A1`, `arith_A2`, `arith_A3`) | Part C |
+| **Upper bound**: `R(c, k) ≤ LB(c, k)` for all `k ≥ 3` and valid `c > c*(k)` | `RadoNu.upper` | Part C |
+| **Martinelli–Schaal lower bound**: two-block colouring gives `R(c, k) ≥ LB(c, k)` | `RadoNu.lower_col`, `RadoNu.lower` | Part C |
+| Equality `R(c, k) = LB(c, k)` for all `k ≥ 3` and valid `c > c*(k)` | `RadoNu.rado_eq_LB` | Part C |
+| **Main Theorem (Theorem 1, unfolded)**: full exact characterization for all `k ≥ 3` | `RadoNu.R17_3_1` | Part C |
+| **Main Theorem (Theorem 1, via `IsRado`)**: `R(c, k) = LB(c, k)` above `c*(k)` and `R(c*(k), k) > LB(c*(k), k)` | `RadoNu.R17_3_1_rado` | Part C |
+| **Threshold `ν(k)` characterization**: `(∀ c ≥ v, Valid c k → IsRado c k (LB c k)) ↔ c*(k) < v` | `RadoNu.nu_iff`, `RadoNu.valid_cstar` | Part C |
+| Arithmetic values `c*(k) + 1` / `c*(k) + 2` = `13, 30, 66, 104, 183, 250, 388, 492` for `k = 3..10` (closed evaluation), `R(66, 5) = 19`, and **Kim–Song–Hwang (2023) Conjecture `ν(5) = 66`** | `RadoNu.nu_small_values`, `RadoNu.rado_66_5`, `RadoNu.nu_5_eq_66`, `RadoNu.intervals_k5` | Part C |
+
+## Trust Boundary
+
+- **Axioms**: Every theorem in `RadoNu` depends ONLY on Lean 4's standard logical axioms (`propext`, `Classical.choice`, `Quot.sound`) — several helper and decidable theorems use only a subset of those standard axioms (or none). Zero `sorry`, zero `admit`, zero custom axioms, zero `unsafe`/`implemented_by`/`@[extern]`, and zero `native_decide` (`Lean.ofReduceBool` and `Lean.trustCompiler` are absent).
+- **Zero Mathlib dependency & zero unproved parameters**: The proof imports only Lean 4's core prelude (`Init`) and establishes the universal statement unconditionally for all `k ≥ 3` and all valid `c > c*(k)`, with no external certificates or assumed parameters.
+- **Scope note**: Covers Theorem 1 and its corollaries in full for every `k ≥ 3` (the `k = 2` case `ν(2) = 1` from Kim–Song–Hwang 2023 is outside `hk : 3 ≤ k`). Separate negative-`c` and small-`c` regimes are not claimed here beyond the reflected-equation upper bounds `thm1` and `thm2`.

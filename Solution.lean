@@ -154,4 +154,9 @@ theorem nu_least_valid (k : Nat) (hk : 3 ≤ k) :
 theorem rado_66_5 : IsRado 66 5 19 :=
   RadoNu.rado_66_5
 
+/-- Theorem 7. Exact value at the last exception for every integer multiplier at least three. -/
+theorem boundary_value (k : Nat) (hk : 3 ≤ k) :
+    IsRado (cstar k) k (LB (cstar k) k + 1) :=
+  RadoNu.boundary_value k hk
+
 end RadoNuChallenge

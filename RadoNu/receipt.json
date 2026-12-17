@@ -1,0 +1,1799 @@
+{
+  "status": "PASS",
+  "verify_file": "RadoNu/Verify.lean",
+  "print_axioms_statements": 76,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 63,
+      "kind": "division_operator",
+      "declaration": "RadoNuChallenge.LB",
+      "snippet": "def LB (c k : Nat) : Nat := (2 * ((c + 2 + k - 1) / k) + c + k - 1) / k",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 63,
+      "kind": "nat_truncating_sub",
+      "declaration": "RadoNuChallenge.LB",
+      "snippet": "def LB (c k : Nat) : Nat := (2 * ((c + 2 + k - 1) / k) + c + k - 1) / k",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 102,
+      "kind": "division_operator",
+      "declaration": "RadoNuChallenge.N2",
+      "snippet": "def N2 (k b : Nat) : Nat := (k * j0 k b + b) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RadoNuChallenge.Valid",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 67,
+      "kind": "division_operator",
+      "declaration": "RadoNuChallenge.cstar",
+      "snippet": "if k % 2 = 1 then k * (k * k + k - 4) / 2 else k * (k * k - 2) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RadoNuChallenge.cstar",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 67,
+      "kind": "nat_truncating_sub",
+      "declaration": "RadoNuChallenge.cstar",
+      "snippet": "if k % 2 = 1 then k * (k * k + k - 4) / 2 else k * (k * k - 2) / 2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 93,
+      "kind": "division_operator",
+      "declaration": "RadoNuChallenge.h0",
+      "snippet": "def h0 (k b : Nat) : Nat := (k + b + 1) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RadoNuChallenge.j0",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 96,
+      "kind": "division_operator",
+      "declaration": "RadoNuChallenge.n1",
+      "snippet": "def n1 (k b : Nat) : Nat := (k * h0 k b + b + 1) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RadoNuChallenge.nu",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RadoNuChallenge.rado_last_exception",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RadoNuChallenge.reflected_forcing_large",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RadoNuChallenge.reflected_forcing_small",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "RadoNuChallenge.reflection_bridge",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 174,
+      "kind": "nat_truncating_sub",
+      "declaration": "RadoNuChallenge.reflection_bridge",
+      "snippet": "∃ b, 1 ≤ b ∧ c = (k - 2) * (LB c k + 1) + b ∧ (k % 2 = 0 → b % 2 = 0) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 13,
+    "exact_lean_claims": 13,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 13,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "RadoNu",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "RadoNu/Sanity.lean",
+  "source_doc": "lean/sources/statements.md",
+  "source_files": 6,
+  "sources_sha256": "6a7f4278f4f0a3d750227c9d8e77e4c61df8f71471e464d2281620a8c813e24d",
+  "per_file_sha256": {
+    "RadoNu.lean": "121cff995b454b674623a2aba6ad40985a969ae58bf7e58e9e61d02d3dcc3220",
+    "RadoNu/BoundaryValue.lean": "3a855d36d43919f1563205d350f02c42d3b10431c7a5751f32d0f1911bc343dc",
+    "RadoNu/ChallengeAliases.lean": "a51f9f88252334cd869bf74a0965cb122b72e7170fe31844a008f81bc5c84fbd",
+    "RadoNu/RadoNu.lean": "61d573c3437efb9454652ddb2950ae1bd3aa8568a5852c38c3ccde9388765419",
+    "RadoNu/Sanity.lean": "de6fd442bd3783ac8eaa63f70e5e86d94dafb433ce7b1525e5d4abe737a61ff1",
+    "RadoNu/Verify.lean": "e8de094818b5614073faf0a237a41cd6b0828eecd3edda4cb795fc44b3e90a8e"
+  },
+  "inputs_sha256": {
+    "RadoNu/Verify.lean": "e8de094818b5614073faf0a237a41cd6b0828eecd3edda4cb795fc44b3e90a8e",
+    "RadoNu.lean": "121cff995b454b674623a2aba6ad40985a969ae58bf7e58e9e61d02d3dcc3220",
+    "RadoNu/BoundaryValue.lean": "3a855d36d43919f1563205d350f02c42d3b10431c7a5751f32d0f1911bc343dc",
+    "RadoNu/ChallengeAliases.lean": "a51f9f88252334cd869bf74a0965cb122b72e7170fe31844a008f81bc5c84fbd",
+    "RadoNu/RadoNu.lean": "61d573c3437efb9454652ddb2950ae1bd3aa8568a5852c38c3ccde9388765419",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f9c82f8096bcc7ac3f70a85aba4565bce872f426bb4f5fd1788857eea30b730f"
+  },
+  "per_file_code_signatures": {
+    "RadoNu.lean": {
+      "code_sha256": "34c2bf34f54ad9ecf0c5b36f6fa624316b8f812d188bdd21399815f3e323cdd3",
+      "code_lines": 4,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RadoNu/BoundaryValue.lean": {
+      "code_sha256": "2ad521197d251536e9c45bc9045a95a0a122d81b45db2fc699f5732304b21622",
+      "code_lines": 62,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RadoNu/ChallengeAliases.lean": {
+      "code_sha256": "d23f2d8296b59a58679a06ce8dadff638e9b0779fb0124e408b123870bdbedfa",
+      "code_lines": 71,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RadoNu/RadoNu.lean": {
+      "code_sha256": "64060b03ccd9a82eb10cff4c232719b57afbfa359efbfa7c675510e53bef8270",
+      "code_lines": 1009,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "mod_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "mod_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "mod_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          337,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          419,
+          false,
+          "decl_doc"
+        ],
+        [
+          448,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "mod_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          512,
+          false,
+          "mod_doc"
+        ],
+        [
+          512,
+          false,
+          "decl_doc"
+        ],
+        [
+          539,
+          false,
+          "mod_doc"
+        ],
+        [
+          554,
+          false,
+          "decl_doc"
+        ],
+        [
+          569,
+          false,
+          "mod_doc"
+        ],
+        [
+          569,
+          false,
+          "decl_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          571,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ],
+        [
+          583,
+          false,
+          "decl_doc"
+        ],
+        [
+          680,
+          false,
+          "decl_doc"
+        ],
+        [
+          687,
+          false,
+          "mod_doc"
+        ],
+        [
+          687,
+          false,
+          "decl_doc"
+        ],
+        [
+          688,
+          false,
+          "decl_doc"
+        ],
+        [
+          689,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          712,
+          false,
+          "decl_doc"
+        ],
+        [
+          746,
+          false,
+          "decl_doc"
+        ],
+        [
+          753,
+          false,
+          "mod_doc"
+        ],
+        [
+          753,
+          false,
+          "mod_doc"
+        ],
+        [
+          753,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          757,
+          false,
+          "decl_doc"
+        ],
+        [
+          758,
+          false,
+          "decl_doc"
+        ],
+        [
+          759,
+          false,
+          "mod_doc"
+        ],
+        [
+          759,
+          false,
+          "decl_doc"
+        ],
+        [
+          769,
+          false,
+          "decl_doc"
+        ],
+        [
+          789,
+          false,
+          "decl_doc"
+        ],
+        [
+          803,
+          false,
+          "decl_doc"
+        ],
+        [
+          813,
+          false,
+          "decl_doc"
+        ],
+        [
+          832,
+          false,
+          "mod_doc"
+        ],
+        [
+          832,
+          false,
+          "decl_doc"
+        ],
+        [
+          892,
+          false,
+          "mod_doc"
+        ],
+        [
+          892,
+          false,
+          "decl_doc"
+        ],
+        [
+          915,
+          false,
+          "mod_doc"
+        ],
+        [
+          915,
+          false,
+          "decl_doc"
+        ],
+        [
+          916,
+          false,
+          "decl_doc"
+        ],
+        [
+          937,
+          false,
+          "decl_doc"
+        ],
+        [
+          941,
+          false,
+          "mod_doc"
+        ],
+        [
+          945,
+          false,
+          "decl_doc"
+        ],
+        [
+          948,
+          false,
+          "decl_doc"
+        ],
+        [
+          954,
+          false,
+          "decl_doc"
+        ],
+        [
+          960,
+          false,
+          "decl_doc"
+        ],
+        [
+          978,
+          false,
+          "decl_doc"
+        ],
+        [
+          987,
+          false,
+          "decl_doc"
+        ],
+        [
+          996,
+          false,
+          "mod_doc"
+        ],
+        [
+          996,
+          false,
+          "decl_doc"
+        ],
+        [
+          1000,
+          false,
+          "decl_doc"
+        ],
+        [
+          1002,
+          false,
+          "decl_doc"
+        ],
+        [
+          1007,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RadoNu/Sanity.lean": {
+      "code_sha256": "149dbb24cadc000f1c4ed7c7de14c0296f7b6a6bea58323ef13bfb408d718169",
+      "code_lines": 86,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RadoNu/Verify.lean": {
+      "code_sha256": "7a1356c409c3ea4a0cb215a45afd3fe99e93071b9efc9dd1099620fb29354d53",
+      "code_lines": 78,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f9c82f8096bcc7ac3f70a85aba4565bce872f426bb4f5fd1788857eea30b730f",
+    "lakefile.toml": "e02df95ab4019a7dd4bb8350df47174d9ae12c95ceae52f3253e05454f194dd8"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "RadoNu.Sanity.n2_aff",
+      "RadoNu.Sanity.lb_aff",
+      "RadoNu.Sanity.nu_odd_aff",
+      "RadoNu.Sanity.n1_aff",
+      "RadoNu.Sanity.n1_neg",
+      "RadoNu.Sanity.hasMono_neg",
+      "RadoNu.Sanity.cstar_odd_aff",
+      "RadoNu.Sanity.isRado_aff",
+      "RadoNu.Sanity.rado_last_exception_rado_nonvacuous",
+      "RadoNu.Sanity.forced_neg",
+      "RadoNu.Sanity.valid_even_aff",
+      "RadoNu.Sanity.n2_neg",
+      "RadoNu.Sanity.boundary_value_nonvacuous",
+      "RadoNu.Sanity.valid_even_odd_neg",
+      "RadoNu.Sanity.forced_aff",
+      "RadoNu.Sanity.cstar_even_aff",
+      "RadoNu.Sanity.valid_odd_aff",
+      "RadoNu.Sanity.rado_last_exception_nonvacuous",
+      "RadoNu.Sanity.cstar_neg",
+      "RadoNu.Sanity.reflected_forcing_small_nonvacuous",
+      "RadoNu.Sanity.isRado_neg",
+      "RadoNu.Sanity.nu_iff_nonvacuous",
+      "RadoNu.Sanity.good_neg",
+      "RadoNu.Sanity.reflected_forcing_large_nonvacuous",
+      "RadoNu.Sanity.nu_neg",
+      "RadoNu.Sanity.lb_neg",
+      "RadoNu.Sanity.not_forced_cstar_nonvacuous",
+      "RadoNu.Sanity.j0_neg",
+      "RadoNu.Sanity.h0_neg",
+      "RadoNu.Sanity.good_aff",
+      "RadoNu.Sanity.reflection_bridge_nonvacuous",
+      "RadoNu.Sanity.hasMono_aff",
+      "RadoNu.Sanity.nu_least_valid_nonvacuous",
+      "RadoNu.Sanity.rado_eq_LB_nonvacuous",
+      "RadoNu.Sanity.h0_aff",
+      "RadoNu.Sanity.nu_even_aff",
+      "RadoNu.Sanity.j0_aff"
+    ],
+    "nonvacuous_witnesses": 10,
+    "positive_tests": 15,
+    "negative_tests": 12,
+    "errors": []
+  },
+  "declarations_verified": 76,
+  "axioms_stdout_sha256": "91c95ea23a74851f5427500ac031d245646006052a5acf771ca8a8db24b706bb",
+  "axioms_out": "RadoNu/axioms.out",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "RadoNu.intervals_k5": "And (Eq (RadoNu.n1 5 6) 18) (And (Eq (RadoNu.N2 5 5) 20) (Eq (RadoNu.N2 5 1) 18))",
+      "RadoNu.nu_small_values": "And (Eq (instHAdd.hAdd (RadoNu.T2.cstar 3) 1) 13)   (And (Eq (instHAdd.hAdd (RadoNu.T2.cstar 4) 2) 30)     (And (Eq (instHAdd.hAdd (RadoNu.T2.cstar 5) 1) 66)       (And (Eq (instHAdd.hAdd (RadoNu.T2.cstar 6) 2) 104)         (And (Eq (instHAdd.hAdd (RadoNu.T2.cstar 7) 1) 183)           (And (Eq (instHAdd.hAdd (RadoNu.T2.cstar 8) 2) 250)             (And (Eq (instHAdd.hAdd (RadoNu.T2.cstar 9) 1) 388) (Eq (instHAdd.hAdd (RadoNu.T2.cstar 10) 2) 492)))))))",
+      "RadoNu.Forced.mono": "∀ {c k n n' : Nat}, instLENat.le n n' → RadoNu.Forced c k n → RadoNu.Forced c k n'",
+      "RadoNu.Good.mono": "∀ {k b n N : Nat} {col : Nat → Bool}, instLENat.le n N → RadoNu.Good k b N col → RadoNu.Good k b n col",
+      "RadoNu.R17_3_1": "∀ (k : Nat),   instLENat.le 3 k →     And       (∀ (c : Nat),         instLTNat.lt (RadoNu.T2.cstar k) c →           Or (Eq (instHMod.hMod k 2) 1) (Eq (instHMod.hMod c 2) 0) →             And               (∀ (col : Nat → Bool),                 Exists fun x =>                   Exists fun y =>                     Exists fun z =>                       And (And (instLENat.le 1 x) (instLENat.le x (RadoNu.T2.LB c k)))                         (And (And (instLENat.le 1 y) (instLENat.le y (RadoNu.T2.LB c k)))                           (And (And (instLENat.le 1 z) (instLENat.le z (RadoNu.T2.LB c k)))                             (And (Eq (instHAdd.hAdd (instHAdd.hAdd x y) c) (instHMul.hMul k z))                               (And (Eq (col x) (col y)) (Eq (col y) (col z)))))))               (Exists fun col =>                 ∀ (x y z : Nat),                   instLENat.le 1 x →                     instLTNat.lt x (RadoNu.T2.LB c k) →                       instLENat.le 1 y →                         instLTNat.lt y (RadoNu.T2.LB c k) →                           instLENat.le 1 z →                             instLTNat.lt z (RadoNu.T2.LB c k) →                               Eq (instHAdd.hAdd (instHAdd.hAdd x y) c) (instHMul.hMul k z) →                                 Not (And (Eq (col x) (col y)) (Eq (col y) (col z)))))       (Exists fun col =>         ∀ (x y z : Nat),           instLENat.le 1 x →             instLENat.le x (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →               instLENat.le 1 y →                 instLENat.le y (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →                   instLENat.le 1 z →                     instLENat.le z (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →                       Eq (instHAdd.hAdd (instHAdd.hAdd x y) (RadoNu.T2.cstar k)) (instHMul.hMul k z) →                         Not (And (Eq (col x) (col y)) (Eq (col y) (col z))))",
+      "RadoNu.R17_3_1_rado": "∀ (k : Nat),   instLENat.le 3 k →     And (∀ (c : Nat), instLTNat.lt (RadoNu.T2.cstar k) c → RadoNu.Valid c k → RadoNu.IsRado c k (RadoNu.T2.LB c k))       (And (Not (RadoNu.Forced (RadoNu.T2.cstar k) k (RadoNu.T2.LB (RadoNu.T2.cstar k) k)))         (∀ (R : Nat), RadoNu.IsRado (RadoNu.T2.cstar k) k R → instLTNat.lt (RadoNu.T2.LB (RadoNu.T2.cstar k) k) R))",
+      "RadoNu.T2.LB_cstar": "∀ (k : Nat), instLENat.le 3 k → Eq (RadoNu.T2.LB (RadoNu.T2.cstar k) k) (RadoNu.T2.N k)",
+      "RadoNu.T2.LB_even": "∀ {k j : Nat},   Eq k (instHMul.hMul 2 j) →     instLENat.le 2 j →       Eq (RadoNu.T2.LB (RadoNu.T2.cstar k) k)         (instHSub.hSub (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul k (instHSub.hSub k 2)) 2) (instHMul.hMul 2 k)) 1)",
+      "RadoNu.T2.LB_odd": "∀ {k j : Nat},   Eq k (instHAdd.hAdd (instHMul.hMul 2 j) 1) →     instLENat.le 1 j → Eq (RadoNu.T2.LB (RadoNu.T2.cstar k) k) (instHSub.hSub (instHMul.hMul k (instHAdd.hAdd j 2)) 1)",
+      "RadoNu.T2.T2": "∀ (k : Nat),   instLENat.le 3 k →     Exists fun col =>       ∀ (x y z : Nat),         instLENat.le 1 x →           instLENat.le x (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →             instLENat.le 1 y →               instLENat.le y (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →                 instLENat.le 1 z →                   instLENat.le z (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →                     Eq (instHAdd.hAdd (instHAdd.hAdd x y) (RadoNu.T2.cstar k)) (instHMul.hMul k z) →                       Not (And (Eq (col x) (col y)) (Eq (col y) (col z)))",
+      "RadoNu.T2.T2_col": "∀ (k : Nat),   instLENat.le 3 k →     ∀ (x y z : Nat),       instLENat.le 1 x →         instLENat.le x (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →           instLENat.le 1 y →             instLENat.le y (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →               instLENat.le 1 z →                 instLENat.le z (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →                   Eq (instHAdd.hAdd (instHAdd.hAdd x y) (RadoNu.T2.cstar k)) (instHMul.hMul k z) →                     Not (And (Eq (RadoNu.T2.col k x) (RadoNu.T2.col k y)) (Eq (RadoNu.T2.col k y) (RadoNu.T2.col k z)))",
+      "RadoNu.T2.colOdd_eq": "∀ {k j u r : Nat},   Eq k (instHAdd.hAdd (instHMul.hMul 2 j) 1) →     instLTNat.lt r k →       Eq (RadoNu.T2.colOdd k (instHAdd.hAdd (instHMul.hMul k u) r))         (instDecidableOr.decide           (Or (And (instLENat.le 1 r) (instLENat.le r j))             (And (Eq r 0) (instLENat.le (instHAdd.hAdd (instHDiv.hDiv j 2) 2) u))))",
+      "RadoNu.T2.cstar_even": "∀ {k j : Nat},   Eq k (instHMul.hMul 2 j) →     instLENat.le 2 j → Eq (RadoNu.T2.cstar k) (instHMul.hMul k (instHSub.hSub (instHMul.hMul k j) 1))",
+      "RadoNu.T2.cstar_odd": "∀ {k j : Nat},   Eq k (instHAdd.hAdd (instHMul.hMul 2 j) 1) →     instLENat.le 1 j →       Eq (RadoNu.T2.cstar k) (instHMul.hMul k (instHSub.hSub (instHAdd.hAdd (instHMul.hMul k j) (instHMul.hMul 2 j)) 1))",
+      "RadoNu.T2.div_eq_of_decomp": "∀ {a k q r : Nat}, Eq a (instHAdd.hAdd (instHMul.hMul k q) r) → instLTNat.lt r k → Eq (instHDiv.hDiv a k) q",
+      "RadoNu.T2.even_case": "∀ {k j : Nat},   Eq k (instHMul.hMul 2 j) →     instLENat.le 2 j →       ∀ (x y z : Nat),         instLENat.le 1 x →           instLENat.le x               (instHSub.hSub (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul k (instHSub.hSub k 2)) 2) (instHMul.hMul 2 k))                 1) →             instLENat.le 1 y →               instLENat.le y                   (instHSub.hSub                     (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul k (instHSub.hSub k 2)) 2) (instHMul.hMul 2 k)) 1) →                 instLENat.le z                     (instHSub.hSub                       (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul k (instHSub.hSub k 2)) 2) (instHMul.hMul 2 k)) 1) →                   Eq (instHAdd.hAdd (instHAdd.hAdd x y) (instHMul.hMul k (instHSub.hSub (instHMul.hMul k j) 1)))                       (instHMul.hMul k z) →                     Not                       (And (Eq (RadoNu.T2.colEven k x) (RadoNu.T2.colEven k y))                         (Eq (RadoNu.T2.colEven k y) (RadoNu.T2.colEven k z)))",
+      "RadoNu.T2.mod_eq_of_decomp": "∀ {a k q r : Nat}, Eq a (instHAdd.hAdd (instHMul.hMul k q) r) → instLTNat.lt r k → Eq (instHMod.hMod a k) r",
+      "RadoNu.T2.mul_pred": "∀ {k j : Nat}, instLENat.le 2 j → Eq (instHMul.hMul k j) (instHAdd.hAdd (instHMul.hMul k (instHSub.hSub j 1)) k)",
+      "RadoNu.T2.odd_case": "∀ {k j : Nat},   Eq k (instHAdd.hAdd (instHMul.hMul 2 j) 1) →     instLENat.le 1 j →       ∀ (x y z : Nat),         instLENat.le 1 x →           instLENat.le 1 y →             instLENat.le z (instHSub.hSub (instHMul.hMul k (instHAdd.hAdd j 2)) 1) →               Eq                   (instHAdd.hAdd (instHAdd.hAdd x y)                     (instHMul.hMul k (instHSub.hSub (instHAdd.hAdd (instHMul.hMul k j) (instHMul.hMul 2 j)) 1)))                   (instHMul.hMul k z) →                 Not                   (And (Eq (RadoNu.T2.colOdd k x) (RadoNu.T2.colOdd k y))                     (Eq (RadoNu.T2.colOdd k y) (RadoNu.T2.colOdd k z)))",
+      "RadoNu.T2.q_even": "∀ {k j : Nat},   Eq k (instHMul.hMul 2 j) →     instLENat.le 2 j → Eq (instHDiv.hDiv (instHMul.hMul k (instHSub.hSub k 2)) 2) (instHMul.hMul k (instHSub.hSub j 1))",
+      "RadoNu.T2.shift": "∀ {k m x y z : Nat},   instLTNat.lt 0 k →     Eq (instHAdd.hAdd (instHAdd.hAdd x y) (instHMul.hMul k m)) (instHMul.hMul k z) →       Exists fun t => And (Eq z (instHAdd.hAdd m t)) (Eq (instHAdd.hAdd x y) (instHMul.hMul k t))",
+      "RadoNu.T2.sq_even": "∀ {k j : Nat}, Eq k (instHMul.hMul 2 j) → Eq (instHMul.hMul k k) (instHMul.hMul 2 (instHMul.hMul k j))",
+      "RadoNu.T2.sq_odd": "∀ {k j : Nat},   Eq k (instHAdd.hAdd (instHMul.hMul 2 j) 1) →     Eq (instHMul.hMul k k) (instHAdd.hAdd (instHMul.hMul 2 (instHMul.hMul k j)) k)",
+      "RadoNu.T2.sum_lt_two": "∀ {k r s w : Nat},   instLTNat.lt r k → instLTNat.lt s k → Eq (instHAdd.hAdd r s) (instHMul.hMul k w) → Or (Eq w 0) (Eq w 1)",
+      "RadoNu.X_facts": "∀ {k b N Hs j : Nat},   Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul k Hs) b) 2) 0 →     instLENat.le (instHAdd.hAdd (instHMul.hMul k Hs) b) (instHMul.hMul 2 N) →       instLENat.le 1 b →         instLENat.le j Hs →           Eq (instHMod.hMod j 2) (instHMod.hMod Hs 2) →             And (Eq (instHMul.hMul 2 (RadoNu.X k b j)) (instHAdd.hAdd (instHMul.hMul k j) b))               (And (instLENat.le 1 (RadoNu.X k b j)) (instLENat.le (RadoNu.X k b j) N))",
+      "RadoNu.X_sum": "∀ {k b i j m : Nat},   Eq (instHMul.hMul 2 (RadoNu.X k b i)) (instHAdd.hAdd (instHMul.hMul k i) b) →     Eq (instHMul.hMul 2 (RadoNu.X k b j)) (instHAdd.hAdd (instHMul.hMul k j) b) →       Eq (instHAdd.hAdd i j) (instHMul.hMul 2 m) →         Eq (instHAdd.hAdd (RadoNu.X k b i) (RadoNu.X k b j)) (instHAdd.hAdd (instHMul.hMul k m) b)",
+      "RadoNu.arith_A1": "∀ {m A N c cs : Nat},   instLENat.le (instHMul.hMul (instHAdd.hAdd m 2) A)       (instHSub.hSub (instHAdd.hAdd (instHAdd.hAdd c 2) (instHAdd.hAdd m 2)) 1) →     instLENat.le (instHMul.hMul (instHAdd.hAdd m 2) N)         (instHSub.hSub (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 A) c) (instHAdd.hAdd m 2)) 1) →       instLENat.le (instHMul.hMul (instHMul.hMul (instHAdd.hAdd m 2) (instHAdd.hAdd m 2)) (instHAdd.hAdd m 2))           (instHAdd.hAdd (instHMul.hMul 2 cs) (instHMul.hMul 2 (instHAdd.hAdd m 2))) →         instLTNat.lt cs c → instLENat.le (instHAdd.hAdd (instHMul.hMul m (instHAdd.hAdd N 1)) 1) c",
+      "RadoNu.arith_A2": "∀ {m A N b h : Nat},   instLENat.le (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul m (instHAdd.hAdd N 1)) b) 2)       (instHMul.hMul (instHAdd.hAdd m 2) A) →     instLENat.le (instHAdd.hAdd (instHMul.hMul 2 A) (instHAdd.hAdd (instHMul.hMul m (instHAdd.hAdd N 1)) b))         (instHMul.hMul (instHAdd.hAdd m 2) N) →       instLENat.le (instHMul.hMul 2 h) (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd m 2) b) 1) →         instLENat.le (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd m 2) h) b) (instHMul.hMul 2 N)",
+      "RadoNu.arith_A3": "∀ {m N b j c cs : Nat},   Eq c (instHAdd.hAdd (instHMul.hMul m (instHAdd.hAdd N 1)) b) →     instLENat.le (instHMul.hMul 2 (instHAdd.hAdd N 1)) (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd m 2) j) b) →       Or (And (Eq j (instHAdd.hAdd m 3)) (Eq (instHMod.hMod b 2) 0))           (And (Eq j (instHAdd.hAdd m 4)) (Eq (instHMod.hMod m 2) 1)) →         instLENat.le b (instHAdd.hAdd m 2) →           (Eq (instHMod.hMod m 2) 1 →               Eq (instHAdd.hAdd (instHMul.hMul 2 cs) (instHMul.hMul 4 (instHAdd.hAdd m 2)))                 (instHAdd.hAdd                   (instHMul.hMul (instHMul.hMul (instHAdd.hAdd m 2) (instHAdd.hAdd m 2)) (instHAdd.hAdd m 2))                   (instHMul.hMul (instHAdd.hAdd m 2) (instHAdd.hAdd m 2)))) →             (Eq (instHMod.hMod m 2) 0 →                 Eq (instHAdd.hAdd (instHMul.hMul 2 cs) (instHMul.hMul 2 (instHAdd.hAdd m 2)))                   (instHMul.hMul (instHMul.hMul (instHAdd.hAdd m 2) (instHAdd.hAdd m 2)) (instHAdd.hAdd m 2))) →               instLENat.le c cs",
+      "RadoNu.arith_F1": "∀ {k u b h N : Nat},   instLENat.le 3 k →     instLENat.le (instHMul.hMul 2 u) k →       instLENat.le (instHAdd.hAdd k b) (instHMul.hMul 2 h) →         instLENat.le (instHAdd.hAdd k 1) b →           instLENat.le (instHAdd.hAdd (instHMul.hMul k h) b) (instHMul.hMul 2 N) →             instLENat.le (instHAdd.hAdd (instHMul.hMul k u) b) (instHAdd.hAdd N u)",
+      "RadoNu.arith_F2": "∀ {k u N : Nat},   instLENat.le (instHMul.hMul 2 u) k →     instLENat.le (instHAdd.hAdd (instHMul.hMul k (instHAdd.hAdd k 1)) (instHAdd.hAdd k 1)) (instHMul.hMul 2 N) →       instLENat.le (instHAdd.hAdd (instHMul.hMul k u) (instHAdd.hAdd k 1)) (instHAdd.hAdd N 1)",
+      "RadoNu.arith_F3": "∀ {k u b N : Nat},   instLENat.le (instHAdd.hAdd (instHMul.hMul 2 u) 1) k →     instLENat.le b k →       instLENat.le (instHAdd.hAdd (instHMul.hMul k (instHAdd.hAdd k 1)) b) (instHMul.hMul 2 N) →         instLENat.le (instHAdd.hAdd (instHMul.hMul k u) b) (instHAdd.hAdd N 1)",
+      "RadoNu.boundary_value": "∀ (k : Nat),   instLENat.le 3 k → RadoNu.IsRado (RadoNu.T2.cstar k) k (instHAdd.hAdd (RadoNu.T2.LB (RadoNu.T2.cstar k) k) 1)",
+      "RadoNu.ceil_rep": "∀ {k : Nat} (d : Nat),   instLTNat.lt 0 k →     Exists fun z =>       Exists fun x =>         And (instLENat.le 1 x)           (And (instLENat.le x k)             (And (Eq (instHAdd.hAdd x d) (instHMul.hMul k z))               (And (instLENat.le 1 z) (∀ (M : Nat), instLTNat.lt d (instHMul.hMul k M) → instLENat.le z M))))",
+      "RadoNu.ceil_spec": "∀ {a k : Nat},   instLTNat.lt 0 k →     And (instLENat.le a (instHMul.hMul k (instHDiv.hDiv (instHSub.hSub (instHAdd.hAdd a k) 1) k)))       (instLENat.le (instHMul.hMul k (instHDiv.hDiv (instHSub.hSub (instHAdd.hAdd a k) 1) k))         (instHSub.hSub (instHAdd.hAdd a k) 1))",
+      "RadoNu.endpoint_arithmetic": "∀ (k : Nat),   instLENat.le 3 k →     have n := instHAdd.hAdd (RadoNu.T2.LB (RadoNu.T2.cstar k) k) 1;     And       (Eq (instHAdd.hAdd (RadoNu.T2.cstar k) (instHMul.hMul 2 (instHAdd.hAdd n 1)))         (instHAdd.hAdd (instHMul.hMul k (instHAdd.hAdd n 1)) 2))       (instLENat.le (RadoNu.N2 k 2) n)",
+      "RadoNu.even_mul": "∀ {k n : Nat}, Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod (instHMul.hMul k n) 2) 0",
+      "RadoNu.even_mul_succ": "∀ (k : Nat), Eq (instHMod.hMod (instHMul.hMul k (instHAdd.hAdd k 1)) 2) 0",
+      "RadoNu.exists_mono": "∀ {k b N : Nat} {col : Nat → Bool},   Not (RadoNu.Good k b N col) →     Exists fun x =>       Exists fun y =>         Exists fun z =>           And (And (instLENat.le 1 x) (instLENat.le x N))             (And (And (instLENat.le 1 y) (instLENat.le y N))               (And (And (instLENat.le 1 z) (instLENat.le z N))                 (And (Eq (instHAdd.hAdd x y) (instHAdd.hAdd (instHMul.hMul k z) b))                   (And (Eq (col x) (col y)) (Eq (col y) (col z))))))",
+      "RadoNu.force_xx": "∀ {k b N : Nat} {col : Nat → Bool},   RadoNu.Good k b N col →     ∀ {x z : Nat} {c : Bool},       And (instLENat.le 1 x) (instLENat.le x N) →         And (instLENat.le 1 z) (instLENat.le z N) →           Eq (instHAdd.hAdd x x) (instHAdd.hAdd (instHMul.hMul k z) b) → Eq (col z) c → Eq (col x) c.not",
+      "RadoNu.force_y": "∀ {k b N : Nat} {col : Nat → Bool},   RadoNu.Good k b N col →     ∀ {x y z : Nat} {c : Bool},       And (instLENat.le 1 x) (instLENat.le x N) →         And (instLENat.le 1 y) (instLENat.le y N) →           And (instLENat.le 1 z) (instLENat.le z N) →             Eq (instHAdd.hAdd x y) (instHAdd.hAdd (instHMul.hMul k z) b) →               Eq (col x) c → Eq (col z) c → Eq (col y) c.not",
+      "RadoNu.force_z": "∀ {k b N : Nat} {col : Nat → Bool},   RadoNu.Good k b N col →     ∀ {x y z : Nat} {c : Bool},       And (instLENat.le 1 x) (instLENat.le x N) →         And (instLENat.le 1 y) (instLENat.le y N) →           And (instLENat.le 1 z) (instLENat.le z N) →             Eq (instHAdd.hAdd x y) (instHAdd.hAdd (instHMul.hMul k z) b) →               Eq (col x) c → Eq (col y) c → Eq (col z) c.not",
+      "RadoNu.good_not": "∀ {k b N : Nat} {col : Nat → Bool}, RadoNu.Good k b N col → RadoNu.Good k b N fun x => (col x).not",
+      "RadoNu.j0_facts": "∀ {k b : Nat},   (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0) →     And       (Or (And (Eq (RadoNu.j0 k b) (instHAdd.hAdd k 1)) (Eq (instHMod.hMod b 2) 0))         (And (Eq (RadoNu.j0 k b) (instHAdd.hAdd k 2)) (And (Eq (instHMod.hMod b 2) 1) (Eq (instHMod.hMod k 2) 1))))       (Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul k (RadoNu.j0 k b)) b) 2) 0)",
+      "RadoNu.le_N_of_le_Hs": "∀ {k b N Hs z : Nat},   instLENat.le 3 k →     instLENat.le (instHAdd.hAdd (instHMul.hMul k Hs) b) (instHMul.hMul 2 N) → instLENat.le z Hs → instLENat.le z N",
+      "RadoNu.least_true": "∀ (p : Nat → Bool) (n : Nat),   Eq (p n) Bool.true →     Exists fun t =>       And (instLENat.le t n) (And (Eq (p t) Bool.true) (∀ (x : Nat), instLTNat.lt x t → Eq (p x) Bool.false))",
+      "RadoNu.lemma0": "∀ {k b N h : Nat} {col : Nat → Bool},   instLENat.le 3 k →     instLENat.le 1 b →       RadoNu.Good k b N col →         Eq (col 1) Bool.false →           instLENat.le (instHAdd.hAdd k b) (instHMul.hMul 2 h) →             instLENat.le (instHMul.hMul 2 h) (instHAdd.hAdd (instHAdd.hAdd k b) 1) →               instLENat.le h N → Exists fun t => And (instLENat.le t h) (RadoNu.Ctx k b N t col)",
+      "RadoNu.lemmaA": "∀ {k c : Nat},   instLENat.le 3 k →     instLTNat.lt (RadoNu.T2.cstar k) c →       RadoNu.Valid c k →         Exists fun b =>           And (instLENat.le 1 b)             (And (Eq c (instHAdd.hAdd (instHMul.hMul (instHSub.hSub k 2) (instHAdd.hAdd (RadoNu.T2.LB c k) 1)) b))               (And (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0)                 (And (instLENat.le (instHAdd.hAdd k 1) b → instLENat.le (RadoNu.n1 k b) (RadoNu.T2.LB c k))                   (instLENat.le b k → instLENat.le (RadoNu.N2 k b) (RadoNu.T2.LB c k)))))",
+      "RadoNu.lemmaE1": "∀ {k b N t : Nat} {col : Nat → Bool},   RadoNu.Ctx k b N t col →     ∀ {m1 s1 : Nat},       Eq b (instHAdd.hAdd (instHMul.hMul k m1) s1) →         instLENat.le 2 s1 →           instLENat.le s1 (instHSub.hSub (instHMul.hMul 2 t) 2) →             instLENat.le (instHAdd.hAdd m1 2) t →               instLENat.le (instHAdd.hAdd (instHMul.hMul k (instHAdd.hAdd t 1)) b) (instHMul.hMul 2 N) → False",
+      "RadoNu.lemmaE2": "∀ {k b N t Hs : Nat} {col : Nat → Bool},   RadoNu.Ctx k b N t col →     Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul k Hs) b) 2) 0 →       instLENat.le (instHAdd.hAdd (instHMul.hMul k Hs) b) (instHMul.hMul 2 N) →         ∀ {m1 s1 : Nat},           Eq b (instHAdd.hAdd (instHMul.hMul k m1) s1) →             instLENat.le 2 s1 →               instLENat.le s1 (instHSub.hSub (instHMul.hMul 2 t) 2) →                 instLENat.le t (instHAdd.hAdd m1 1) →                   instLENat.le (instHAdd.hAdd k b) (instHAdd.hAdd N 1) → instLENat.le (instHAdd.hAdd m1 2) Hs → False",
+      "RadoNu.lemmaF": "∀ {k b N t Hs : Nat} {col : Nat → Bool},   RadoNu.Ctx k b N t col →     Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul k Hs) b) 2) 0 →       instLENat.le (instHAdd.hAdd (instHMul.hMul k Hs) b) (instHMul.hMul 2 N) →         instLENat.le t k →           ∀ {x : Nat},             instLENat.le 1 x →               instLTNat.lt x t →                 instLENat.le (instHAdd.hAdd x k) Hs →                   instLENat.le (instHAdd.hAdd (instHMul.hMul k (instHSub.hSub t 1)) b) (instHAdd.hAdd N x) → False",
+      "RadoNu.lemmaS": "∀ {k b N t Hs : Nat} {col : Nat → Bool},   RadoNu.Ctx k b N t col →     Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul k Hs) b) 2) 0 →       instLENat.le (instHAdd.hAdd (instHMul.hMul k Hs) b) (instHMul.hMul 2 N) →         ∀ {z : Nat}, instLENat.le t z → instLENat.le z Hs → Eq (col z) Bool.true",
+      "RadoNu.lemmaS_blue": "∀ {k b N t Hs : Nat} {col : Nat → Bool},   RadoNu.Ctx k b N t col →     Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul k Hs) b) 2) 0 →       instLENat.le (instHAdd.hAdd (instHMul.hMul k Hs) b) (instHMul.hMul 2 N) →         ∀ (j : Nat),           Eq (instHMod.hMod j 2) (instHMod.hMod Hs 2) →             instLENat.le t j → instLENat.le j Hs → Eq (col (RadoNu.X k b j)) Bool.false",
+      "RadoNu.lemmaS_start": "∀ {k b N t Hs : Nat} {col : Nat → Bool},   RadoNu.Ctx k b N t col →     Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul k Hs) b) 2) 0 →       instLENat.le (instHAdd.hAdd (instHMul.hMul k Hs) b) (instHMul.hMul 2 N) →         ∀ {q : Nat},           Or (Eq q t) (Eq q (instHAdd.hAdd t 1)) →             Eq (instHMod.hMod q 2) (instHMod.hMod Hs 2) →               instLENat.le q Hs →                 And (Eq (col (RadoNu.X k b (instHSub.hSub q 2))) Bool.true) (Eq (col (RadoNu.X k b q)) Bool.false)",
+      "RadoNu.lower": "∀ {c k n : Nat}, instLTNat.lt 0 k → instLTNat.lt n (RadoNu.T2.LB c k) → Not (RadoNu.Forced c k n)",
+      "RadoNu.lower_col": "∀ {c k : Nat},   instLTNat.lt 0 k →     ∀ (x y z : Nat),       instLENat.le 1 x →         instLENat.le 1 y →           instLTNat.lt z (RadoNu.T2.LB c k) →             Eq (instHAdd.hAdd (instHAdd.hAdd x y) c) (instHMul.hMul k z) →               Not                 (And (Eq (RadoNu.blockCol c k x) (RadoNu.blockCol c k y))                   (Eq (RadoNu.blockCol c k y) (RadoNu.blockCol c k z)))",
+      "RadoNu.mul_pred_add": "∀ {k t : Nat}, instLENat.le 1 t → Eq (instHMul.hMul k t) (instHAdd.hAdd (instHMul.hMul k (instHSub.hSub t 1)) k)",
+      "RadoNu.not_forced_cstar": "∀ {k : Nat}, instLENat.le 3 k → Not (RadoNu.Forced (RadoNu.T2.cstar k) k (RadoNu.T2.LB (RadoNu.T2.cstar k) k))",
+      "RadoNu.nu_5_eq_66": "And (∀ (c : Nat), instLENat.le 66 c → RadoNu.Valid c 5 → RadoNu.IsRado c 5 (RadoNu.T2.LB c 5))   (Not (∀ (c : Nat), instLENat.le 65 c → RadoNu.Valid c 5 → RadoNu.IsRado c 5 (RadoNu.T2.LB c 5)))",
+      "RadoNu.nu_iff": "∀ (k : Nat),   instLENat.le 3 k →     ∀ (v : Nat),       Iff (∀ (c : Nat), instLENat.le v c → RadoNu.Valid c k → RadoNu.IsRado c k (RadoNu.T2.LB c k))         (instLTNat.lt (RadoNu.T2.cstar k) v)",
+      "RadoNu.nu_least_valid": "∀ (k : Nat),   instLENat.le 3 k →     And (RadoNu.Valid (RadoNu.nu k) k)       (And (∀ (c : Nat), instLENat.le (RadoNu.nu k) c → RadoNu.Valid c k → RadoNu.IsRado c k (RadoNu.T2.LB c k))         (∀ (v : Nat),           RadoNu.Valid v k →             (∀ (c : Nat), instLENat.le v c → RadoNu.Valid c k → RadoNu.IsRado c k (RadoNu.T2.LB c k)) →               instLENat.le (RadoNu.nu k) v))",
+      "RadoNu.rado_66_5": "RadoNu.IsRado 66 5 19",
+      "RadoNu.rado_eq_LB": "∀ {k c : Nat},   instLENat.le 3 k → instLTNat.lt (RadoNu.T2.cstar k) c → RadoNu.Valid c k → RadoNu.IsRado c k (RadoNu.T2.LB c k)",
+      "RadoNu.rado_last_exception": "∀ (k : Nat),   instLENat.le 3 k →     And       (∀ (c : Nat),         instLTNat.lt (RadoNu.T2.cstar k) c →           Or (Eq (instHMod.hMod k 2) 1) (Eq (instHMod.hMod c 2) 0) →             And               (∀ (col : Nat → Bool),                 Exists fun x =>                   Exists fun y =>                     Exists fun z =>                       And (And (instLENat.le 1 x) (instLENat.le x (RadoNu.T2.LB c k)))                         (And (And (instLENat.le 1 y) (instLENat.le y (RadoNu.T2.LB c k)))                           (And (And (instLENat.le 1 z) (instLENat.le z (RadoNu.T2.LB c k)))                             (And (Eq (instHAdd.hAdd (instHAdd.hAdd x y) c) (instHMul.hMul k z))                               (And (Eq (col x) (col y)) (Eq (col y) (col z)))))))               (Exists fun col =>                 ∀ (x y z : Nat),                   instLENat.le 1 x →                     instLTNat.lt x (RadoNu.T2.LB c k) →                       instLENat.le 1 y →                         instLTNat.lt y (RadoNu.T2.LB c k) →                           instLENat.le 1 z →                             instLTNat.lt z (RadoNu.T2.LB c k) →                               Eq (instHAdd.hAdd (instHAdd.hAdd x y) c) (instHMul.hMul k z) →                                 Not (And (Eq (col x) (col y)) (Eq (col y) (col z)))))       (Exists fun col =>         ∀ (x y z : Nat),           instLENat.le 1 x →             instLENat.le x (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →               instLENat.le 1 y →                 instLENat.le y (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →                   instLENat.le 1 z →                     instLENat.le z (RadoNu.T2.LB (RadoNu.T2.cstar k) k) →                       Eq (instHAdd.hAdd (instHAdd.hAdd x y) (RadoNu.T2.cstar k)) (instHMul.hMul k z) →                         Not (And (Eq (col x) (col y)) (Eq (col y) (col z))))",
+      "RadoNu.rado_last_exception_rado": "∀ (k : Nat),   instLENat.le 3 k →     And (∀ (c : Nat), instLTNat.lt (RadoNu.T2.cstar k) c → RadoNu.Valid c k → RadoNu.IsRado c k (RadoNu.T2.LB c k))       (And (Not (RadoNu.Forced (RadoNu.T2.cstar k) k (RadoNu.T2.LB (RadoNu.T2.cstar k) k)))         (∀ (R : Nat), RadoNu.IsRado (RadoNu.T2.cstar k) k R → instLTNat.lt (RadoNu.T2.LB (RadoNu.T2.cstar k) k) R))",
+      "RadoNu.red_of_blue": "∀ {k b N t Hs : Nat} {col : Nat → Bool},   RadoNu.Ctx k b N t col →     Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul k Hs) b) 2) 0 →       instLENat.le (instHAdd.hAdd (instHMul.hMul k Hs) b) (instHMul.hMul 2 N) →         ∀ {M : Nat},           instLENat.le M Hs →             (∀ (i : Nat),                 Eq (instHMod.hMod i 2) (instHMod.hMod Hs 2) →                   instLENat.le t i → instLENat.le i M → Eq (col (RadoNu.X k b i)) Bool.false) →               ∀ {z : Nat},                 instLENat.le t z →                   (Eq (instHMod.hMod z 2) (instHMod.hMod Hs 2) → instLENat.le z M) →                     (Not (Eq (instHMod.hMod z 2) (instHMod.hMod Hs 2)) → instLENat.le (instHAdd.hAdd z 1) M) →                       Eq (col z) Bool.true",
+      "RadoNu.reflected_forcing_large": "∀ {k b : Nat},   instLENat.le 3 k →     instLENat.le (instHAdd.hAdd k 1) b →       (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0) →         ∀ (col : Nat → Bool), Not (RadoNu.Good k b (RadoNu.n1 k b) col)",
+      "RadoNu.reflected_forcing_small": "∀ {k b : Nat},   instLENat.le 3 k →     instLENat.le 1 b →       instLENat.le b k →         (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0) →           ∀ (col : Nat → Bool), Not (RadoNu.Good k b (RadoNu.N2 k b) col)",
+      "RadoNu.reflection_bridge": "∀ {k c : Nat},   instLENat.le 3 k →     instLTNat.lt (RadoNu.T2.cstar k) c →       RadoNu.Valid c k →         Exists fun b =>           And (instLENat.le 1 b)             (And (Eq c (instHAdd.hAdd (instHMul.hMul (instHSub.hSub k 2) (instHAdd.hAdd (RadoNu.T2.LB c k) 1)) b))               (And (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0)                 (And (instLENat.le (instHAdd.hAdd k 1) b → instLENat.le (RadoNu.n1 k b) (RadoNu.T2.LB c k))                   (instLENat.le b k → instLENat.le (RadoNu.N2 k b) (RadoNu.T2.LB c k)))))",
+      "RadoNu.thm1": "∀ {k b : Nat},   instLENat.le 3 k →     instLENat.le (instHAdd.hAdd k 1) b →       (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0) →         ∀ (col : Nat → Bool), Not (RadoNu.Good k b (RadoNu.n1 k b) col)",
+      "RadoNu.thm1_aux": "∀ {k b : Nat} {col : Nat → Bool},   instLENat.le 3 k →     instLENat.le (instHAdd.hAdd k 1) b →       (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0) →         RadoNu.Good k b (RadoNu.n1 k b) col → Eq (col 1) Bool.false → False",
+      "RadoNu.thm2": "∀ {k b : Nat},   instLENat.le 3 k →     instLENat.le 1 b →       instLENat.le b k →         (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0) →           ∀ (col : Nat → Bool), Not (RadoNu.Good k b (RadoNu.N2 k b) col)",
+      "RadoNu.thm2_aux": "∀ {k b : Nat} {col : Nat → Bool},   instLENat.le 3 k →     instLENat.le 1 b →       instLENat.le b k →         (Eq (instHMod.hMod k 2) 0 → Eq (instHMod.hMod b 2) 0) →           RadoNu.Good k b (RadoNu.N2 k b) col → Eq (col 1) Bool.false → False",
+      "RadoNu.two_cstar": "∀ {k : Nat},   instLENat.le 3 k →     And       (Eq (instHMod.hMod k 2) 1 →         Eq (instHAdd.hAdd (instHMul.hMul 2 (RadoNu.T2.cstar k)) (instHMul.hMul 4 k))           (instHAdd.hAdd (instHMul.hMul (instHMul.hMul k k) k) (instHMul.hMul k k)))       (Eq (instHMod.hMod k 2) 0 →         Eq (instHAdd.hAdd (instHMul.hMul 2 (RadoNu.T2.cstar k)) (instHMul.hMul 2 k))           (instHMul.hMul (instHMul.hMul k k) k))",
+      "RadoNu.upper": "∀ {k c : Nat},   instLENat.le 3 k → instLTNat.lt (RadoNu.T2.cstar k) c → RadoNu.Valid c k → RadoNu.Forced c k (RadoNu.T2.LB c k)",
+      "RadoNu.valid_cstar": "∀ {k : Nat}, instLENat.le 3 k → RadoNu.Valid (RadoNu.T2.cstar k) k"
+    },
+    "verify_axiom_queries_count": 76,
+    "trusted_definition_surface": [
+      "RadoNu.Ctx (RadoNu.RadoNu)",
+      "RadoNu.Forced (RadoNu.RadoNu)",
+      "RadoNu.Good (RadoNu.RadoNu)",
+      "RadoNu.HasMono (RadoNu.RadoNu)",
+      "RadoNu.IsRado (RadoNu.RadoNu)",
+      "RadoNu.N2 (RadoNu.RadoNu)",
+      "RadoNu.T2.LB (RadoNu.RadoNu)",
+      "RadoNu.T2.N (RadoNu.RadoNu)",
+      "RadoNu.T2.col (RadoNu.RadoNu)",
+      "RadoNu.T2.colEven (RadoNu.RadoNu)",
+      "RadoNu.T2.colOdd (RadoNu.RadoNu)",
+      "RadoNu.T2.cstar (RadoNu.RadoNu)",
+      "RadoNu.Valid (RadoNu.RadoNu)",
+      "RadoNu.X (RadoNu.RadoNu)",
+      "RadoNu.blockCol (RadoNu.RadoNu)",
+      "RadoNu.h0 (RadoNu.RadoNu)",
+      "RadoNu.j0 (RadoNu.RadoNu)",
+      "RadoNu.n1 (RadoNu.RadoNu)",
+      "RadoNu.nu (RadoNu.ChallengeAliases)"
+    ],
+    "custom_definition_count": 19,
+    "spec_comparator_checked": 25,
+    "spec_comparator_theorems_checked": 13,
+    "spec_comparator_definitions_checked": 12,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "RadoNuChallenge.rado_last_exception": "∀ (k : Nat), 3 ≤ k → (∀ (c : Nat), RadoNuChallenge.cstar k < c → k % 2 = 1 ∨ c % 2 = 0 → (∀ (col : Nat → Bool), ∃ (x : Nat), ∃ (y : Nat), ∃ (z : Nat), (1 ≤ x ∧ x ≤ RadoNuChallenge.LB c k) ∧ (1 ≤ y ∧ y ≤ RadoNuChallenge.LB c k) ∧ (1 ≤ z ∧ z ≤ RadoNuChallenge.LB c k) ∧ x + y + c = k * z ∧ col x = col y ∧ col y = col z) ∧ ∃ (col : Nat → Bool), ∀ (x y z : Nat), 1 ≤ x → x < RadoNuChallenge.LB c k → 1 ≤ y → y < RadoNuChallenge.LB c k → 1 ≤ z → z < RadoNuChallenge.LB c k → x + y + c = k * z → ¬(col x = col y ∧ col y = col z)) ∧ ∃ (col : Nat → Bool), ∀ (x y z : Nat), 1 ≤ x → x ≤ RadoNuChallenge.LB (RadoNuChallenge.cstar k) k → 1 ≤ y → y ≤ RadoNuChallenge.LB (RadoNuChallenge.cstar k) k → 1 ≤ z → z ≤ RadoNuChallenge.LB (RadoNuChallenge.cstar k) k → x + y + RadoNuChallenge.cstar k = k * z → ¬(col x = col y ∧ col y = col z)",
+      "RadoNuChallenge.rado_eq_LB": "∀ {k c : Nat}, 3 ≤ k → RadoNuChallenge.cstar k < c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)",
+      "RadoNuChallenge.not_forced_cstar": "∀ {k : Nat}, 3 ≤ k → ¬RadoNuChallenge.Forced (RadoNuChallenge.cstar k) k (RadoNuChallenge.LB (RadoNuChallenge.cstar k) k)",
+      "RadoNuChallenge.nu_iff": "∀ (k : Nat), 3 ≤ k → ∀ (v : Nat), (∀ (c : Nat), v ≤ c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)) ↔ RadoNuChallenge.cstar k < v",
+      "RadoNuChallenge.nu_5_eq_66": "(∀ (c : Nat), 66 ≤ c → RadoNuChallenge.Valid c 5 → RadoNuChallenge.IsRado c 5 (RadoNuChallenge.LB c 5)) ∧ ¬∀ (c : Nat), 65 ≤ c → RadoNuChallenge.Valid c 5 → RadoNuChallenge.IsRado c 5 (RadoNuChallenge.LB c 5)",
+      "RadoNuChallenge.nu_small_values": "RadoNuChallenge.cstar 3 + 1 = 13 ∧ RadoNuChallenge.cstar 4 + 2 = 30 ∧ RadoNuChallenge.cstar 5 + 1 = 66 ∧ RadoNuChallenge.cstar 6 + 2 = 104 ∧ RadoNuChallenge.cstar 7 + 1 = 183 ∧ RadoNuChallenge.cstar 8 + 2 = 250 ∧ RadoNuChallenge.cstar 9 + 1 = 388 ∧ RadoNuChallenge.cstar 10 + 2 = 492",
+      "RadoNuChallenge.reflected_forcing_large": "∀ {k b : Nat}, 3 ≤ k → k + 1 ≤ b → (k % 2 = 0 → b % 2 = 0) → ∀ (col : Nat → Bool), ¬RadoNuChallenge.Good k b (RadoNuChallenge.n1 k b) col",
+      "RadoNuChallenge.reflected_forcing_small": "∀ {k b : Nat}, 3 ≤ k → 1 ≤ b → b ≤ k → (k % 2 = 0 → b % 2 = 0) → ∀ (col : Nat → Bool), ¬RadoNuChallenge.Good k b (RadoNuChallenge.N2 k b) col",
+      "RadoNuChallenge.reflection_bridge": "∀ {k c : Nat}, 3 ≤ k → RadoNuChallenge.cstar k < c → RadoNuChallenge.Valid c k → ∃ (b : Nat), 1 ≤ b ∧ c = (k - 2) * (RadoNuChallenge.LB c k + 1) + b ∧ (k % 2 = 0 → b % 2 = 0) ∧ (k + 1 ≤ b → RadoNuChallenge.n1 k b ≤ RadoNuChallenge.LB c k) ∧ (b ≤ k → RadoNuChallenge.N2 k b ≤ RadoNuChallenge.LB c k)",
+      "RadoNuChallenge.rado_last_exception_rado": "∀ (k : Nat), 3 ≤ k → (∀ (c : Nat), RadoNuChallenge.cstar k < c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)) ∧ ¬RadoNuChallenge.Forced (RadoNuChallenge.cstar k) k (RadoNuChallenge.LB (RadoNuChallenge.cstar k) k) ∧ ∀ (R : Nat), RadoNuChallenge.IsRado (RadoNuChallenge.cstar k) k R → RadoNuChallenge.LB (RadoNuChallenge.cstar k) k < R",
+      "RadoNuChallenge.nu_least_valid": "∀ (k : Nat), 3 ≤ k → RadoNuChallenge.Valid (RadoNuChallenge.nu k) k ∧ (∀ (c : Nat), RadoNuChallenge.nu k ≤ c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)) ∧ ∀ (v : Nat), RadoNuChallenge.Valid v k → (∀ (c : Nat), v ≤ c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)) → RadoNuChallenge.nu k ≤ v",
+      "RadoNuChallenge.rado_66_5": "RadoNuChallenge.IsRado 66 5 19",
+      "RadoNuChallenge.boundary_value": "∀ (k : Nat), 3 ≤ k → RadoNuChallenge.IsRado (RadoNuChallenge.cstar k) k (RadoNuChallenge.LB (RadoNuChallenge.cstar k) k + 1)"
+    },
+    "statement_sha256": {
+      "RadoNuChallenge.rado_last_exception": "bacab5bea3ce51552e9758810a575f47ed884700d610f7aaae44034c2e29bb97",
+      "RadoNuChallenge.rado_eq_LB": "ccafdf55b08112eca80a6a34d37cd44af1a53052a5c00ef59183185e8add4dd4",
+      "RadoNuChallenge.not_forced_cstar": "51170a8014862acdef6fa828b09a759b8216106aa37c3b6d9c249f46be337fc8",
+      "RadoNuChallenge.nu_iff": "f84857862b9394971880c7a3aa80d99dc5f96ff5ba8aaa8fc54e0247ee136497",
+      "RadoNuChallenge.nu_5_eq_66": "c81153d80df12661e99c67853facde99a7f401f009ff6e74dacfd5973c200f94",
+      "RadoNuChallenge.nu_small_values": "d65f700ce9bf99883b66ed58e271bc8b6ed4d7bfa9a416372688aabdaab2049d",
+      "RadoNuChallenge.reflected_forcing_large": "9ddda80094cc6d61a9f2b78093c908ae432ee9fac09e7c3539ab38ad2841f98a",
+      "RadoNuChallenge.reflected_forcing_small": "6d9a9add604751ebe0df1a20cec1aea0033dd4413db3533a6f9a64191a5da7ed",
+      "RadoNuChallenge.reflection_bridge": "6d917fa7713320857790b61d24dd3b992f3916d484ae01b0105ffdb595410817",
+      "RadoNuChallenge.rado_last_exception_rado": "1ec9104a32b45805f0035746193d5d1e06e6e5e46e70f66bfd317ec3288196b8",
+      "RadoNuChallenge.nu_least_valid": "e758d18aab390c136d41e3be4a0c40bc4d6453e34876dc544e0087686717b566",
+      "RadoNuChallenge.rado_66_5": "a8b959cc9c49acd87a470f8a39b07cbb1770a6fe368f948d808f381a7022af43",
+      "RadoNuChallenge.boundary_value": "69242f99a1b87322718cada70af0bfdfd111159f07f97327322531f7ddb2785b"
+    },
+    "binders": {
+      "RadoNuChallenge.rado_last_exception": 2,
+      "RadoNuChallenge.rado_eq_LB": 5,
+      "RadoNuChallenge.not_forced_cstar": 2,
+      "RadoNuChallenge.nu_iff": 3,
+      "RadoNuChallenge.nu_5_eq_66": 0,
+      "RadoNuChallenge.nu_small_values": 0,
+      "RadoNuChallenge.reflected_forcing_large": 6,
+      "RadoNuChallenge.reflected_forcing_small": 7,
+      "RadoNuChallenge.reflection_bridge": 5,
+      "RadoNuChallenge.rado_last_exception_rado": 2,
+      "RadoNuChallenge.nu_least_valid": 2,
+      "RadoNuChallenge.rado_66_5": 0,
+      "RadoNuChallenge.boundary_value": 2
+    },
+    "witness_coverage": {
+      "RadoNuChallenge.rado_last_exception": "required",
+      "RadoNuChallenge.rado_eq_LB": "required",
+      "RadoNuChallenge.not_forced_cstar": "required",
+      "RadoNuChallenge.nu_iff": "required",
+      "RadoNuChallenge.nu_5_eq_66": "inapplicable",
+      "RadoNuChallenge.nu_small_values": "inapplicable",
+      "RadoNuChallenge.reflected_forcing_large": "required",
+      "RadoNuChallenge.reflected_forcing_small": "required",
+      "RadoNuChallenge.reflection_bridge": "required",
+      "RadoNuChallenge.rado_last_exception_rado": "required",
+      "RadoNuChallenge.nu_least_valid": "required",
+      "RadoNuChallenge.rado_66_5": "inapplicable",
+      "RadoNuChallenge.boundary_value": "required"
+    },
+    "nonvacuity": {
+      "RadoNuChallenge.rado_last_exception": "∃ (k : Nat), ∃ (hk : 3 ≤ k), True",
+      "RadoNuChallenge.rado_eq_LB": "∃ (k : Nat), ∃ (c : Nat), ∃ (hk : 3 ≤ k), ∃ (hc : RadoNuChallenge.cstar k < c), ∃ (hval : RadoNuChallenge.Valid c k), True",
+      "RadoNuChallenge.not_forced_cstar": "∃ (k : Nat), ∃ (hk : 3 ≤ k), True",
+      "RadoNuChallenge.nu_iff": "∃ (k : Nat), ∃ (hk : 3 ≤ k), ∃ (v : Nat), True",
+      "RadoNuChallenge.nu_5_eq_66": "True",
+      "RadoNuChallenge.nu_small_values": "True",
+      "RadoNuChallenge.reflected_forcing_large": "∃ (k : Nat), ∃ (b : Nat), ∃ (hk : 3 ≤ k), ∃ (hb : k + 1 ≤ b), ∃ (hpar : k % 2 = 0 → b % 2 = 0), ∃ (col : Nat → Bool), True",
+      "RadoNuChallenge.reflected_forcing_small": "∃ (k : Nat), ∃ (b : Nat), ∃ (hk : 3 ≤ k), ∃ (hb1 : 1 ≤ b), ∃ (hbk : b ≤ k), ∃ (hpar : k % 2 = 0 → b % 2 = 0), ∃ (col : Nat → Bool), True",
+      "RadoNuChallenge.reflection_bridge": "∃ (k : Nat), ∃ (c : Nat), ∃ (hk : 3 ≤ k), ∃ (hc : RadoNuChallenge.cstar k < c), ∃ (hval : RadoNuChallenge.Valid c k), True",
+      "RadoNuChallenge.rado_last_exception_rado": "∃ (k : Nat), ∃ (hk : 3 ≤ k), True",
+      "RadoNuChallenge.nu_least_valid": "∃ (k : Nat), ∃ (hk : 3 ≤ k), True",
+      "RadoNuChallenge.rado_66_5": "True",
+      "RadoNuChallenge.boundary_value": "∃ (k : Nat), ∃ (hk : 3 ≤ k), True"
+    },
+    "witnesses": {
+      "RadoNuChallenge.boundary_value": [
+        "RadoNu.Sanity.boundary_value_nonvacuous",
+        "RadoNu.Sanity.not_forced_cstar_nonvacuous",
+        "RadoNu.Sanity.nu_least_valid_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_rado_nonvacuous"
+      ],
+      "RadoNuChallenge.not_forced_cstar": [
+        "RadoNu.Sanity.boundary_value_nonvacuous",
+        "RadoNu.Sanity.not_forced_cstar_nonvacuous",
+        "RadoNu.Sanity.nu_least_valid_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_rado_nonvacuous"
+      ],
+      "RadoNuChallenge.nu_5_eq_66": [],
+      "RadoNuChallenge.nu_iff": [
+        "RadoNu.Sanity.nu_iff_nonvacuous"
+      ],
+      "RadoNuChallenge.nu_least_valid": [
+        "RadoNu.Sanity.boundary_value_nonvacuous",
+        "RadoNu.Sanity.not_forced_cstar_nonvacuous",
+        "RadoNu.Sanity.nu_least_valid_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_rado_nonvacuous"
+      ],
+      "RadoNuChallenge.nu_small_values": [],
+      "RadoNuChallenge.rado_66_5": [],
+      "RadoNuChallenge.rado_eq_LB": [
+        "RadoNu.Sanity.rado_eq_LB_nonvacuous",
+        "RadoNu.Sanity.reflection_bridge_nonvacuous"
+      ],
+      "RadoNuChallenge.rado_last_exception": [
+        "RadoNu.Sanity.boundary_value_nonvacuous",
+        "RadoNu.Sanity.not_forced_cstar_nonvacuous",
+        "RadoNu.Sanity.nu_least_valid_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_rado_nonvacuous"
+      ],
+      "RadoNuChallenge.rado_last_exception_rado": [
+        "RadoNu.Sanity.boundary_value_nonvacuous",
+        "RadoNu.Sanity.not_forced_cstar_nonvacuous",
+        "RadoNu.Sanity.nu_least_valid_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_nonvacuous",
+        "RadoNu.Sanity.rado_last_exception_rado_nonvacuous"
+      ],
+      "RadoNuChallenge.reflected_forcing_large": [
+        "RadoNu.Sanity.reflected_forcing_large_nonvacuous"
+      ],
+      "RadoNuChallenge.reflected_forcing_small": [
+        "RadoNu.Sanity.reflected_forcing_small_nonvacuous"
+      ],
+      "RadoNuChallenge.reflection_bridge": [
+        "RadoNu.Sanity.rado_eq_LB_nonvacuous",
+        "RadoNu.Sanity.reflection_bridge_nonvacuous"
+      ]
+    },
+    "surface": [
+      "RadoNuChallenge.LB",
+      "RadoNuChallenge.cstar",
+      "RadoNuChallenge.IsRado",
+      "RadoNuChallenge.Forced",
+      "RadoNuChallenge.HasMono",
+      "RadoNuChallenge.Valid",
+      "RadoNuChallenge.n1",
+      "RadoNuChallenge.h0",
+      "RadoNuChallenge.Good",
+      "RadoNuChallenge.N2",
+      "RadoNuChallenge.j0",
+      "RadoNuChallenge.nu"
+    ],
+    "domain_model_surface": [
+      "RadoNuChallenge.LB",
+      "RadoNuChallenge.cstar",
+      "RadoNuChallenge.IsRado",
+      "RadoNuChallenge.Forced",
+      "RadoNuChallenge.HasMono",
+      "RadoNuChallenge.Valid",
+      "RadoNuChallenge.n1",
+      "RadoNuChallenge.h0",
+      "RadoNuChallenge.Good",
+      "RadoNuChallenge.N2",
+      "RadoNuChallenge.j0",
+      "RadoNuChallenge.nu"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RadoNuChallenge.LB",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "RadoNuChallenge.LB",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RadoNuChallenge.N2",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RadoNuChallenge.Valid",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RadoNuChallenge.cstar",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RadoNuChallenge.cstar",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "RadoNuChallenge.cstar",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RadoNuChallenge.h0",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RadoNuChallenge.j0",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "RadoNuChallenge.n1",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RadoNuChallenge.nu",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RadoNuChallenge.rado_last_exception",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RadoNuChallenge.reflected_forcing_large",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RadoNuChallenge.reflected_forcing_small",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "RadoNuChallenge.reflection_bridge",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "RadoNuChallenge.reflection_bridge",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.N2"
+        ],
+        "name": "RadoNu.Sanity.n2_aff",
+        "statement": "RadoNuChallenge.N2 5 5 = 20"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.LB"
+        ],
+        "name": "RadoNu.Sanity.lb_aff",
+        "statement": "RadoNuChallenge.LB 66 5 = 19"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.nu"
+        ],
+        "name": "RadoNu.Sanity.nu_odd_aff",
+        "statement": "RadoNuChallenge.nu 5 = 66"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.n1"
+        ],
+        "name": "RadoNu.Sanity.n1_aff",
+        "statement": "RadoNuChallenge.n1 5 6 = 18"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.n1"
+        ],
+        "name": "RadoNu.Sanity.n1_neg",
+        "statement": "RadoNuChallenge.n1 5 6 ≠ 17"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.HasMono"
+        ],
+        "name": "RadoNu.Sanity.hasMono_neg",
+        "statement": "¬RadoNuChallenge.HasMono 12 3 1 fun (x : Nat) => false"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.cstar"
+        ],
+        "name": "RadoNu.Sanity.cstar_odd_aff",
+        "statement": "RadoNuChallenge.cstar 5 = 65"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.IsRado"
+        ],
+        "name": "RadoNu.Sanity.isRado_aff",
+        "statement": "RadoNuChallenge.IsRado 1 3 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RadoNu.Sanity.rado_last_exception_rado_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 3 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.Forced"
+        ],
+        "name": "RadoNu.Sanity.forced_neg",
+        "statement": "¬RadoNuChallenge.Forced 12 3 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.Valid"
+        ],
+        "name": "RadoNu.Sanity.valid_even_aff",
+        "statement": "RadoNuChallenge.Valid 30 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.N2"
+        ],
+        "name": "RadoNu.Sanity.n2_neg",
+        "statement": "RadoNuChallenge.N2 5 5 ≠ 19"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RadoNu.Sanity.boundary_value_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 3 ≤ k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.Valid"
+        ],
+        "name": "RadoNu.Sanity.valid_even_odd_neg",
+        "statement": "¬RadoNuChallenge.Valid 29 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.Forced"
+        ],
+        "name": "RadoNu.Sanity.forced_aff",
+        "statement": "RadoNuChallenge.Forced 1 3 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.cstar"
+        ],
+        "name": "RadoNu.Sanity.cstar_even_aff",
+        "statement": "RadoNuChallenge.cstar 4 = 28"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.Valid"
+        ],
+        "name": "RadoNu.Sanity.valid_odd_aff",
+        "statement": "RadoNuChallenge.Valid 13 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RadoNu.Sanity.rado_last_exception_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 3 ≤ k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.cstar"
+        ],
+        "name": "RadoNu.Sanity.cstar_neg",
+        "statement": "RadoNuChallenge.cstar 5 ≠ 66"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RadoNu.Sanity.reflected_forcing_small_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (b : Nat), ∃ (x : 3 ≤ k), ∃ (x : 1 ≤ b), ∃ (x : b ≤ k), ∃ (x : k % 2 = 0 → b % 2 = 0), ∃ (x : Nat → Bool), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.IsRado"
+        ],
+        "name": "RadoNu.Sanity.isRado_neg",
+        "statement": "¬RadoNuChallenge.IsRado 1 3 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RadoNu.Sanity.nu_iff_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 3 ≤ k), ∃ (x : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.Good"
+        ],
+        "name": "RadoNu.Sanity.good_neg",
+        "statement": "¬RadoNuChallenge.Good 3 1 2 fun (x : Nat) => false"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RadoNu.Sanity.reflected_forcing_large_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (b : Nat), ∃ (x : 3 ≤ k), ∃ (x : k + 1 ≤ b), ∃ (x : k % 2 = 0 → b % 2 = 0), ∃ (x : Nat → Bool), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.nu"
+        ],
+        "name": "RadoNu.Sanity.nu_neg",
+        "statement": "RadoNuChallenge.nu 4 ≠ 29"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.LB"
+        ],
+        "name": "RadoNu.Sanity.lb_neg",
+        "statement": "RadoNuChallenge.LB 66 5 ≠ 18"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RadoNu.Sanity.not_forced_cstar_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 3 ≤ k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.j0"
+        ],
+        "name": "RadoNu.Sanity.j0_neg",
+        "statement": "RadoNuChallenge.j0 5 5 ≠ 6"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "RadoNuChallenge.h0"
+        ],
+        "name": "RadoNu.Sanity.h0_neg",
+        "statement": "RadoNuChallenge.h0 5 6 ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.Good"
+        ],
+        "name": "RadoNu.Sanity.good_aff",
+        "statement": "RadoNuChallenge.Good 3 1 1 fun (x : Nat) => false"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.cstar",
+          "RadoNuChallenge.Valid"
+        ],
+        "name": "RadoNu.Sanity.reflection_bridge_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (c : Nat), ∃ (x : 3 ≤ k), ∃ (x : RadoNuChallenge.cstar k < c), ∃ (x : RadoNuChallenge.Valid c k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.HasMono"
+        ],
+        "name": "RadoNu.Sanity.hasMono_aff",
+        "statement": "RadoNuChallenge.HasMono 1 3 1 fun (x : Nat) => false"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "RadoNu.Sanity.nu_least_valid_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (x : 3 ≤ k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.cstar",
+          "RadoNuChallenge.Valid"
+        ],
+        "name": "RadoNu.Sanity.rado_eq_LB_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (c : Nat), ∃ (x : 3 ≤ k), ∃ (x : RadoNuChallenge.cstar k < c), ∃ (x : RadoNuChallenge.Valid c k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.h0"
+        ],
+        "name": "RadoNu.Sanity.h0_aff",
+        "statement": "RadoNuChallenge.h0 5 6 = 6"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.nu"
+        ],
+        "name": "RadoNu.Sanity.nu_even_aff",
+        "statement": "RadoNuChallenge.nu 4 = 30"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "RadoNuChallenge.j0"
+        ],
+        "name": "RadoNu.Sanity.j0_aff",
+        "statement": "RadoNuChallenge.j0 5 5 = 7"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "RadoNu.Sanity.cstar_even_aff",
+        "RadoNu.Sanity.cstar_odd_aff",
+        "RadoNu.Sanity.forced_aff",
+        "RadoNu.Sanity.good_aff",
+        "RadoNu.Sanity.h0_aff",
+        "RadoNu.Sanity.hasMono_aff",
+        "RadoNu.Sanity.isRado_aff",
+        "RadoNu.Sanity.j0_aff",
+        "RadoNu.Sanity.lb_aff",
+        "RadoNu.Sanity.n1_aff",
+        "RadoNu.Sanity.n2_aff",
+        "RadoNu.Sanity.nu_even_aff",
+        "RadoNu.Sanity.nu_odd_aff",
+        "RadoNu.Sanity.valid_even_aff",
+        "RadoNu.Sanity.valid_odd_aff"
+      ],
+      "negative": [
+        "RadoNu.Sanity.cstar_neg",
+        "RadoNu.Sanity.forced_neg",
+        "RadoNu.Sanity.good_neg",
+        "RadoNu.Sanity.h0_neg",
+        "RadoNu.Sanity.hasMono_neg",
+        "RadoNu.Sanity.isRado_neg",
+        "RadoNu.Sanity.j0_neg",
+        "RadoNu.Sanity.lb_neg",
+        "RadoNu.Sanity.n1_neg",
+        "RadoNu.Sanity.n2_neg",
+        "RadoNu.Sanity.nu_neg",
+        "RadoNu.Sanity.valid_even_odd_neg"
+      ]
+    }
+  }
+}

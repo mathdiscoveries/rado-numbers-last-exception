@@ -1,0 +1,273 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.Forced",
+      "type": "Nat → Nat → Nat → Prop",
+      "value": "fun (c k n : Nat) => ∀ (col : Nat → Bool), RadoNuChallenge.HasMono c k n col"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.Good",
+      "type": "Nat → Nat → Nat → (Nat → Bool) → Prop",
+      "value": "fun (k b N : Nat) (col : Nat → Bool) =>\n  ∀ (x y z : Nat), 1 ≤ x → x ≤ N → 1 ≤ y → y ≤ N → 1 ≤ z → z ≤ N → x + y = k * z + b → ¬(col x = col y ∧ col y = col z)"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.HasMono",
+      "type": "Nat → Nat → Nat → (Nat → Bool) → Prop",
+      "value": "fun (c k n : Nat) (col : Nat → Bool) =>\n  ∃ (x : Nat),\n    ∃ (y : Nat),\n      ∃ (z : Nat),\n        (1 ≤ x ∧ x ≤ n) ∧ (1 ≤ y ∧ y ≤ n) ∧ (1 ≤ z ∧ z ≤ n) ∧ x + y + c = k * z ∧ col x = col y ∧ col y = col z"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.IsRado",
+      "type": "Nat → Nat → Nat → Prop",
+      "value": "fun (c k R : Nat) => RadoNuChallenge.Forced c k R ∧ ∀ (n : Nat), n < R → ¬RadoNuChallenge.Forced c k n"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.LB",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (c k : Nat) => (2 * ((c + 2 + k - 1) / k) + c + k - 1) / k"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.N2",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (k b : Nat) => (k * RadoNuChallenge.j0 k b + b) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.Valid",
+      "type": "Nat → Nat → Prop",
+      "value": "fun (c k : Nat) => k % 2 = 1 ∨ c % 2 = 0"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.cstar",
+      "type": "Nat → Nat",
+      "value": "fun (k : Nat) => if k % 2 = 1 then k * (k * k + k - 4) / 2 else k * (k * k - 2) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.h0",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (k b : Nat) => (k + b + 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.j0",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (k b : Nat) => if (k * (k + 1) + b) % 2 = 0 then k + 1 else k + 2"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.n1",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (k b : Nat) => (k * RadoNuChallenge.h0 k b + b + 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "RadoNuChallenge.nu",
+      "type": "Nat → Nat",
+      "value": "fun (k : Nat) => if k % 2 = 1 then RadoNuChallenge.cstar k + 1 else RadoNuChallenge.cstar k + 2"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "RadoNuChallenge.LB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.LB",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RadoNuChallenge.N2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.Valid",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.cstar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.cstar",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.cstar",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RadoNuChallenge.h0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.j0",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.n1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.nu",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.rado_last_exception",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.reflected_forcing_large",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.reflected_forcing_small",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.reflection_bridge",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RadoNuChallenge.reflection_bridge",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "RadoNuChallenge.boundary_value",
+      "statement": "∀ (k : Nat), 3 ≤ k → RadoNuChallenge.IsRado (RadoNuChallenge.cstar k) k (RadoNuChallenge.LB (RadoNuChallenge.cstar k) k + 1)",
+      "statement_sha256": "69242f99a1b87322718cada70af0bfdfd111159f07f97327322531f7ddb2785b"
+    },
+    {
+      "name": "RadoNuChallenge.not_forced_cstar",
+      "statement": "∀ {k : Nat}, 3 ≤ k → ¬RadoNuChallenge.Forced (RadoNuChallenge.cstar k) k (RadoNuChallenge.LB (RadoNuChallenge.cstar k) k)",
+      "statement_sha256": "51170a8014862acdef6fa828b09a759b8216106aa37c3b6d9c249f46be337fc8"
+    },
+    {
+      "name": "RadoNuChallenge.nu_5_eq_66",
+      "statement": "(∀ (c : Nat), 66 ≤ c → RadoNuChallenge.Valid c 5 → RadoNuChallenge.IsRado c 5 (RadoNuChallenge.LB c 5)) ∧ ¬∀ (c : Nat), 65 ≤ c → RadoNuChallenge.Valid c 5 → RadoNuChallenge.IsRado c 5 (RadoNuChallenge.LB c 5)",
+      "statement_sha256": "c81153d80df12661e99c67853facde99a7f401f009ff6e74dacfd5973c200f94"
+    },
+    {
+      "name": "RadoNuChallenge.nu_iff",
+      "statement": "∀ (k : Nat), 3 ≤ k → ∀ (v : Nat), (∀ (c : Nat), v ≤ c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)) ↔ RadoNuChallenge.cstar k < v",
+      "statement_sha256": "f84857862b9394971880c7a3aa80d99dc5f96ff5ba8aaa8fc54e0247ee136497"
+    },
+    {
+      "name": "RadoNuChallenge.nu_least_valid",
+      "statement": "∀ (k : Nat), 3 ≤ k → RadoNuChallenge.Valid (RadoNuChallenge.nu k) k ∧ (∀ (c : Nat), RadoNuChallenge.nu k ≤ c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)) ∧ ∀ (v : Nat), RadoNuChallenge.Valid v k → (∀ (c : Nat), v ≤ c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)) → RadoNuChallenge.nu k ≤ v",
+      "statement_sha256": "e758d18aab390c136d41e3be4a0c40bc4d6453e34876dc544e0087686717b566"
+    },
+    {
+      "name": "RadoNuChallenge.nu_small_values",
+      "statement": "RadoNuChallenge.cstar 3 + 1 = 13 ∧ RadoNuChallenge.cstar 4 + 2 = 30 ∧ RadoNuChallenge.cstar 5 + 1 = 66 ∧ RadoNuChallenge.cstar 6 + 2 = 104 ∧ RadoNuChallenge.cstar 7 + 1 = 183 ∧ RadoNuChallenge.cstar 8 + 2 = 250 ∧ RadoNuChallenge.cstar 9 + 1 = 388 ∧ RadoNuChallenge.cstar 10 + 2 = 492",
+      "statement_sha256": "d65f700ce9bf99883b66ed58e271bc8b6ed4d7bfa9a416372688aabdaab2049d"
+    },
+    {
+      "name": "RadoNuChallenge.rado_66_5",
+      "statement": "RadoNuChallenge.IsRado 66 5 19",
+      "statement_sha256": "a8b959cc9c49acd87a470f8a39b07cbb1770a6fe368f948d808f381a7022af43"
+    },
+    {
+      "name": "RadoNuChallenge.rado_eq_LB",
+      "statement": "∀ {k c : Nat}, 3 ≤ k → RadoNuChallenge.cstar k < c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)",
+      "statement_sha256": "ccafdf55b08112eca80a6a34d37cd44af1a53052a5c00ef59183185e8add4dd4"
+    },
+    {
+      "name": "RadoNuChallenge.rado_last_exception",
+      "statement": "∀ (k : Nat), 3 ≤ k → (∀ (c : Nat), RadoNuChallenge.cstar k < c → k % 2 = 1 ∨ c % 2 = 0 → (∀ (col : Nat → Bool), ∃ (x : Nat), ∃ (y : Nat), ∃ (z : Nat), (1 ≤ x ∧ x ≤ RadoNuChallenge.LB c k) ∧ (1 ≤ y ∧ y ≤ RadoNuChallenge.LB c k) ∧ (1 ≤ z ∧ z ≤ RadoNuChallenge.LB c k) ∧ x + y + c = k * z ∧ col x = col y ∧ col y = col z) ∧ ∃ (col : Nat → Bool), ∀ (x y z : Nat), 1 ≤ x → x < RadoNuChallenge.LB c k → 1 ≤ y → y < RadoNuChallenge.LB c k → 1 ≤ z → z < RadoNuChallenge.LB c k → x + y + c = k * z → ¬(col x = col y ∧ col y = col z)) ∧ ∃ (col : Nat → Bool), ∀ (x y z : Nat), 1 ≤ x → x ≤ RadoNuChallenge.LB (RadoNuChallenge.cstar k) k → 1 ≤ y → y ≤ RadoNuChallenge.LB (RadoNuChallenge.cstar k) k → 1 ≤ z → z ≤ RadoNuChallenge.LB (RadoNuChallenge.cstar k) k → x + y + RadoNuChallenge.cstar k = k * z → ¬(col x = col y ∧ col y = col z)",
+      "statement_sha256": "bacab5bea3ce51552e9758810a575f47ed884700d610f7aaae44034c2e29bb97"
+    },
+    {
+      "name": "RadoNuChallenge.rado_last_exception_rado",
+      "statement": "∀ (k : Nat), 3 ≤ k → (∀ (c : Nat), RadoNuChallenge.cstar k < c → RadoNuChallenge.Valid c k → RadoNuChallenge.IsRado c k (RadoNuChallenge.LB c k)) ∧ ¬RadoNuChallenge.Forced (RadoNuChallenge.cstar k) k (RadoNuChallenge.LB (RadoNuChallenge.cstar k) k) ∧ ∀ (R : Nat), RadoNuChallenge.IsRado (RadoNuChallenge.cstar k) k R → RadoNuChallenge.LB (RadoNuChallenge.cstar k) k < R",
+      "statement_sha256": "1ec9104a32b45805f0035746193d5d1e06e6e5e46e70f66bfd317ec3288196b8"
+    },
+    {
+      "name": "RadoNuChallenge.reflected_forcing_large",
+      "statement": "∀ {k b : Nat}, 3 ≤ k → k + 1 ≤ b → (k % 2 = 0 → b % 2 = 0) → ∀ (col : Nat → Bool), ¬RadoNuChallenge.Good k b (RadoNuChallenge.n1 k b) col",
+      "statement_sha256": "9ddda80094cc6d61a9f2b78093c908ae432ee9fac09e7c3539ab38ad2841f98a"
+    },
+    {
+      "name": "RadoNuChallenge.reflected_forcing_small",
+      "statement": "∀ {k b : Nat}, 3 ≤ k → 1 ≤ b → b ≤ k → (k % 2 = 0 → b % 2 = 0) → ∀ (col : Nat → Bool), ¬RadoNuChallenge.Good k b (RadoNuChallenge.N2 k b) col",
+      "statement_sha256": "6d9a9add604751ebe0df1a20cec1aea0033dd4413db3533a6f9a64191a5da7ed"
+    },
+    {
+      "name": "RadoNuChallenge.reflection_bridge",
+      "statement": "∀ {k c : Nat}, 3 ≤ k → RadoNuChallenge.cstar k < c → RadoNuChallenge.Valid c k → ∃ (b : Nat), 1 ≤ b ∧ c = (k - 2) * (RadoNuChallenge.LB c k + 1) + b ∧ (k % 2 = 0 → b % 2 = 0) ∧ (k + 1 ≤ b → RadoNuChallenge.n1 k b ≤ RadoNuChallenge.LB c k) ∧ (b ≤ k → RadoNuChallenge.N2 k b ≤ RadoNuChallenge.LB c k)",
+      "statement_sha256": "6d917fa7713320857790b61d24dd3b992f3916d484ae01b0105ffdb595410817"
+    }
+  ]
+}
