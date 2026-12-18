@@ -943,7 +943,6 @@
   },
   "declarations_verified": 76,
   "axioms_stdout_sha256": "91c95ea23a74851f5427500ac031d245646006052a5acf771ca8a8db24b706bb",
-  "axioms_out": "RadoNu/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1795,5 +1794,6 @@
         "RadoNu.Sanity.valid_even_odd_neg"
       ]
     }
-  }
+  },
+  "axioms_out": "RadoNu/axioms.out"
 }
