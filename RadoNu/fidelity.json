@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "RadoNu",
   "spec_module": "Challenge",
-  "source_doc": "lean/sources/statements.md",
+  "source_doc": "sources/statements.md",
   "sources_sha256": "6a7f4278f4f0a3d750227c9d8e77e4c61df8f71471e464d2281620a8c813e24d",
   "spec_sha256": "806eb46a2d528091f8061de3014199c80c86fb1374a6346272413709cd76f220",
   "scope": {
@@ -240,5 +240,6 @@
       "kind": "nat_truncating_sub",
       "justification": "The only direct Nat subtraction is k - 2. The binder 3 ≤ k makes it at least 1, so multiplying by LB c k + 1 uses the ordinary difference. The equality adds a positive witness b and never computes b by a potentially truncated subtraction."
     }
-  ]
+  ],
+  "source_doc_sha256": "48e3b99aef8f81e2a1aba71c5e285e83ad002b3286cdab2c0bb25cc00d44c54e"
 }

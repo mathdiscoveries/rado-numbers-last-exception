@@ -254,7 +254,7 @@
   "target": "RadoNu",
   "spec_file": "Challenge.lean",
   "sanity_file": "RadoNu/Sanity.lean",
-  "source_doc": "lean/sources/statements.md",
+  "source_doc": "sources/statements.md",
   "source_files": 6,
   "sources_sha256": "6a7f4278f4f0a3d750227c9d8e77e4c61df8f71471e464d2281620a8c813e24d",
   "per_file_sha256": {
@@ -1795,5 +1795,6 @@
       ]
     }
   },
-  "axioms_out": "RadoNu/axioms.out"
+  "axioms_out": "RadoNu/axioms.out",
+  "source_doc_sha256": "48e3b99aef8f81e2a1aba71c5e285e83ad002b3286cdab2c0bb25cc00d44c54e"
 }
