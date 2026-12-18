@@ -1,4 +1,4 @@
-# `RadoNu`: Exact Two-Colour Rado Last Exception `ν(k)` for All `k ≥ 3`
+# `RadoNu`: Exact Two-Colour Rado Last Exception `c*(k)` and Least Valid Cutoff `ν(k)` for All `k ≥ 3`
 
 Unconditional Lean 4 (`v4.35.0`, core Lean prelude with zero Mathlib imports) formalization determining the exact last exception `c*(k)` and least valid threshold `ν(k)` for the two-colour Rado number of `x + y + c = k z` for every `k ≥ 3`, answering the open Remark of Kim, Song, and Hwang (*Discrete Mathematics* 346 (2023) 113597, "determine `ν(k)` for all `k`") and settling their printed conjecture `ν(5) = 66` as the `k = 5` instance.
 
@@ -50,8 +50,8 @@ For the linear equation `x + y + c = k * z` over positive integers (`x, y, z ∈
 | **Lemma S (spreading)**: every `z ∈ [t, H*]` is red | `RadoNu.lemmaS` (`lemmaS_start`, `red_of_blue`, `lemmaS_blue`) | Part A |
 | **Lemma E (two red images)**, parts (i) and (ii) | `RadoNu.lemmaE1`, `RadoNu.lemmaE2` | Part A |
 | **Lemma F (clash at `k + 1`)** | `RadoNu.lemmaF` | Part A |
-| **Theorem 1** (`b ≥ k + 1`): no 2-colouring of `[1, n1 k b]` is good for `x + y = k z + b` | `RadoNu.thm1` (`thm1_aux`, `arith_F1`, `arith_F2`) | Part B |
-| **Theorem 2** (`1 ≤ b ≤ k`): no 2-colouring of `[1, N2 k b]` is good for `x + y = k z + b` | `RadoNu.thm2` (`thm2_aux`, `j0_facts`, `arith_F3`) | Part B |
+| **Theorem 1** (`k ≥ 3`, `b ≥ k + 1`, `b` even whenever `k` is even): no 2-colouring of `[1, n1 k b]` is good for `x + y = k z + b` | `RadoNu.thm1` (`thm1_aux`, `arith_F1`, `arith_F2`) | Part B |
+| **Theorem 2** (`k ≥ 3`, `1 ≤ b ≤ k`, `b` even whenever `k` is even): no 2-colouring of `[1, N2 k b]` is good for `x + y = k z + b` | `RadoNu.thm2` (`thm2_aux`, `j0_facts`, `arith_F3`) | Part B |
 | **Lemma A**: arithmetic reflection bridge for valid `c > c*(k)` at `N = LB(c, k)` | `RadoNu.lemmaA` (`two_cstar`, `arith_A1`, `arith_A2`, `arith_A3`) | Part C |
 | **Upper bound**: `R(c, k) ≤ LB(c, k)` for all `k ≥ 3` and valid `c > c*(k)` | `RadoNu.upper` | Part C |
 | **Martinelli–Schaal lower bound**: two-block colouring gives `R(c, k) ≥ LB(c, k)` | `RadoNu.lower_col`, `RadoNu.lower` | Part C |
