@@ -10,10 +10,10 @@ project:
     c*(k) = k(k^2 + k - 4)/2 (odd k) and k(k^2 - 2)/2 (even k), with
     R(c*(k), k) = LB(c*(k), k) + 1. Least valid cutoff: nu(k) = c*(k) + 1
     (odd k) and c*(k) + 2 (even k), settling nu(5) = 66. For k >= 3 with b even
-    whenever k is even, reflection proves forcing for x + y = kz + b on
+    whenever k is even, colour propagation proves forcing for x + y = kz + b on
     [1, n1(k, b)] (b >= k + 1, Theorem 4) and [1, N2(k, b)] (1 <= b <= k,
-    Theorem 5), linked to LB(c, k) by the arithmetic reflection bridge
-    (Lemma 6). Comparator covers 7 of 7 numbered results (13 entries) in core
+    Theorem 5), transferred to LB(c, k) via reflection and Lemma 6. Comparator
+    covers 7 of 7 numbered results (13 entries) in core
     Lean 4. AI systems generated and checked this work. No human mathematician
     has yet refereed the proof.
     https://mathdiscoveries.org/results/rado-numbers-last-exception
