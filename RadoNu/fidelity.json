@@ -4,7 +4,6 @@
   "spec_module": "Challenge",
   "source_doc": "sources/statements.md",
   "sources_sha256": "6a7f4278f4f0a3d750227c9d8e77e4c61df8f71471e464d2281620a8c813e24d",
-  "spec_sha256": "806eb46a2d528091f8061de3014199c80c86fb1374a6346272413709cd76f220",
   "scope": {
     "axiom_reports": 76,
     "specification_definitions": 12,

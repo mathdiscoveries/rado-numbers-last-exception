@@ -12,12 +12,12 @@
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "806eb46a2d528091f8061de3014199c80c86fb1374a6346272413709cd76f220",
+      "source_sha256": "a0662ab868aa302d698bbbd304019f0aa9cf6e61322e54a7f6515ccbc1816f62",
       "source_lines": 204,
-      "reader_sha256": "806eb46a2d528091f8061de3014199c80c86fb1374a6346272413709cd76f220",
+      "reader_sha256": "a0662ab868aa302d698bbbd304019f0aa9cf6e61322e54a7f6515ccbc1816f62",
       "reader_lines": 204,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "f6d62d16c9d62a55fe3d7e223cd276735f9201f7be55aae699c46dea9478448f",
+      "dossier_sha256": "806eb46a2d528091f8061de3014199c80c86fb1374a6346272413709cd76f220",
       "dossier_code_sha256": "c155299308ed3a6d08da9d8b8008366909a1454c258407525b4eb3fdb1284591",
       "dossier_doc_slots": [
         [
@@ -150,6 +150,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "806eb46a2d528091f8061de3014199c80c86fb1374a6346272413709cd76f220",
+        "f6d62d16c9d62a55fe3d7e223cd276735f9201f7be55aae699c46dea9478448f"
       ]
     },
     {
@@ -722,15 +726,15 @@
       "path": "RadoNu/fidelity.json",
       "source_sha256": "4c0c8696b81568fd7d3609ff2dc5e78e1b455a9771a230219c97eaa5b4d446e0",
       "source_lines": 258,
-      "reader_sha256": "948d605068e0dac4a564c79fd107f963b53479558b00c8260000767989e4c208",
-      "reader_lines": 245,
+      "reader_sha256": "d3e3f310cf9552131d36dd822e7834a7d44776e2c7288ffeb5a233e65fbce52e",
+      "reader_lines": 244,
       "summary": "standalone reader metadata export; shipped source digests recomputed; relative paths normalized"
     },
     {
       "path": "RadoNu/receipt.json",
-      "source_sha256": "231d4ddc7d2e5b0d390d56be1fc298cd4f7b43459f2a83afcf21cd9a49e970d0",
-      "source_lines": 2050,
-      "reader_sha256": "569d1f867780b2c39b4cc7a560621543b1b2ea24d3d6dac82ec81227d3ea7e54",
+      "source_sha256": "1524436178f389c4c3289cc8c90cce2d3eb498da3e7c6eae117ae62e16d5d3ee",
+      "source_lines": 2048,
+      "reader_sha256": "e894be3b7eb825cba41810534348de820e931467fd6719810bfa0c432a5117d7",
       "reader_lines": 1800,
       "summary": "standalone reader metadata export; shipped source digests recomputed; relative paths normalized"
     },

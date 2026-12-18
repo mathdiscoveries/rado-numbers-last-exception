@@ -153,15 +153,15 @@ theorem nu_small_values :
     cstar 9 + 1 = 388 ∧ cstar 10 + 2 = 492 := by
   sorry
 
-/-- Theorem 4 (Reflected-Equation Forcing for `b ≥ k + 1`): no 2-colouring of
-`[1, n1(k, b)]` avoids monochromatic solutions of `x + y = k z + b`. -/
+/-- Theorem 4 (Reflected-Equation Forcing for `b ≥ k + 1`, with `b` even when `k` is even):
+no 2-colouring of `[1, n1(k, b)]` avoids monochromatic solutions of `x + y = k z + b`. -/
 theorem reflected_forcing_large {k b : Nat} (hk : 3 ≤ k) (hb : k + 1 ≤ b)
     (hpar : k % 2 = 0 → b % 2 = 0) (col : Nat → Bool) :
     ¬ Good k b (n1 k b) col := by
   sorry
 
-/-- Theorem 5 (Reflected-Equation Forcing for `1 ≤ b ≤ k`): no 2-colouring of
-`[1, N2(k, b)]` avoids monochromatic solutions of `x + y = k z + b`. -/
+/-- Theorem 5 (Reflected-Equation Forcing for `1 ≤ b ≤ k`, with `b` even when `k` is even):
+no 2-colouring of `[1, N2(k, b)]` avoids monochromatic solutions of `x + y = k z + b`. -/
 theorem reflected_forcing_small {k b : Nat} (hk : 3 ≤ k) (hb1 : 1 ≤ b) (hbk : b ≤ k)
     (hpar : k % 2 = 0 → b % 2 = 0) (col : Nat → Bool) :
     ¬ Good k b (N2 k b) col := by

@@ -943,6 +943,7 @@
   },
   "declarations_verified": 76,
   "axioms_stdout_sha256": "91c95ea23a74851f5427500ac031d245646006052a5acf771ca8a8db24b706bb",
+  "axioms_out": "RadoNu/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1795,6 +1796,5 @@
       ]
     }
   },
-  "axioms_out": "RadoNu/axioms.out",
   "source_doc_sha256": "48e3b99aef8f81e2a1aba71c5e285e83ad002b3286cdab2c0bb25cc00d44c54e"
 }
