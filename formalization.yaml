@@ -81,10 +81,13 @@ sources:
     note: >-
       Establishes R(c, k) = LB(c, k) above an asymptotic threshold (Theorem 1:
       every k >= 5 and every valid c >= 2k^3 + 2k^2 - k) and poses determining
-      the exact threshold nu(k), including the conjecture nu(5) = 66. Theorem 1
-      is a case of rado_eq_LB, proved here independently: the companion
-      paper's reflection proof does not use it. nu_5_eq_66 settles the
-      conjecture.
+      the exact threshold nu(k), including the conjecture nu(5) = 66 (their
+      Remark quotes nu(2) = 1 under the unrestricted positive-integer cutoff
+      convention and nu(4) = 30 = c*(4) + 2 under the least valid cutoff
+      convention, vs. unrestricted cutoff 29 in nu_iff; both conventions give
+      66 for odd k = 5). Theorem 1 is a case of rado_eq_LB, proved here
+      independently: the companion paper's reflection proof does not use it.
+      nu_5_eq_66 settles the conjecture.
     author_endorsement: "not-contacted"
   - title: "Two-color Rado numbers for x + y + c = kz"
     authors:
@@ -116,9 +119,10 @@ sources:
       journal scans: Theorem 2, p. 258;
       Zbl 1240.05300). This is the k = 4,
       c >= 34 case of rado_eq_LB, and with the Kim-Song-Hwang (2023) Remark
-      it gives nu(4) = 30, the k = 4 case of nu_iff and nu_least_valid; both
-      are proved here independently (the reflection proof does not use Guo's
-      argument).
+      it gives the least valid cutoff nu(4) = 30 (the k = 4 case of
+      nu_least_valid, whereas nu_iff gives the unrestricted integer cutoff
+      c*(4) + 1 = 29); both are proved here independently (the reflection proof
+      does not use Guo's argument).
     author_endorsement: "not-contacted"
   - title: "Two-color Rado number of x + y + c = kz for odd c and k with k >= c + 6"
     authors:
@@ -245,10 +249,13 @@ fidelity:
     in the companion paper. The original registration covers the first six. The added
     boundary_value states forcing at the claimed length and failure at every
     smaller length via IsRado. The threshold result nu_iff quantifies over all
-    natural-number cutoffs v (giving least integer cutoff c*(k) + 1), while
-    requiring Valid nu(k) k (even for even k, matching c*(k) being even when k
-    is even) yields the least valid cutoff nu(k) = c*(k) + 1 (odd k) and
-    c*(k) + 2 (even k).
+    natural-number cutoffs v (giving least unrestricted integer cutoff
+    c*(k) + 1, e.g. 29 at k = 4), while requiring Valid nu(k) k (even for even
+    k, matching c*(k) being even when k is even) yields the least valid cutoff
+    nu(k) = c*(k) + 1 (odd k) and c*(k) + 2 (even k, e.g. 30 at k = 4,
+    matching Kim-Song-Hwang's nu(4) = 30; their Remark's nu(2) = 1 uses the
+    unrestricted positive-integer convention, and both conventions give 66 at
+    odd k = 5).
 
 review:
   status: agent-reviewed
