@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite the current 7-result Lean 4 formalization (which adds Theorem 7, boundary_value), please cite this repository revision alongside the Zenodo concept DOI below; version v1.0.0 (DOI 10.5281/zenodo.24490762, 2026-11-24) is the earlier six-result Zenodo release. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-title: "The Last Exception for Two-Colour Rado Numbers of x + y + c = kz"
+title: "Exact Two-Colour Rado Last Exception c*(k) for All k >= 3"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

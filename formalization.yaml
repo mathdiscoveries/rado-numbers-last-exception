@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "The Last Exception for Two-Colour Rado Numbers of x + y + c = kz"
+  name: "Exact Two-Colour Rado Last Exception c*(k) for All k >= 3"
   description: >-
     For all k >= 3 and valid c (k odd or c even; for even k and odd c, parity
     colouring avoids monochromatic solutions, so no finite Rado number exists),
@@ -31,7 +31,7 @@ classification:
     - "11B75"
 
 sources:
-  - title: "The Last Exception for Two-Colour Rado Numbers of x + y + c = kz for Every k >= 3"
+  - title: "Exact Two-Colour Rado Last Exception c*(k) for All k >= 3"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25330501"

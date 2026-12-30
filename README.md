@@ -1,4 +1,4 @@
-# The Last Exception for Two-Colour Rado Numbers (`x + y + c = kz`)
+# Exact Two-Colour Rado Last Exception c*(k) for All k >= 3
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24490761.svg)](https://doi.org/10.5281/zenodo.24490761)
 
