@@ -10,9 +10,9 @@ public import RadoNu
 /-!
 # Axiom Verification Audit for `RadoNu`
 
-Prints the Lean 4 kernel axioms used by every public theorem, lemma,
-proposition, and corollary in `RadoNu` (exact two-colour Rado last exception
-`ν(k)` for all `k ≥ 3`). A clean audit shows only Lean's standard axioms
+Prints the Lean 4 kernel axioms used by each declaration explicitly listed
+below from `RadoNu` (exact two-colour Rado last exception
+`c*(k)` and cutoff `ν(k)` for all `k ≥ 3`). A clean audit shows only Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 -/
 

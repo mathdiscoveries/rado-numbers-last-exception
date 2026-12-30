@@ -1,159 +1,177 @@
 {
   "schema_version": 2,
-  "target": "RadoNu",
-  "spec_module": "Challenge",
-  "source_doc": "sources/statements.md",
-  "sources_sha256": "6a7f4278f4f0a3d750227c9d8e77e4c61df8f71471e464d2281620a8c813e24d",
+  "discipline": "pure-math",
+  "sources_sha256": "4ab1f4a3c2a69219d773a31de036fa070f15332bed9dafedbc86004442d8ea4a",
   "scope": {
     "axiom_reports": 76,
-    "specification_definitions": 12,
     "compared_theorems": 13,
     "supporting": 63,
-    "note": "The 76 axiom reports count the explicitly listed standalone #print axioms queries in RadoNu/Verify.lean. They cover 13 library counterparts of the compared theorems and 63 supporting results. This is not a census of all public library declarations. Sanity.lean, definitions and compiler-generated auxiliaries such as *.eq_1 are excluded."
+    "note": "RadoNu/Verify.lean runs #print axioms on 76 declarations; the 13 statements compared in Challenge.lean have names of their own, and no query names one. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. RadoNuChallenge.rado_eq_LB is compared separately from the query for RadoNu.rado_eq_LB."
   },
-  "external_hypotheses": [],
-  "discipline": "pure-math",
   "claims": [
     {
+      "id": "C1",
       "claim_id": "C1",
-      "informal_statement": "For every integer k >= 3: (1) for every c > c*(k) with k odd or c even, every 2-colouring of [1, LB(c, k)] has a monochromatic solution of x + y + c = k z, while some 2-colouring of [1, LB(c, k) - 1] avoids monochromatic solutions; and (2) some 2-colouring of [1, LB(c*(k), k)] avoids monochromatic solutions of x + y + c*(k) = k z.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": false,
+      "informal_statement": "For every integer k >= 3: (1) for every c > c*(k) with k odd or c even, every 2-colouring of [1, LB(c, k)] has a monochromatic solution of x + y + c = k z, while some 2-colouring of [1, LB(c, k) - 1] avoids monochromatic solutions; and (2) some 2-colouring of [1, LB(c*(k), k)] avoids monochromatic solutions of x + y + c*(k) = k z.",
       "lean_theorem": "RadoNuChallenge.rado_last_exception",
       "lean_statement_sha256": "bacab5bea3ce51552e9758810a575f47ed884700d610f7aaae44034c2e29bb97",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.rado_last_exception quantifies over every colouring at the full length for each admissible c above the exception. The avoiding colouring may depend on c. Strict upper bounds on all three positive entries give the predecessor interval. The separate boundary colouring in RadoNu.T2.T2 covers the full endpoint.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.rado_last_exception_nonvacuous"
     },
     {
+      "id": "C2",
       "claim_id": "C2",
-      "informal_statement": "For every integer k >= 3: R(c, k) = LB(c, k) holds for every valid c > c*(k), [1, LB(c*(k), k)] is not forced for x + y + c*(k) = k z, and every Rado number R of (c*(k), k) satisfies LB(c*(k), k) < R.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every integer k >= 3: R(c, k) = LB(c, k) holds for every valid c > c*(k), [1, LB(c*(k), k)] is not forced for x + y + c*(k) = k z, and every Rado number R of (c*(k), k) satisfies LB(c*(k), k) < R.",
       "lean_theorem": "RadoNuChallenge.rado_last_exception_rado",
       "lean_statement_sha256": "1ec9104a32b45805f0035746193d5d1e06e6e5e46e70f66bfd317ec3288196b8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.rado_last_exception_rado combines equality for every valid c strictly above the exception with non-forcing at the exception. RadoNu.Forced.mono rules out every candidate R at or below that endpoint. The inequality is conditional on RadoNuChallenge.IsRado, with existence supplied separately by RadoNuChallenge.boundary_value.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.rado_last_exception_rado_nonvacuous"
     },
     {
+      "id": "C3",
       "claim_id": "C3",
-      "informal_statement": "For every integer k >= 3 and every valid c > c*(k), the two-colour Rado number R(c, k) equals LB(c, k).",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": false,
+      "informal_statement": "For every integer k >= 3 and every valid c > c*(k), the two-colour Rado number R(c, k) equals LB(c, k).",
       "lean_theorem": "RadoNuChallenge.rado_eq_LB",
       "lean_statement_sha256": "ccafdf55b08112eca80a6a34d37cd44af1a53052a5c00ef59183185e8add4dd4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.rado_eq_LB requires k ≥ 3, the strict inequality and RadoNuChallenge.Valid. RadoNu.upper proves forcing at the stipulated length and RadoNu.lower excludes every smaller natural length. Together they give precisely RadoNuChallenge.IsRado.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.rado_eq_LB_nonvacuous"
     },
     {
+      "id": "C4",
       "claim_id": "C4",
-      "informal_statement": "For every integer k >= 3, [1, LB(c*(k), k)] is not forced for x + y + c*(k) = k z.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": false,
+      "informal_statement": "For every integer k >= 3, [1, LB(c*(k), k)] is not forced for x + y + c*(k) = k z.",
       "lean_theorem": "RadoNuChallenge.not_forced_cstar",
       "lean_statement_sha256": "51170a8014862acdef6fa828b09a759b8216106aa37c3b6d9c249f46be337fc8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.not_forced_cstar negates RadoNuChallenge.Forced at the inclusive boundary length for each k ≥ 3. RadoNu.T2.T2_col verifies the avoiding colouring RadoNu.T2.col on this interval for both parities.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.not_forced_cstar_nonvacuous"
     },
     {
+      "id": "C5",
       "claim_id": "C5",
-      "informal_statement": "For every integer k >= 3 and every natural number v, R(c, k) = LB(c, k) holds for all valid c >= v if and only if c*(k) < v.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every integer k >= 3 and every natural number v, R(c, k) = LB(c, k) holds for all valid c >= v if and only if c*(k) < v.",
       "lean_theorem": "RadoNuChallenge.nu_iff",
       "lean_statement_sha256": "f84857862b9394971880c7a3aa80d99dc5f96ff5ba8aaa8fc54e0247ee136497",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.nu_iff allows any natural v, including zero and invalid cutoffs. If v is at most the exception, RadoNu.valid_cstar makes the exception itself a counterexample. For larger v, RadoNu.rado_eq_LB applies to each valid c ≥ v.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.nu_iff_nonvacuous"
     },
     {
+      "id": "C6",
       "claim_id": "C6",
-      "informal_statement": "For every integer k >= 3, nu(k) is valid for k, R(c, k) = LB(c, k) holds for every valid c >= nu(k), and nu(k) is the least valid cutoff v with that property.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": false,
+      "informal_statement": "For every integer k >= 3, nu(k) is valid for k, R(c, k) = LB(c, k) holds for every valid c >= nu(k), and nu(k) is the least valid cutoff v with that property.",
       "lean_theorem": "RadoNuChallenge.nu_least_valid",
       "lean_statement_sha256": "e758d18aab390c136d41e3be4a0c40bc4d6453e34876dc544e0087686717b566",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.nu_least_valid proves validity, equality throughout the valid range starting at the cutoff, and minimality among valid competitors. RadoNu.nu_iff forces every such competitor above the exception. For even k, RadoNu.valid_cstar makes the exception even, so the next valid value is two higher.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.nu_least_valid_nonvacuous"
     },
     {
+      "id": "C7",
       "claim_id": "C7",
-      "informal_statement": "For k = 5, R(c, 5) = LB(c, 5) holds for every valid c >= 66 and fails to hold for all valid c >= 65 (settling nu(5) = 66).",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For k = 5, R(c, 5) = LB(c, 5) holds for every valid c >= 66 and fails to hold for all valid c >= 65 (settling nu(5) = 66).",
       "lean_theorem": "RadoNuChallenge.nu_5_eq_66",
       "lean_statement_sha256": "c81153d80df12661e99c67853facde99a7f401f009ff6e74dacfd5973c200f94",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C8",
-      "informal_statement": "R(66, 5) = 19.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "RadoNuChallenge.nu_5_eq_66 negates the entire universal assertion starting at 65, as the source specifies. Its first conjunct gives equality for every c ≥ 66, since 5 is odd. Thus failure occurs at 65. RadoNu.Sanity.nu_odd_aff also evaluates the cutoff at 5.",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
       "is_main": false,
+      "informal_statement": "R(66, 5) = 19.",
       "lean_theorem": "RadoNuChallenge.rado_66_5",
       "lean_statement_sha256": "a8b959cc9c49acd87a470f8a39b07cbb1770a6fe368f948d808f381a7022af43",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C9",
-      "informal_statement": "For k = 3..10, the values c*(k) + 1 (odd k) and c*(k) + 2 (even k) equal 13, 30, 66, 104, 183, 250, 388, and 492 respectively.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "RadoNuChallenge.rado_66_5 asserts RadoNuChallenge.IsRado at 19, covering both forcing there and non-forcing at every smaller length. RadoNu.rado_66_5 specializes the general equality with inner ceiling 14 and outer ceiling 19.",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
       "is_main": false,
+      "informal_statement": "For k = 3..10, the values c*(k) + 1 (odd k) and c*(k) + 2 (even k) equal 13, 30, 66, 104, 183, 250, 388, and 492 respectively.",
       "lean_theorem": "RadoNuChallenge.nu_small_values",
       "lean_statement_sha256": "d65f700ce9bf99883b66ed58e271bc8b6ed4d7bfa9a416372688aabdaab2049d",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C10",
-      "informal_statement": "For every integer k >= 3, every b >= k + 1 with b even whenever k is even, and every 2-colouring col : Nat -> Bool, col is not good on [1, n1(k, b)] for the reflected equation x + y = k z + b.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "RadoNuChallenge.nu_small_values evaluates the parity-adjusted expressions for k from 3 through 10 in order, giving 13, 30, 66, 104, 183, 250, 388 and 492. The separate minimality assertion belongs to RadoNuChallenge.nu_least_valid.",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
       "is_main": true,
+      "informal_statement": "For every integer k >= 3, every b >= k + 1 with b even whenever k is even, and every 2-colouring col : Nat -> Bool, col is not good on [1, n1(k, b)] for the reflected equation x + y = k z + b.",
       "lean_theorem": "RadoNuChallenge.reflected_forcing_large",
       "lean_statement_sha256": "9ddda80094cc6d61a9f2b78093c908ae432ee9fac09e7c3539ab38ad2841f98a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.reflected_forcing_large takes k ≥ 3, b ≥ k + 1, the stated parity implication and an arbitrary Boolean colouring. It negates RadoNuChallenge.Good on the inclusive interval ending at RadoNuChallenge.n1 for x + y = k z + b. This is a sufficient length.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.reflected_forcing_large_nonvacuous"
     },
     {
+      "id": "C11",
       "claim_id": "C11",
-      "informal_statement": "For every integer k >= 3, every 1 <= b <= k with b even whenever k is even, and every 2-colouring col : Nat -> Bool, col is not good on [1, N2(k, b)] for the reflected equation x + y = k z + b.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every integer k >= 3, every 1 <= b <= k with b even whenever k is even, and every 2-colouring col : Nat -> Bool, col is not good on [1, N2(k, b)] for the reflected equation x + y = k z + b.",
       "lean_theorem": "RadoNuChallenge.reflected_forcing_small",
       "lean_statement_sha256": "6d9a9add604751ebe0df1a20cec1aea0033dd4413db3533a6f9a64191a5da7ed",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.reflected_forcing_small includes both endpoints of 1 ≤ b ≤ k subject to the stated parity condition. Every colouring fails RadoNuChallenge.Good at RadoNuChallenge.N2. RadoNu.j0_facts verifies the even numerator on this domain. No leastness is asserted.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.reflected_forcing_small_nonvacuous"
     },
     {
+      "id": "C12",
       "claim_id": "C12",
-      "informal_statement": "For every integer k >= 3 and every valid c > c*(k), there exists b >= 1 such that c = (k - 2) * (LB(c, k) + 1) + b, b is even whenever k is even, n1(k, b) <= LB(c, k) if b >= k + 1, and N2(k, b) <= LB(c, k) if b <= k.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every integer k >= 3 and every valid c > c*(k), there exists b >= 1 such that c = (k - 2) * (LB(c, k) + 1) + b, b is even whenever k is even, n1(k, b) <= LB(c, k) if b >= k + 1, and N2(k, b) <= LB(c, k) if b <= k.",
       "lean_theorem": "RadoNuChallenge.reflection_bridge",
       "lean_statement_sha256": "6d917fa7713320857790b61d24dd3b992f3916d484ae01b0105ffdb595410817",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.reflection_bridge uses one positive b for the identity, the parity implication and both length comparisons. RadoNu.lemmaA constructs the residual after proving positivity and bounds the relevant length above by RadoNuChallenge.LB in each of the exhaustive ranges b ≥ k + 1 and b ≤ k.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.reflection_bridge_nonvacuous"
     },
     {
+      "id": "C13",
       "claim_id": "C13",
-      "informal_statement": "For every integer k >= 3, the two-colour Rado number at the last exception is R(c*(k), k) = LB(c*(k), k) + 1.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For every integer k >= 3, the two-colour Rado number at the last exception is R(c*(k), k) = LB(c*(k), k) + 1.",
       "lean_theorem": "RadoNuChallenge.boundary_value",
       "lean_statement_sha256": "69242f99a1b87322718cada70af0bfdfd111159f07f97327322531f7ddb2785b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "RadoNuChallenge.boundary_value gives RadoNuChallenge.IsRado at exactly one above the boundary lower bound for every k ≥ 3. RadoNu.endpoint_arithmetic permits reflection with b = 2 there. RadoNu.not_forced_cstar and RadoNu.Forced.mono exclude all smaller lengths.",
       "witness_coverage": "required",
       "nonvacuous_witness": "RadoNu.Sanity.boundary_value_nonvacuous"
     }
@@ -162,83 +180,85 @@
     {
       "declaration": "RadoNuChallenge.LB",
       "kind": "division_operator",
-      "justification": "Both Nat divisions use k. The compared uses have k ≥ 3 or fix k = 5. For k > 0, RadoNu.ceil_spec bounds k times q = (a + k - 1) / k between a and a + k - 1, so q is the least integer with k*q ≥ a. Apply this first to c + 2, then to 2 times the first quotient plus c. At k = 0 both quotients are 0 by Nat division, outside this domain."
+      "justification": "RadoNuChallenge.LB uses floor division on naturals. For k ≥ 3, dividing a + k − 1 by k gives the ceiling of a/k, first for a = c + 2 and then for twice that ceiling plus c. Lean's value at k = 0 is outside the claims."
     },
     {
       "declaration": "RadoNuChallenge.LB",
       "kind": "nat_truncating_sub",
-      "justification": "Nat subtraction returns 0 if the minuend is at most the subtrahend. With k ≥ 3 the inner sum c + 2 + k is at least 5. Writing q for the inner quotient, the outer sum 2*q + c + k is at least 3. Each subtraction of 1 therefore preserves the full integer difference."
+      "justification": "Both subtractions in RadoNuChallenge.LB remove one after adding k. On the stated domain k ≥ 3 each minuend is at least k, so truncation changes neither numerator."
     },
     {
       "declaration": "RadoNuChallenge.N2",
       "kind": "division_operator",
-      "justification": "The whole sum k*j0 k b + b is divided by 2. The premise of reflected_forcing_small and the witness condition in reflection_bridge give even b for even k. Then the sum is even, as also recorded by RadoNu.j0_facts. For odd k the j0 test takes k+1 on success and adds one index on failure, changing the sum by odd k and making it even. Thus the Nat quotient is exact in both uses. Even k with odd b would round down and is excluded."
+      "justification": "RadoNuChallenge.N2 divides by two using natural division. RadoNu.j0_facts proves k times the chosen index plus b is even whenever even k implies even b. Thus the half is exact in both claims that use this length."
     },
     {
       "declaration": "RadoNuChallenge.Valid",
       "kind": "modulo_operator",
-      "justification": "Both Nat remainders have modulus 2, so each is 0 or 1. The inclusive disjunction k % 2 = 1 ∨ c % 2 = 0 admits every c for odd k and exactly even c for even k. The rule a % 0 = a never applies."
+      "justification": "RadoNuChallenge.Valid uses remainders modulo two. The inclusive disjunction permits every c for odd k and exactly even c for even k."
     },
     {
       "declaration": "RadoNuChallenge.cstar",
       "kind": "division_operator",
-      "justification": "Each Nat quotient divides the entire product by the positive divisor 2. For odd k ≥ 3, k*(k+1) is even and removing 4 leaves an even factor. In the other branch k itself is even. Each numerator is divisible by 2, in agreement with RadoNu.two_cstar."
+      "justification": "RadoNuChallenge.cstar halves an even numerator on the claimed range. For odd k, k(k+1) − 4 is even. For even k the outer factor k is even. RadoNu.two_cstar verifies the doubled identities."
     },
     {
       "declaration": "RadoNuChallenge.cstar",
       "kind": "modulo_operator",
-      "justification": "For Nat k, k % 2 = 1 picks the k*k + k - 4 factor precisely for odd k. The only remaining residue is 0, selecting k*k - 2 for even k. The modulus is the positive literal 2."
+      "justification": "RadoNuChallenge.cstar selects the first polynomial when k has remainder one modulo two. The remaining natural numbers are precisely the even ones."
     },
     {
       "declaration": "RadoNuChallenge.cstar",
       "kind": "nat_truncating_sub",
-      "justification": "Both differences are inside the factors multiplied by k. For k ≥ 3, k*k + k ≥ 12 and k*k ≥ 9, strictly above 4 and 2 respectively. The closed arguments 3 through 10 also meet this bound. Truncation at k = 0 or 1 lies outside these uses."
+      "justification": "In RadoNuChallenge.cstar the arguments before subtraction are k² + k and k². For k ≥ 3 these are at least 12 and 9 respectively, so subtracting 4 and 2 agrees with integer subtraction."
     },
     {
       "declaration": "RadoNuChallenge.h0",
       "kind": "division_operator",
-      "justification": "Writing k+b = 2*q+r with r < 2, Nat division of k+b+1 by 2 yields q when r = 0 and q+1 when r = 1. This is the ceiling of half the original sum."
+      "justification": "RadoNuChallenge.h0 takes the floor of (k + b + 1)/2. For k + b equal to 2m or 2m + 1 the results are m and m + 1 respectively, exactly the required ceiling."
     },
     {
       "declaration": "RadoNuChallenge.j0",
       "kind": "modulo_operator",
-      "justification": "The remainder tests the entire sum k*(k+1)+b modulo 2. A zero residue makes the first permitted index k+1 work. Failure implies odd b since k*(k+1) is even. Under the parity implication in reflected_forcing_small or reflection_bridge this forces odd k, so k+2 is the next and least successful index. With even k and odd b no index works and the total fallback k+2 has no leastness meaning."
+      "justification": "RadoNuChallenge.j0 tests k + 1 first. Since k(k+1) is even, failure means b is odd. Under compatibility k is then odd, so increasing the index by one flips parity and gives the least eligible index. The fallback for even k and odd b lies outside the claims."
     },
     {
       "declaration": "RadoNuChallenge.n1",
       "kind": "division_operator",
-      "justification": "The Nat input h0 k b is already rounded before multiplication. Let t = k * h0 k b + b. Division of t+1 by 2 gives t/2 for even t and the next integer above half of t for odd t. This implements the outer ceiling with a fixed positive denominator."
+      "justification": "RadoNuChallenge.n1 adds one to k times RadoNuChallenge.h0 plus b before dividing by two. Natural division then rounds the original half upward, with the inner ceiling already taken."
     },
     {
       "declaration": "RadoNuChallenge.nu",
       "kind": "modulo_operator",
-      "justification": "The test k % 2 = 1 adds 1 for odd k and 2 for even k. RadoNu.valid_cstar gives even cstar for even k ≥ 3, so the intervening cstar + 1 fails Valid in that case. RadoNu.nu_least_valid supplies minimality."
+      "justification": "RadoNuChallenge.nu tests k modulo two. It adds one in the odd case and two in the even case, as in the source formula. RadoNuChallenge.nu_least_valid proves the resulting minimum."
     },
     {
       "declaration": "RadoNuChallenge.rado_last_exception",
       "kind": "modulo_operator",
-      "justification": "The two Nat remainder tests modulo 2 form the inclusive Valid disjunction under the universal c with cstar k < c. They govern both forcing and avoidance for that c. The separate existential colouring at cstar k is outside this implication."
+      "justification": "RadoNuChallenge.rado_last_exception expands RadoNuChallenge.Valid as odd k or even c in the above-exception clause. The boundary existential is independent of this parity test."
     },
     {
       "declaration": "RadoNuChallenge.reflected_forcing_large",
       "kind": "modulo_operator",
-      "justification": "For b ≥ k+1 the premise k % 2 = 0 → b % 2 = 0 imposes even b only for even k. Both remainders use 2, and odd k allows either residue for b. The premise precedes the quantifier over all colourings."
+      "justification": "RadoNuChallenge.reflected_forcing_large requires remainder zero for b modulo two if k has remainder zero. Odd k permits both parities of b, including b = k + 1."
     },
     {
       "declaration": "RadoNuChallenge.reflected_forcing_small",
       "kind": "modulo_operator",
-      "justification": "Within 1 ≤ b ≤ k the implication between zero residues modulo 2 excludes even k paired with odd b and permits both parities for odd k. This is precisely the compatibility needed for an even numerator at j0 in N2."
+      "justification": "RadoNuChallenge.reflected_forcing_small imposes even b for even k. Thus b = 1 is available for odd k and b = k is available for either parity, as required."
     },
     {
       "declaration": "RadoNuChallenge.reflection_bridge",
       "kind": "modulo_operator",
-      "justification": "The implication k % 2 = 0 → b % 2 = 0 is a conjunct about the same existential b used in both bounds. If k is even, Valid c k makes c even and (k-2)*(LB c k+1) is even, so their decomposition forces even b. Odd k leaves b unrestricted by parity."
+      "justification": "RadoNuChallenge.reflection_bridge proves the parity implication for the same b as in the identity. For even k, validity makes c even and (k − 2) times the shifted length is even, leaving an even residual."
     },
     {
       "declaration": "RadoNuChallenge.reflection_bridge",
       "kind": "nat_truncating_sub",
-      "justification": "The only direct Nat subtraction is k - 2. The binder 3 ≤ k makes it at least 1, so multiplying by LB c k + 1 uses the ordinary difference. The equality adds a positive witness b and never computes b by a potentially truncated subtraction."
+      "justification": "RadoNuChallenge.reflection_bridge assumes k ≥ 3, so k − 2 is at least one and agrees with integer subtraction. RadoNu.arith_A1 also proves that the residual used in RadoNu.lemmaA is positive before it is formed by subtraction."
     }
   ],
-  "source_doc_sha256": "48e3b99aef8f81e2a1aba71c5e285e83ad002b3286cdab2c0bb25cc00d44c54e"
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": []
 }

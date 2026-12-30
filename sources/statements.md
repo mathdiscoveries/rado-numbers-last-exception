@@ -1,6 +1,6 @@
 # Informal Mathematical Statements for `RadoNu` (`rado-numbers-last-exception`)
 
-Source: Companion paper *"The Last Exception for Two-Colour Rado Numbers of x + y + c = kz for Every k >= 3"* (`draft3`, `hughes-rado-numbers-last-exception-draft3.tex`, Definitions and Numbered Results).
+Source: Companion paper *"The Last Exception for Two-Colour Rado Numbers of x + y + c = kz for Every k >= 3"* (`draft5`, `hughes-rado-numbers-last-exception-draft5.tex`, Definitions and Numbered Results).
 
 ## Definitions
 
@@ -8,7 +8,7 @@ Source: Companion paper *"The Last Exception for Two-Colour Rado Numbers of x + 
 - The last exception `c*(k)` equals `k(k^2 + k - 4)/2` for odd `k` and `k(k^2 - 2)/2` for even `k` (`RadoNuChallenge.cstar`); the least valid cutoff `nu(k)` equals `c*(k) + 1` for odd `k` and `c*(k) + 2` for even `k` (`RadoNuChallenge.nu`).
 - `c` is valid for `k` (`RadoNuChallenge.Valid c k`) if `k` is odd or `c` is even.
 - `HasMono c k n col` holds if `col : Nat -> Bool` admits a monochromatic solution `(x, y, z) in [1, n]^3` of `x + y + c = k z`; `Forced c k n` holds if every 2-colouring of `[1, n]` has such a solution; `IsRado c k R` means `R` is the least natural number `n` with `Forced c k n` (so `R(c, k) = R`).
-- `Good k b N col` means `col` avoids monochromatic solutions of the reflected equation `x + y = k z + b` in `[1, N]^3`, with forcing bounds `h0(k, b) = ceil((k + b)/2)`, `n1(k, b) = ceil((k * h0(k, b) + b)/2)`, `j0(k, b)` the least `j >= k + 1` with `k * j + b` even, and `N2(k, b) = (k * j0(k, b) + b)/2`.
+- `Good k b N col` means `col` avoids monochromatic solutions of the reflected equation `x + y = k z + b` in `[1, N]^3`, with forcing bounds `h0(k, b) = ceil((k + b)/2)`, `n1(k, b) = ceil((k * h0(k, b) + b)/2)`, `j0(k, b)` the least `j >= k + 1` with `k * j + b` even (when `b` is even whenever `k` is even), and `N2(k, b) = (k * j0(k, b) + b)/2`.
 
 ## Compared Statements (12 Theorems and 1 Closed Arithmetic Evaluation covering all 7 Numbered Results)
 

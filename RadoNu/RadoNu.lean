@@ -6,26 +6,32 @@ Authors: Tyler B. Hughes
 module
 
 /-!
-# `RadoNu`: Exact Two-Colour Rado Last Exception `ν(k)` for All `k ≥ 3`
+# `RadoNu`: Exact Two-Colour Rado Last Exception `c*(k)` and Cutoff `ν(k)` for All `k ≥ 3`
 
 Self-contained core Lean 4.35.0 formalization (zero Mathlib imports)
 determining the exact last exception `c*(k)` and threshold `ν(k)` for the
 2-colour Rado number `R(c, k)` of `x + y + c = k z` for every `k ≥ 3`.
 
-Definitions (Kim, Song and Hwang, *Discrete Math.* 346 (2023) 113597):
+Definitions from earlier work, as used by Kim, Song and Hwang
+(*Discrete Math.* 346 (2023) 113597):
 * `R(c, k)`: the least `R` such that every 2-colouring of `[1, R]` has a
   monochromatic solution of `x + y + c = k z`.
-* `LB(c, k) = ceil((2 ceil((c + 2)/k) + c)/k)`.
-* `c*(k) = k(k^2 + k - 4)/2` for odd `k`, `k(k^2 - 2)/2` for even `k`.
 * `c` is valid for `k` when `k` is odd or `c` is even.
+* `LB(c, k) = ceil((2 ceil((c + 2)/k) + c)/k)`, the lower bound of Martinelli
+  and Schaal (*Ars Combin.* 85 (2007), Lemma 2).
+
+Closed-form formula of the companion paper:
+* `c*(k) = k(k^2 + k - 4)/2` for odd `k`, `k(k^2 - 2)/2` for even `k`.
 
 Main result: for every `k >= 3`, `R(c, k) = LB(c, k)` for every valid `c > c*(k)`,
-and `R(c*(k), k) > LB(c*(k), k)`.
+and `[1, LB(c*(k), k)]` is not forced for `x + y + c*(k) = k z`, so any Rado
+number `R` for `(c*(k), k)` satisfies `R > LB(c*(k), k)`.
 
 Layout:
-* `namespace T2`: the lower half, `R(c*(k), k) > LB(c*(k), k)`.
+* `namespace T2`: the lower half, a 2-colouring of `[1, LB(c*(k), k)]` with no
+  monochromatic solution of `x + y + c*(k) = k z`.
 * Part A: the reflected equation `x + y = k z + b`, the forcing rule, Lemmas 0, S, E, F.
-* Part B: Theorem 1 (`b >= k + 1`) and Theorem 2 (`1 <= b <= k`).
+* Part B: `thm1` (paper Theorem 4, `b >= k + 1`) and `thm2` (paper Theorem 5, `1 <= b <= k`).
 * Part C: Lemma A, the reflection `x -> N + 1 - x`, the upper bound
   `R(c, k) <= LB(c, k)`, Martinelli and Schaal's lower bound `R(c, k) >= LB(c, k)`,
   and the main theorems (`R17_3_1`, `R17_3_1_rado`, `nu_iff`).
@@ -337,7 +343,9 @@ theorem T2_col (k : Nat) (hk : 3 ≤ k) (x y z : Nat)
     exact even_case hkj hj x y z hx1 hxN hy1 hyN hzN h
 
 /-- **T2.** For every k >= 3, some 2-colouring of [1, LB(c*(k), k)] has no
-monochromatic solution of x + y + c*(k) = k z; so R(c*(k), k) > LB(c*(k), k). -/
+monochromatic solution of x + y + c*(k) = k z; so any Rado number R for (c*(k), k)
+satisfies R > LB(c*(k), k) (existence and exact value R = LB(c*(k), k) + 1 are proved
+in `RadoNu/BoundaryValue.lean`). -/
 theorem T2 (k : Nat) (hk : 3 ≤ k) :
     ∃ col : Nat → Bool, ∀ x y z : Nat,
       1 ≤ x → x ≤ LB (cstar k) k →
@@ -740,15 +748,15 @@ theorem ceil_rep {k : Nat} (d : Nat) (hk : 0 < k) :
   · have h4 := Nat.mul_le_mul_left k (show M ≤ q by omega)
     omega
 
-/-! ## Theorem 1 -/
+/-! ## `thm1` (paper Theorem 4) -/
 
 /-- h0 = ceil((k + b)/2). -/
 def h0 (k b : Nat) : Nat := (k + b + 1) / 2
 
-/-- Theorem 1's interval: n = ceil((k h0 + b)/2). -/
+/-- The interval of `thm1`: n = ceil((k h0 + b)/2). -/
 def n1 (k b : Nat) : Nat := (k * h0 k b + b + 1) / 2
 
-/-- e <= N in Lemma F with x = t - 1 (first sub-case of Theorem 1), u = t - 1. -/
+/-- e <= N in Lemma F with x = t - 1 (first sub-case of `thm1`), u = t - 1. -/
 theorem arith_F1 {k u b h N : Nat} (hk : 3 ≤ k) (h1 : 2 * u ≤ k)
     (h2 : k + b ≤ 2 * h) (h3 : k + 1 ≤ b) (h4 : k * h + b ≤ 2 * N) :
     k * u + b ≤ N + u := by
@@ -764,7 +772,7 @@ theorem arith_F2 {k u N : Nat} (h1 : 2 * u ≤ k)
   have P1 := Nat.mul_le_mul_left k h1
   grind
 
-/-- Theorem 1 for a colouring with 1 blue. -/
+/-- `thm1` for a colouring with 1 blue. -/
 theorem thm1_aux {k b : Nat} {col : Nat → Bool} (hk : 3 ≤ k) (hb : k + 1 ≤ b)
     (hpar : k % 2 = 0 → b % 2 = 0) (g : Good k b (n1 k b) col)
     (h1 : col 1 = false) : False := by
@@ -865,7 +873,7 @@ theorem thm1_aux {k b : Nat} {col : Nat → Bool} (hk : 3 ≤ k) (hb : k + 1 ≤
         exact lemmaF c hHe hHN htk (x := 1) (by omega) (by omega) (by omega)
           (arith_F2 (by omega) hN1.1)
 
-/-- **Theorem 1.** k >= 3, b >= k + 1, b even if k is even: no 2-colouring of
+/-- **Paper Theorem 4.** k >= 3, b >= k + 1, b even if k is even: no 2-colouring of
 [1, n], n = ceil((k ceil((k + b)/2) + b)/2), is good for x + y = k z + b. -/
 theorem thm1 {k b : Nat} (hk : 3 ≤ k) (hb : k + 1 ≤ b)
     (hpar : k % 2 = 0 → b % 2 = 0) (col : Nat → Bool) :
@@ -875,12 +883,13 @@ theorem thm1 {k b : Nat} (hk : 3 ≤ k) (hb : k + 1 ≤ b)
   · exact thm1_aux hk hb hpar g h1
   · exact thm1_aux hk hb hpar (good_not g) (by simp [h1])
 
-/-! ## Theorem 2 -/
+/-! ## `thm2` (paper Theorem 5) -/
 
-/-- j0: the least j >= k + 1 with k j + b even. -/
+/-- j0: if b is even whenever k is even, the least j >= k + 1 with k j + b even
+(for even k and odd b there is no such j, and the value is k + 2). -/
 def j0 (k b : Nat) : Nat := if (k * (k + 1) + b) % 2 = 0 then k + 1 else k + 2
 
-/-- Theorem 2's interval: N2 = (k j0 + b)/2. -/
+/-- The interval of `thm2`: N2 = (k j0 + b)/2. -/
 def N2 (k b : Nat) : Nat := (k * j0 k b + b) / 2
 
 /-- j0 is k + 1 or k + 2, and k j0 + b is even. -/
@@ -904,13 +913,13 @@ theorem j0_facts {k b : Nat} (hpar : k % 2 = 0 → b % 2 = 0) :
       · omega
     omega
 
-/-- e <= N in Lemma F with x = 1 (Theorem 2), u = t - 1. -/
+/-- e <= N in Lemma F with x = 1 (in `thm2`), u = t - 1. -/
 theorem arith_F3 {k u b N : Nat} (h1 : 2 * u + 1 ≤ k) (hbk : b ≤ k)
     (h2 : k * (k + 1) + b ≤ 2 * N) : k * u + b ≤ N + 1 := by
   have P1 := Nat.mul_le_mul_left k h1
   grind
 
-/-- Theorem 2 for a colouring with 1 blue. -/
+/-- `thm2` for a colouring with 1 blue. -/
 theorem thm2_aux {k b : Nat} {col : Nat → Bool} (hk : 3 ≤ k) (hb1 : 1 ≤ b)
     (hbk : b ≤ k) (hpar : k % 2 = 0 → b % 2 = 0) (g : Good k b (N2 k b) col)
     (h1 : col 1 = false) : False := by
@@ -946,7 +955,7 @@ theorem thm2_aux {k b : Nat} {col : Nat → Bool} (hk : 3 ≤ k) (hb1 : 1 ≤ b)
     exact lemmaF c jf.2 (by omega) (by omega) (x := 1) (by omega) (by omega)
       (by omega) (arith_F3 hu hbk (by omega))
 
-/-- **Theorem 2.** k >= 3, 1 <= b <= k, b even if k is even: no 2-colouring of
+/-- **Paper Theorem 5.** k >= 3, 1 <= b <= k, b even if k is even: no 2-colouring of
 [1, N2], N2 = (k j0 + b)/2, is good for x + y = k z + b. -/
 theorem thm2 {k b : Nat} (hk : 3 ≤ k) (hb1 : 1 ≤ b) (hbk : b ≤ k)
     (hpar : k % 2 = 0 → b % 2 = 0) (col : Nat → Bool) :
@@ -1128,7 +1137,7 @@ theorem lemmaA {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c) (hval : Valid c k) 
           (fun h => tc.1 (by omega)) (fun h => tc.2 (by omega))
       omega
 
-/-! ## Upper bound: reflection, then Theorems 1 and 2 -/
+/-! ## Upper bound: reflection, then `thm1` and `thm2` -/
 
 /-- R(c, k) <= LB(c, k) for valid c > c*(k): every 2-colouring of
 [1, LB(c, k)] has a monochromatic solution of x + y + c = k z. -/
@@ -1204,8 +1213,8 @@ theorem rado_eq_LB {k c : Nat} (hk : 3 ≤ k) (hc : cstar k < c)
     (hval : Valid c k) : IsRado c k (LB c k) :=
   ⟨upper hk hc hval, fun _ hn => lower (by omega) hn⟩
 
-/-- R(c*(k), k) > LB(c*(k), k): some 2-colouring of [1, LB(c*(k), k)] has no
-monochromatic solution. -/
+/-- Non-forcing at c*(k): [1, LB(c*(k), k)] is not forced for x + y + c*(k) = k z,
+so any Rado number R for (c*(k), k) exceeds LB(c*(k), k). -/
 theorem not_forced_cstar {k : Nat} (hk : 3 ≤ k) :
     ¬ Forced (cstar k) k (LB (cstar k) k) := by
   intro hf
@@ -1226,7 +1235,8 @@ theorem valid_cstar {k : Nat} (hk : 3 ≤ k) : Valid (cstar k) k := by
 [1, LB(c, k)] has a monochromatic solution of x + y + c = k z, and some
 2-colouring of [1, LB(c, k) - 1] has none, so R(c, k) = LB(c, k);
 (2) some 2-colouring of [1, LB(c*(k), k)] has no monochromatic solution of
-x + y + c*(k) = k z, so R(c*(k), k) > LB(c*(k), k). -/
+x + y + c*(k) = k z, so [1, LB(c*(k), k)] is not forced (existence and exact value
+R(c*(k), k) = LB(c*(k), k) + 1 are proved in `RadoNu.boundary_value`). -/
 theorem R17_3_1 (k : Nat) (hk : 3 ≤ k) :
     (∀ c : Nat, cstar k < c → (k % 2 = 1 ∨ c % 2 = 0) →
       (∀ col : Nat → Bool, ∃ x y z : Nat,
@@ -1247,8 +1257,8 @@ theorem R17_3_1 (k : Nat) (hk : 3 ≤ k) :
     T2.T2 k hk⟩
 
 /-- **Main theorem (Theorem 1)** in terms of the Rado number: for every k >= 3,
-R(c, k) = LB(c, k) for every valid c > c*(k), and R(c*(k), k) > LB(c*(k), k):
-[1, LB(c*(k), k)] is not forced, so any Rado number of c*(k) exceeds
+R(c, k) = LB(c, k) for every valid c > c*(k), and [1, LB(c*(k), k)] is not
+forced for x + y + c*(k) = k z, so any Rado number R for (c*(k), k) exceeds
 LB(c*(k), k). -/
 theorem R17_3_1_rado (k : Nat) (hk : 3 ≤ k) :
     (∀ c, cstar k < c → Valid c k → IsRado c k (LB c k)) ∧
@@ -1294,7 +1304,7 @@ theorem nu_5_eq_66 :
   ⟨(nu_iff 5 (by decide) 66).mpr (by decide),
     fun h => absurd ((nu_iff 5 (by decide) 65).mp h) (by decide)⟩
 
-/-- Theorems 1 and 2 at `k = 5`: the intervals for `b = 6` and `b = 5, 1`. -/
+/-- `thm1` and `thm2` at `k = 5`: the intervals for `b = 6` and `b = 5, 1`. -/
 theorem intervals_k5 : n1 5 6 = 18 ∧ N2 5 5 = 20 ∧ N2 5 1 = 18 := by decide
 
 end RadoNu

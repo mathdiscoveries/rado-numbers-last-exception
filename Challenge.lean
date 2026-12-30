@@ -15,7 +15,8 @@ The theorems below are intentional `sorry` placeholders for Palomar Comparator;
 `native_decide`, and the 76 public theorems of the `RadoNu` library, audited in
 `RadoNu/Verify.lean`, use standard axioms only.
 
-Definitions (following Martinelli and Schaal 2007; Kim, Song, and Hwang 2023):
+Definitions (`LB` from Martinelli and Schaal 2007; `Valid` and `IsRado` as in Kim, Song,
+and Hwang 2023; the closed-form formula `cstar` is the companion paper's):
 * `LB c k = ⌈(2 ⌈(c + 2)/k⌉ + c)/k⌉`: the Martinelli–Schaal lower bound.
 * `cstar k = k(k² + k - 4)/2` for odd `k`, and `k(k² - 2)/2` for even `k`.
 * `Valid c k`: `k` is odd or `c` is even (necessary for `R(c, k)` to be finite).
@@ -26,7 +27,8 @@ Definitions (following Martinelli and Schaal 2007; Kim, Song, and Hwang 2023):
 * `Good k b N col`: `col` avoids monochromatic solutions of the reflected equation
   `x + y = k z + b` in `[1, N]³`.
 * `n1 k b = ⌈(k ⌈(k + b)/2⌉ + b)/2⌉` and `N2 k b = (k j0(k, b) + b)/2`: reflected-equation
-  forcing intervals for `b ≥ k + 1` and `1 ≤ b ≤ k`.
+  forcing intervals for `b ≥ k + 1` and `1 ≤ b ≤ k`, where `k ≥ 3` and `b` is even whenever
+  `k` is even.
 
 Statements for comparison (7 of 7 numbered results; 12 theorems + 1 closed arithmetic evaluation):
 1. `rado_last_exception`: Unconditional both-halves characterization (Theorem 1) written
@@ -92,13 +94,16 @@ def Good (k b N : Nat) (col : Nat → Bool) : Prop :=
 /-- `h0(k, b) = ceil((k + b) / 2)`. -/
 def h0 (k b : Nat) : Nat := (k + b + 1) / 2
 
-/-- Reflected-equation forcing interval `n1(k, b) = ceil((k * h0(k, b) + b) / 2)` for `b ≥ k + 1`. -/
+/-- Reflected-equation forcing interval `n1(k, b) = ceil((k * h0(k, b) + b) / 2)` for
+`k ≥ 3` and `b ≥ k + 1`, with `b` even whenever `k` is even. -/
 def n1 (k b : Nat) : Nat := (k * h0 k b + b + 1) / 2
 
-/-- Least `j ≥ k + 1` with `k * j + b` even. -/
+/-- If `b` is even whenever `k` is even: the least `j ≥ k + 1` with `k * j + b` even.
+(For even `k` and odd `b` there is no such `j`, and the value is `k + 2`.) -/
 def j0 (k b : Nat) : Nat := if (k * (k + 1) + b) % 2 = 0 then k + 1 else k + 2
 
-/-- Reflected-equation forcing interval `N2(k, b) = (k * j0(k, b) + b) / 2` for `1 ≤ b ≤ k`. -/
+/-- Reflected-equation forcing interval `N2(k, b) = (k * j0(k, b) + b) / 2` for
+`k ≥ 3` and `1 ≤ b ≤ k`, with `b` even whenever `k` is even. -/
 def N2 (k b : Nat) : Nat := (k * j0 k b + b) / 2
 
 /-- Complete unconditional both-halves characterization for every `k ≥ 3`, with all
