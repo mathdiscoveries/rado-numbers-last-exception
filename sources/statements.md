@@ -1,6 +1,8 @@
 # Informal Mathematical Statements for `RadoNu` (`rado-numbers-last-exception`)
 
-Source: Companion paper *"The Last Exception for Two-Colour Rado Numbers of x + y + c = kz for Every k >= 3"* (`draft5`, `hughes-rado-numbers-last-exception-draft5.tex`, Definitions and Numbered Results).
+Source: Companion paper "Exact Two-Colour Rado Last Exception c*(k) for All k >= 3" (`draft5`, `hughes-rado-numbers-last-exception-draft5.tex`, Definitions and Numbered Results).
+
+Edition: C1-C13 below follow Draft 5 of the paper, dated December 28, 2026, which is the edition 2026-12-30-v8. The DOI [10.5281/zenodo.25330501](https://doi.org/10.5281/zenodo.25330501) stands for all versions of the paper on Zenodo. The first of them, v4 of December 17, 2026 ([10.5281/zenodo.25330502](https://doi.org/10.5281/zenodo.25330502)), is older than Draft 5 and has the earlier title *"The Last Exception for Two-Colour Rado Numbers of x + y + c = kz for Every k >= 3"*. The manuscripts of Drafts 2 to 5 state the seven numbered results in the same words, in the same order and with the same numbers, and give the same eight cutoffs for k = 3..10 (C9). So the statements and numbers below hold for each of these drafts, and C13 is Theorem 7 in all of them. Draft 1 has no Theorem 7. This comparison used the manuscripts of the drafts, not the file on Zenodo.
 
 ## Definitions
 

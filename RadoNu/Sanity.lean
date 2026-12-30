@@ -9,8 +9,7 @@ public import Challenge
 
 /-!
 Hypothesis-satisfiability witnesses and binder-inhabitation checks, plus
-affirmative/negative (planted-mutant) definition tests for `RadoNuChallenge`
-and `RadoNu`.
+affirmative/negative (planted-mutant) definition tests for `RadoNuChallenge`.
 -/
 
 @[expose] public section

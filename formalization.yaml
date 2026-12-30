@@ -106,7 +106,7 @@ sources:
     type: "paper"
     location: "Electronic Journal of Combinatorics 16 (2009), 1-13"
     relationship: "independently-proves"
-    note: "Determines the k = 3 case nu(3) = 13, which is the k = 3 entry of nu_small_values and the k = 3 case of rado_eq_LB, proved here independently. Their Section 3 gives R(-b, 3) = n1(3, b) for b >= 4, the k = 3 equality obtained from reflected_forcing_large and the published lower bound."
+    note: "Determines nu(3) = 13, the k = 3 case of nu_least_valid, proved here independently: equality for every c >= 13 is the k = 3 case of rado_eq_LB, failure at c = 12 is the k = 3 case of not_forced_cstar, and nu_small_values evaluates c*(3) + 1 = 13. Their Section 3 gives R(-b, 3) = n1(3, b) for b >= 4, the k = 3 equality obtained from reflected_forcing_large and the published lower bound."
     author_endorsement: "not-contacted"
   - title: "Two-color Rado number for x + y + c = 4z"
     authors:
@@ -214,7 +214,8 @@ status:
     Theorem 1 gives the exact last exception. Corollaries 2 and 3 give the
     threshold equivalence, its least valid value and the conjectured nu(5) = 66.
     Theorems 4 and 5 give the two forcing intervals for the reflected equation
-    (for every k >= 3 and b even whenever k is even).
+    (for every k >= 3 and b even whenever k is even: Theorem 4 for b >= k + 1,
+    Theorem 5 for 1 <= b <= k).
     Lemma 6 places the required interval inside the original one for every
     valid c > c*(k). Theorem 7 proves R(c*(k), k) = LB(c*(k), k) + 1 for
     every k >= 3, including finite existence and minimality.
@@ -285,7 +286,7 @@ alignment:
       lean: "RadoNuChallenge.rado_last_exception"
       module: "Challenge"
       status: proved
-      note: "Unconditional core Lean 4 proof with all quantifiers written out explicitly; second conjunct exhibits a non-monochromatic 2-colouring of [1, LB(c*(k), k)] at the lower-bound length. Theorem 7 supplies the exact value."
+      note: "Unconditional core Lean 4 proof with all quantifiers written out explicitly; second conjunct gives a 2-colouring of [1, LB(c*(k), k)] with no monochromatic solution of x + y + c*(k) = k z, at the lower-bound length. Theorem 7 supplies the exact value."
     - source: "Upper half: R(c, k) = LB(c, k) for every k >= 3 and every valid c > c*(k)"
       lean: "RadoNuChallenge.rado_eq_LB"
       module: "Challenge"
@@ -295,7 +296,7 @@ alignment:
       lean: "RadoNuChallenge.not_forced_cstar"
       module: "Challenge"
       status: proved
-      note: "Explicit non-monochromatic 2-colourings of [1, LB(c*(k), k)] for odd and even k (proves ¬ Forced (c*(k)) k (LB (c*(k)) k), so c*(k) is an exception; boundary_value proves its exact Rado number)."
+      note: "Explicit 2-colourings of [1, LB(c*(k), k)] with no monochromatic solution of x + y + c*(k) = k z, for odd and even k (proves ¬ Forced (c*(k)) k (LB (c*(k)) k), so c*(k) is an exception; boundary_value proves its exact Rado number)."
     - source: "Threshold equivalence over all natural-number cutoffs v: R(c, k) = LB(c, k) for all valid c >= v iff c*(k) < v"
       lean: "RadoNuChallenge.nu_iff"
       module: "Challenge"

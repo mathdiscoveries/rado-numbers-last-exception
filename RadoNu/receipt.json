@@ -255,13 +255,13 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "RadoNu/Sanity.lean",
   "source_files": 6,
-  "sources_sha256": "4ab1f4a3c2a69219d773a31de036fa070f15332bed9dafedbc86004442d8ea4a",
+  "sources_sha256": "0b4918a6667c46e1d26bb2540a4ba324292a1255eb0aeabf042f7b578fcbdfb4",
   "per_file_sha256": {
     "RadoNu.lean": "121cff995b454b674623a2aba6ad40985a969ae58bf7e58e9e61d02d3dcc3220",
     "RadoNu/BoundaryValue.lean": "3a855d36d43919f1563205d350f02c42d3b10431c7a5751f32d0f1911bc343dc",
     "RadoNu/ChallengeAliases.lean": "a51f9f88252334cd869bf74a0965cb122b72e7170fe31844a008f81bc5c84fbd",
     "RadoNu/RadoNu.lean": "a00fa00eb597db6bbd3094286d758d878d7dccd2894dd3fa6335ba0deb18148d",
-    "RadoNu/Sanity.lean": "de6fd442bd3783ac8eaa63f70e5e86d94dafb433ce7b1525e5d4abe737a61ff1",
+    "RadoNu/Sanity.lean": "6e26df67c4f490f3e17b24728b70b938a9876e9592b27a439eb53e562a47b864",
     "RadoNu/Verify.lean": "a66b7cbc84748bd13c5e481221457b3a445772e8bf2b2cfa1b9bb0d885e7cd03"
   },
   "inputs_sha256": {
