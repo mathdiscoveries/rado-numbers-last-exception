@@ -43,7 +43,12 @@ sources:
       statement of this package (7 of 7 numbered results in the companion paper: Theorem 1,
       Corollaries 2 and 3, Theorems 4 and 5, Lemma 6, and Theorem 7), and the
       comparator exposes all seven; the formalization presents no result
-      that the paper does not. The general lower bound LB(c, k) is Lemma 2 of
+      that the paper does not. This count refers to version v11 of the paper
+      on Zenodo (December 31, 2026, doi:10.5281/zenodo.25842719). The earlier
+      version there, v4 (December 17, 2026, doi:10.5281/zenodo.25330502), has the
+      same seven results in the same words and with the same numbers.
+      doi:10.5281/zenodo.25330501 stands for all versions of the paper.
+      The general lower bound LB(c, k) is Lemma 2 of
       Martinelli and Schaal (2007), listed above. Prior results proved here a
       second time: the case k = 3 of Kezdy, Snevily and White (2009), the case
       k = 4 of Guo (2010), and Theorem 1 of Kim, Song and Hwang (2023), listed
@@ -97,6 +102,7 @@ sources:
     type: "paper"
     location: "Discrete Mathematics 289 (2004), 63-69"
     relationship: "background"
+    note: "Background on when a two-colour Rado number exists: exactly when k is odd or c is even (not formalized here). Only the abstract and passages indexed by the publisher were read, not the full article."
     author_endorsement: "not-contacted"
   - title: "Generalized Schur numbers for x_1 + x_2 + c = 3x_3"
     authors:
@@ -145,7 +151,7 @@ sources:
     location: "Graphs and Combinatorics (2026). https://doi.org/10.1007/s00373-025-03009-1"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Neighbouring background result on Rado numbers for a nonlinear equation (not formalized here)."
+    note: "Neighbouring background result on Rado numbers for a nonlinear equation (not formalized here). Only the bibliographic record was read, not the article."
   - title: "A 33-polynomial proof of a three-color Rado number formula"
     authors:
       - "A. Khamseh"
@@ -155,7 +161,7 @@ sources:
     location: "arXiv:2611.01714 (2026). https://arxiv.org/abs/2611.01714"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Neighbouring background result on three-colour numbers for x + (k-1)y = z with no constant term (not formalized here)."
+    note: "Neighbouring background result on three-colour numbers for x + (k-1)y = z with no constant term (not formalized here). Only the arXiv record and abstract were read, not the full text."
   - title: "Off-diagonal Rado number for x+y+c=z and x+qy=z"
     authors:
       - "R. Adak"
@@ -167,7 +173,7 @@ sources:
     location: "arXiv:2602.23954 (2026). https://arxiv.org/abs/2602.23954"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Neighbouring background result on off-diagonal Rado numbers for a pair of equations (not formalized here)."
+    note: "Neighbouring background result on off-diagonal Rado numbers for a pair of equations (not formalized here). Only the arXiv record and abstract were read, not the full text."
   - title: "Off-diagonal Rado numbers for x+y+c=z and x+y+k=z"
     authors:
       - "R. Adak"
@@ -179,7 +185,7 @@ sources:
     location: "arXiv:2603.28216 (2026). https://arxiv.org/abs/2603.28216"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Neighbouring background result on off-diagonal Rado numbers for a pair of equations (not formalized here)."
+    note: "Neighbouring background result on off-diagonal Rado numbers for a pair of equations (not formalized here). Only the arXiv record and abstract were read, not the full text."
   - title: "On the two-colour Rado number for sum a_i x_i = c"
     authors:
       - "I. Arora"
@@ -190,7 +196,7 @@ sources:
     location: "arXiv:2410.16051 (2024). https://arxiv.org/abs/2410.16051"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Neighbouring background result on two-colour Rado numbers for a different family of linear equations (not formalized here)."
+    note: "Neighbouring background result on two-colour Rado numbers for a different family of linear equations (not formalized here). Only the arXiv record and abstract were read, not the full text."
   - title: "Symbolic Sets for Proving Bounds on Rado Numbers"
     authors:
       - "T. Ahmed"
@@ -201,13 +207,14 @@ sources:
     location: "arXiv:2505.12085 (2025). https://arxiv.org/abs/2505.12085"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Neighbouring background result on three-colour bounds for homogeneous equations ax + by = bz and ax + ay = bz (not formalized here)."
+    note: "Neighbouring background result on three-colour bounds for homogeneous equations ax + by = bz and ax + ay = bz (not formalized here). Only the arXiv record and abstract were read, not the full text."
 
 related_formalizations: []
 
 status:
   scope: >-
-    Seven of seven numbered results in the companion paper have unconditional proofs in
+    Seven of seven numbered results in the companion paper (version v11,
+    doi:10.5281/zenodo.25842719) have unconditional proofs in
     core Lean 4 (76 axiom-audited public theorems of the RadoNu library in RadoNu.lean,
     BoundaryValue.lean and ChallengeAliases.lean; 13 entries in comparator.json, which are
     12 theorems and 1 closed arithmetic evaluation).
@@ -247,7 +254,9 @@ automation:
 fidelity:
   divergences: >-
     The comparator includes a statement for each of the seven numbered results
-    in the companion paper. The original registration covers the first six. The added
+    in the companion paper. In the Palomar registration, versions 1 and 2 compare
+    six statements, for Theorem 1 and Corollaries 2 and 3; version 3 compares twelve,
+    for the first six numbered results; version 4 adds Theorem 7. The added
     boundary_value states forcing at the claimed length and failure at every
     smaller length via IsRado. The threshold result nu_iff quantifies over all
     natural-number cutoffs v (giving least unrestricted integer cutoff
